@@ -6,8 +6,6 @@ Welcome to **PixelForge** — a collection of carefully developed Minecraft tool
 
 We believe that great plugins should be more than just a collection of features. They should be reliable, intuitive, well-designed, and easy to use.
 
----
-
 ## Our Philosophy
 
 At PixelForge, we focus on three key principles:
