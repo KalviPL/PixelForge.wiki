@@ -15,16 +15,29 @@ ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each pl
 - Public and private warps.
 - Visit browser, reviews, bans, and top lists.
 - Daily, weekly, and general quests.
+- Per-player achievements with GUI rewards and advancement linking.
 - Progression rewards from periodic points, statistics, and advancements.
 - Upgrades for home progression.
+- Player Shops created from containers inside your home.
+- Per-chunk environment settings through the chunk-settings module.
+- Nether Update: a generated `ChunkLock-nether` world where every home gets its own nether start chunk and unlocks nether chunks the same way as in the overworld.
+- Every module can be enabled or disabled in `config.yml`.
+- Editable GUIs, including head `texture-url` entries.
+- Language files: English, Polish, Czech, German, Spanish, French, Italian.
 - SQLite and MySQL support.
 - PlaceholderAPI support.
-- Soft integrations for Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo, MythicMobs, MythicCrucible, ExecutableItems, AdvancedItems, and EcoItems.
+- Soft integrations for Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo, MythicMobs, MythicCrucible, ModelEngine, ExecutableItems, AdvancedItems, and EcoItems.
 
 ## Compatibility
 
-- Minecraft: `1.19.4 - 26.x`
+- Minecraft: `1.21 - 1.21.x`, `26.3`
 - API: `Paper / Spigot`
+- Java: `17+` (Minecraft 26.x servers require Java 25)
+
+## Main Command
+
+- Root command: `/chunklock`
+- Alias: `/chunk`
 
 ## Player Commands
 
@@ -83,6 +96,7 @@ ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each pl
 | `/chunk admin unlock <player> <world> <x> <z>` | `chunklock.command.admin.unlock` | Unlocks a chunk for a player. |
 | `/chunk admin lock <player> <world> <x> <z>` | `chunklock.command.admin.lock` | Locks a chunk for a player. |
 | `/chunk admin reset <player>` | `chunklock.command.admin.reset` | Resets a player's home. |
+| `/chunk admin setspawn` | `chunklock.command.admin.setspawn` | Sets the return location used after home removal, admin resets, and visit kicks / bans. |
 | `/chunk admin regenerate requirements <player>` | `chunklock.command.admin.regenerate` | Regenerates pending unlock requirements for one player. |
 | `/chunk admin regenerate requirements all` | `chunklock.command.admin.regenerate` | Regenerates pending unlock requirements for all homes. |
 | `/chunk admin upgrade add <player> <upgrade> <level>` | `chunklock.command.admin.upgrade.add` | Adds upgrade levels. |
@@ -143,6 +157,7 @@ ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each pl
 - `chunklock.command.admin.unlock`
 - `chunklock.command.admin.lock`
 - `chunklock.command.admin.reset`
+- `chunklock.command.admin.setspawn`
 - `chunklock.command.admin.regenerate`
 - `chunklock.command.admin.upgrade`
 - `chunklock.command.admin.upgrade.add`
@@ -164,10 +179,6 @@ ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each pl
 - `chunklock.playershop.create`
 - `chunklock.playershop.edit`
 - `chunklock.playershop.delete`
-- `create_player_shops`
-- `edit_player_shops`
-- `delete_player_shops`
-- `use_player_shops`
 
 ### Dynamic Permissions
 
@@ -178,6 +189,25 @@ These permissions are read dynamically from the player's effective permissions.
 - `chunk.periodicpoints.<amount>` — example: `chunk.periodicpoints.5`.
 - `chunklock.costchunk.reduction.<key>` — example: `chunklock.costchunk.reduction.vip`.
 - `chunklock.upgrade.reduction.<key>` — example: `chunklock.upgrade.reduction.vip`.
+
+## Internal Friend Permissions
+
+These are not Bukkit permissions. They are managed inside the Friend Permissions GUI for each home team.
+
+| Permission | Permission | Permission |
+|---|---|---|
+| `place_blocks` | `break_blocks` | `unlock_chunks` |
+| `set_spawn` | `set_warps` | `delete_warps` |
+| `edit_warps` | `create_player_shops` | `edit_player_shops` |
+| `delete_player_shops` | `use_player_shops` | `buy_upgrades` |
+| `manage_friends` | `manage_friend_permissions` | `manage_visitors` |
+| `manage_visitor_permissions` | `manage_chunk_settings` | `send_chunk_points` |
+| `interact` | `containers` | `doors` |
+| `redstone` | `buckets` | `pickup_items` |
+| `drop_items` | `kill_mobs` | `pvp` |
+| `teleport` | | |
+
+Default values for new team members are set in `community.yml`.
 
 ## PlaceholderAPI
 
@@ -364,3 +394,105 @@ Looked-at player shop:
 - `%remaining%`
 - `%progress_bar%`
 - `%bar%`
+
+## Modules
+
+Every module can be turned on or off in `config.yml`.
+
+```yaml
+modules:
+  menu: true
+  chunk-points: true
+  create: true
+  remove: true
+  spawn: true
+  chunk-settings: true
+  visits: true
+  reviews: true
+  friends: true
+  warps: true
+  playershop: true
+  upgrades: true
+  quests: true
+  progression: true
+  achievements: true
+  inactivity-removal: true
+  nether: true
+```
+
+## Nether
+
+With `modules.nether: true`, ChunkLock generates a second world, `ChunkLock-nether`, next to `ChunkLock-world`.
+
+- A nether portal built and lit inside your own unlocked chunk leads to `ChunkLock-nether` instead of the vanilla `world_nether`.
+- The first portal trip of a home / team creates its nether start chunk near the portal position divided by 8 (vanilla scale).
+- Nether chunks are unlocked exactly like in the overworld - glass walls, TextDisplay / ItemDisplay requirements, Chunk Points, money / EXP / item costs, limits, friends and visits.
+- Returning through a portal brings players back to the portal they used, to the scaled overworld position if it is unlocked, or to their home spawn.
+- Nether portals can only be lit inside chunks of your own home / team.
+- Removing a home also resets all of its nether chunks.
+
+```yaml
+nether:
+  name: ChunkLock-nether
+  generate-structures: true
+  seed: ""
+  difficulty: NORMAL
+  allocation:
+    min-distance-chunks: 6        # minimum distance from other players' nether chunks
+    max-search-radius-chunks: 64
+  portal:
+    search-radius: 6
+    creation-radius: 2
+```
+
+### Nether Access Upgrade
+
+The `nether_access` upgrade in `upgrades.yml` controls whether a home has to buy access to the nether first.
+
+- `enabled: true` - a portal only lets players into the nether after their home bought the upgrade.
+- `enabled: false` (or `modules.upgrades: false`) - a lit portal is enough.
+- The upgrade belongs to the home (shared with friends), never blocks leaving the nether, and is ignored by bypass admins.
+
+Unlock item groups in `unlock-items.yml` can be limited to a world type with `environments` (`NORMAL` / `NETHER` / `THE_END`).
+
+## Configuration Files
+
+| File | Description |
+|---|---|
+| `config.yml` | Core gameplay, modules, world, nether world, unlock system, protections, warps, promotions, inactivity removal, update checker, and debug logging |
+| `database.yml` | SQLite / MySQL settings and autosave interval |
+| `biomes.yml` | Selectable starting biomes for `/chunk create` |
+| `chunks.yml` | Chunk unlocking, limits, remove settings, inactivity removal, and chunk action sounds |
+| `playershop.yml` | Player Shop module configuration |
+| `community.yml` | Friend invites, limits, and default internal permissions |
+| `warps.yml` | Warp defaults, visibility, and costs |
+| `achivments.yml` | Achievements, rewards, sounds, and advancement-linked achievements |
+| `progression.yml` | Periodic, statistic, and advancement point rewards |
+| `quests.yml` | Daily, weekly, and general quests |
+| `unlock-items.yml` | Unlock item groups and detection rules, including per-group `environments` |
+| `upgrades.yml` | Home upgrades |
+| `messages/<language>.yml` | Language files |
+| `guis/*.yml` | Editable GUI layouts and items |
+
+## Optional Integrations
+
+ChunkLock uses soft dependencies. These plugins are supported but not required.
+
+- Vault
+- PlaceholderAPI
+- ItemsAdder
+- Oraxen
+- Nexo
+- MythicMobs
+- MythicCrucible
+- ModelEngine
+- ExecutableItems
+- AdvancedItems
+- EcoItems
+
+## Notes
+
+- `/chunk` is a full alias of `/chunklock`.
+- Some placeholders are designed for scoreboards, holograms, or other PlaceholderAPI consumers and are not necessarily used by the default GUI.
+- Private warps are visible in the global warp browser, but only the owner and their team can use them.
+- Public warps are visible and teleportable for everyone.
