@@ -1,6 +1,6 @@
-# PixelEvents
+PixelEvents is a multi-event plugin for Paper and Purpur servers.
 
-PixelEvents bundles PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, and Bosses into one plugin with shared rewards.
+It bundles PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, and Bosses into one plugin with shared rewards, MiniMessage formatting, SQL or MySQL storage, PlaceholderAPI support, and soft integrations for protection, economy, vote, map, and custom item or mob plugins.
 
 [Download PixelEvents](https://builtbybit.com/resources/pixelevents.98817/)
 
@@ -9,15 +9,28 @@ PixelEvents bundles PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, a
 - Six event modules: PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, and Bosses.
 - Configurable automatic spawn timers, minimum online-player requirements, manual summon commands, named spawn points, and world selection.
 - Shared reward system supporting commands, Vault money, items, and experience.
+- Every module can be enabled or disabled in `config.yml`.
 - MiniMessage support for messages, holograms, pinata displays, and boss names.
+- Legacy `&` colors, hex colors, PlaceholderAPI, ItemsAdder font images and Nexo / Oraxen glyphs in every message, hologram, item name and mob name.
 - Built-in PlaceholderAPI expansion using `%pixelevents_*%`.
 - SQL storage with a fixed local SQLite database and optional MySQL support with table prefix.
+- Vote support through NuVotifier, VotifierPlus, or Votifier for PinataParty and ItemRain.
+- Random meteorite, airdrop, and boss spawns respect supported protection plugins.
+- Language files: English, Polish, Czech, Spanish, German, French.
 - Update checker with join notification permission.
 
 ## Compatibility
 
-- Minecraft: `1.19.4 - 26.3`
-- API: `Paper / Spigot`
+- Minecraft: `1.19.4 - 1.21.11`, `26.3`
+- API: `Paper / Purpur`
+- Java: `17+` (Minecraft 26.x servers require Java 25)
+- Legacy and modern names are both accepted in configs for particles, potion effects, enchantments and entity types (for example `REDSTONE` / `DUST`, `SLOW` / `SLOWNESS`, `DURABILITY` / `UNBREAKING`).
+- Sounds accept enum names (`ENTITY_GENERIC_EXPLODE`) or namespaced keys (`minecraft:entity.generic.explode`, custom resource-pack sounds).
+
+## Main Command
+
+- Root command: `/pixelevents`
+- Alias: `/pe`
 
 ## Commands
 
@@ -186,6 +199,9 @@ These permissions are read dynamically from the player's effective permissions.
 
 ## PlaceholderAPI
 
+- Expansion identifier: `pixelevents`
+- Placeholder format: `%pixelevents_<placeholder>%`
+
 ### PinataParty
 
 - `%pixelevents_pinata_votes_left%` — votes missing until the next vote-pool pinata summon.
@@ -244,3 +260,119 @@ Compatibility aliases:
 - `%pixelevents_meteorites_claim_<rank>%`
 - `%pixelevents_itemrain_collect_<rank>%`
 - `%pixelevents_itemrain_collected_<rank>%`
+
+## Modules
+
+Every module can be turned on or off without deleting its config file.
+
+```yaml
+modules:
+  pinata-party: true
+  item-rain: true
+  meteorites: true
+  airdrops: true
+  chat-reaction: true
+  bosses: true
+```
+
+Each module has its own `minimum-online-players` setting for automatic starts.
+
+## Database
+
+```yaml
+database:
+  type: SQL          # SQL = local SQLite, MYSQL = external MySQL server
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: pixelevents
+    username: root
+    password: change-me
+    ssl: false
+    prefix: pixelevents_   # table prefix, MySQL only
+```
+
+- `SQL` mode always stores data in `plugins/PixelEvents/storage/pixelevents.db`.
+- `MYSQL` mode supports an optional table prefix.
+
+## Language
+
+```yaml
+language: en
+```
+
+Available files in `plugins/PixelEvents/lang/`: `en`, `pl`, `cs`, `es`, `de`, `fr`. Every language file starts with a short formatting guide.
+
+## Text Formatting
+
+All messages, holograms, item names and mob names support:
+
+- MiniMessage: `<gradient:#FF6A00:#EE0979>Text</gradient>`, `<rainbow>`, `<bold>`, `<#FF8800>`
+- Hover and click: `<hover:show_text:'Tooltip'>`, `<click:run_command:'/spawn'>`
+- Legacy colors: `&c`, `&l`, `&#FF8800`
+- PlaceholderAPI placeholders, filled in for the player who receives the message
+- ItemsAdder font images: `%img_name%` (also without PlaceholderAPI)
+- Nexo / Oraxen glyphs: `<glyph:name>` (Nexo also `<g:name>`), spacing with `<shift:N>`
+
+Reward and display examples in the YAML files already include commented usage for ItemsAdder, Oraxen, Nexo, Crucible, MythicMobs and ModelEngine.
+
+## Spawn Points
+
+PinataParty and ItemRain ship without any spawn point. Add them with:
+
+```text
+/pixelevents pinata setspawn <name>
+/pixelevents itemrain setspawn <name>
+```
+
+Without a spawn point, automatic / vote / money events are skipped with a console warning - they never fall back to the world spawn.
+
+## Protection Plugins
+
+Random meteorite, airdrop, and boss spawns respect protection plugins when they are installed: WorldGuard, GriefPrevention, RedProtect, Towny, Lands, KingdomsX, FunnyGuilds, Guilds (guild claims are WorldGuard regions).
+
+- `protection.margin` keeps random spawns at least that many blocks away from any claim border.
+- If no safe place is found after `protection.attempts` tries, the spawn is skipped (it never falls back to world spawn).
+- Bosses and their helpers are teleported back when they walk into protected land (`protection.keep-out` in `bosses.yml`).
+- Meteorites never build or destroy blocks inside protected land.
+- If a protection plugin is installed but cannot be hooked, a warning is logged and every location is treated as protected until it is fixed.
+- Manual `summon` at your crosshair only checks the target block itself.
+
+## Configuration Files
+
+| File | Description |
+|---|---|
+| `config.yml` | Language, module toggles, database mode, MySQL settings, and update checker |
+| `pinataparty.yml` | PinataParty gameplay, rewards, vote pool, money pool, BossBar, sounds, displays, spawn points |
+| `itemrain.yml` | ItemRain templates, weighted drop items, particles, sounds, vote pool, money pool, spawn points |
+| `meteorites.yml` | Meteorite templates, structures, mobs, loot, protection-aware spawning, destruction, particles, sounds |
+| `airdrops.yml` | Airdrop templates, falling containers, loot, particles, claim settings, protection-aware spawning, sounds |
+| `chatreaction.yml` | Word rounds, math rounds, timing, and rewards |
+| `bosses.yml` | Boss templates, helpers, combat settings, particles, sounds, auto-remove, protection-aware spawning |
+| `lang/<language>.yml` | Editable language files |
+
+## Optional Integrations
+
+PixelEvents uses soft dependencies. These plugins are supported but not required.
+
+- Vault
+- PlaceholderAPI
+- NuVotifier
+- VotifierPlus
+- Votifier
+- WorldGuard
+- GriefPrevention
+- RedProtect
+- Towny
+- Lands
+- KingdomsX
+- FunnyGuilds
+- Guilds
+- dynmap
+- Oraxen
+- Nexo
+- ItemsAdder
+- MythicMobs
+- MythicCrucible
+- Crucible
+- ModelEngine
