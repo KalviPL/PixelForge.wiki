@@ -83,7 +83,3 @@ Examples:
 
 - `&#RRGGBB`
 - `#RRGGBB`
-
----
-
-**Configuration examples are intentionally omitted**, as requested.
