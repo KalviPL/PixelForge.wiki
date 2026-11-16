@@ -364,7 +364,3 @@ Looked-at player shop:
 - `%remaining%`
 - `%progress_bar%`
 - `%bar%`
-
----
-
-**Configuration examples are intentionally omitted**, as requested. This README contains the plugin overview, commands, permissions, and placeholders from the documentation.
