@@ -36,9 +36,6 @@ Each PixelForge project has its own documentation, including installation instru
 
 Browse the repositories to explore our projects and find the documentation you need.
 
-
----
-
 ## Find Us on BuiltByBit
 
 Explore our projects, discover available products, and visit our official BuiltByBit creator page.
@@ -53,7 +50,5 @@ Explore our projects, discover available products, and visit our official BuiltB
 *Create. Improve. Experience.*
 
 </p>
-
----
 
 ![PixelForge](https://i.ibb.co/XZtnkvLf/pixelforge.png)
