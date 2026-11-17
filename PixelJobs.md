@@ -30,31 +30,14 @@ Features
 Compatibility
 -------------
 
-| Platform | Versions |
-|---|---|
-| Paper | 1.19.4 - 26.3 |
-| Purpur | 1.19.4 - 26.3 |
-| Spigot | 1.19.4 - 26.3 |
+| Item | Supported |
+| --- | --- |
+| Server software | Paper, Spigot, Purpur, Folia |
+| Minecraft versions | 1.19.4 - 26.x |
 | Java | 17 or newer |
 
 One jar works on every supported version. Item, block and entity names that do not exist on your version
 (e.g. `pale_oak_log` on 1.19.4) are skipped automatically, so the same configs work everywhere.
-
-Installation
-------------
-
-1. Install [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin (e.g. EssentialsX or CMI).
-2. Put `PixelJobs.jar` into the `plugins` folder.
-3. (Optional) Install PlaceholderAPI, ItemsAdder, Nexo, Oraxen or MythicCrucible.
-4. Start the server. All files are created in `plugins/PixelJobs`.
-5. Edit the files and run `/pixeljobs reload`.
-
-> Vault is required - PixelJobs does not start without it. Vault alone does not store money, you also need an
-> economy plugin. A clear message in the console tells you when one of them is missing.
-
-> PixelJobs never overwrites files that already exist. To get the newest default `lang`, `gui` or `jobs` files after
-> an update, delete the folder (or file) and restart. Missing texts and GUI options are always taken from the
-> built-in defaults, so old files keep working.
 
 Commands
 --------
