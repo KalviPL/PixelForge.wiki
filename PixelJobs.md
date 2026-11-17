@@ -1,6 +1,3 @@
-PixelJobs
-=========
-
 PixelJobs is a fully configurable jobs plugin for Paper, Purpur and Spigot. Players join jobs, earn money and job XP
 for normal gameplay, level up, unlock milestone rewards and compete in leaderboards. Every job is a single YAML file
 built from triggers, effects, conditions and filters, so you can edit the 20 default jobs or create your own without
