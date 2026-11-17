@@ -2,7 +2,7 @@ AdvancedMOTD is a cross-platform MOTD and server-icon plugin for Paper, Bungee/W
 
 It lets you rotate multiple MOTD layouts, switch to seasonal MOTDs by date range, use MiniMessage / legacy / hex formatting, render built-in ping placeholders, and optionally randomize the server icon.
 
-[Download AdvancedMOTD](https://builtbybit.com/resources/advancedmotd.96770/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/advancedmotd.96770/)
 
 ## Features
 
