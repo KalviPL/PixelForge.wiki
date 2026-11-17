@@ -1,6 +1,6 @@
 ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each player starts with a single home chunk in a dedicated ChunkLock world and expands outward by unlocking neighboring chunks through configurable costs, quests, progression, upgrades, warps, and team systems.
 
-[Download ChunkLock](https://builtbybit.com/resources/chunklock-core.97731/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/chunklock-core.97731/)
 
 ## Features
 
