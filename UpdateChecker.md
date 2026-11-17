@@ -32,9 +32,11 @@ It inspects installed plugin jars, matches them against supported marketplaces, 
 
 ## Compatibility
 
-- Minecraft: `1.19.4 - 1.21.x`, `26.1 - 26.3`
-- API: `Paper`
-- Java: `17+` (Minecraft 26.x servers require Java 25)
+| Item | Supported |
+| --- | --- |
+| Server software | Paper, Spigot, Purpur, Folia |
+| Minecraft versions | 1.19.4 - 26.x |
+| Java | 17 or newer |
 
 ## Main Command
 
