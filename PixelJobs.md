@@ -36,9 +36,6 @@ Compatibility
 | Minecraft versions | 1.19.4 - 26.x |
 | Java | 17 or newer |
 
-One jar works on every supported version. Item, block and entity names that do not exist on your version
-(e.g. `pale_oak_log` on 1.19.4) are skipped automatically, so the same configs work everywhere.
-
 Commands
 --------
 
