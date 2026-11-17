@@ -1,6 +1,6 @@
 PixelMessage is a combined messaging and UI plugin for Paper servers.
 
-[Download PixelMessage](https://builtbybit.com/resources/pixelmessage.98772/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/pixelmessage.98772/)
 
 ## Features
 
