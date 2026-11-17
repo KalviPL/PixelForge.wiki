@@ -28,9 +28,11 @@ ChunkLock is a chunk-based progression gamemode plugin for Paper/Spigot. Each pl
 
 ## Compatibility
 
-- Minecraft: `1.21 - 1.21.x`, `26.3`
-- API: `Paper / Spigot`
-- Java: `17+` (Minecraft 26.x servers require Java 25)
+| Item | Supported |
+| --- | --- |
+| Server software | Paper, Spigot, Purpur, Folia |
+| Minecraft versions | 1.19.4 - 26.x |
+| Java | 17 or newer |
 
 ## Main Command
 
