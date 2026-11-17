@@ -21,11 +21,11 @@ It bundles PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, and Bosses
 
 ## Compatibility
 
-- Minecraft: `1.19.4 - 1.21.11`, `26.3`
-- API: `Paper / Purpur`
-- Java: `17+` (Minecraft 26.x servers require Java 25)
-- Legacy and modern names are both accepted in configs for particles, potion effects, enchantments and entity types (for example `REDSTONE` / `DUST`, `SLOW` / `SLOWNESS`, `DURABILITY` / `UNBREAKING`).
-- Sounds accept enum names (`ENTITY_GENERIC_EXPLODE`) or namespaced keys (`minecraft:entity.generic.explode`, custom resource-pack sounds).
+| Item | Supported |
+| --- | --- |
+| Server software | Paper, Spigot, Purpur, Folia |
+| Minecraft versions | 1.19.4 - 26.x |
+| Java | 17 or newer |
 
 ## Main Command
 
