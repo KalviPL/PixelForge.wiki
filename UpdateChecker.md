@@ -2,7 +2,7 @@ UpdateChecker is a marketplace update scanner for Paper servers.
 
 It inspects installed plugin jars, matches them against supported marketplaces, and shows the results in a paged in-game GUI with optional Discord webhook reporting.
 
-[Download UpdateChecker](https://builtbybit.com/resources/updatechecker.97386/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/updatechecker.97386/)
 
 ## Features
 
