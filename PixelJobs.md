@@ -3,7 +3,7 @@ for normal gameplay, level up, unlock milestone rewards and compete in leaderboa
 built from triggers, effects, conditions and filters, so you can edit the 20 default jobs or create your own without
 writing any code.
 
-**Download:**
+**Download:** [BuiltByBit](https://builtbybit.com/)
 
 Features
 --------
