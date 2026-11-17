@@ -1,1 +1,731 @@
-# SOON
+PixelJobs
+=========
+
+PixelJobs is a fully configurable jobs plugin for Paper, Purpur and Spigot. Players join jobs, earn money and job XP
+for normal gameplay, level up, unlock milestone rewards and compete in leaderboards. Every job is a single YAML file
+built from triggers, effects, conditions and filters, so you can edit the 20 default jobs or create your own without
+writing any code.
+
+**Download:** <!-- add the BuiltByBit link here -->
+
+Features
+--------
+
+- **20 ready-to-use jobs** - miner, lumberjack, farmer, fisherman, hunter, slayer, builder, smelter, toolsmith,
+  enchanter, beekeeper, alchemist, breeder, crafter, explorer, glider, gourmet, runner, swimmer and tamer.
+- **Create your own jobs** - one `.yml` file per job with triggers, effects, conditions, filters and formulas.
+- **Two XP modes** - `RESET` (XP starts from 0 every level) or `CUMULATIVE` (only the difference is needed).
+- **Levels from a list** - every entry in `level-xp-requirements` is one level. Add an entry = +1 level, remove one = -1 level.
+- **Reward tiers** - e.g. money every 10 blocks up to level 10, every 9 blocks up to level 20, and so on.
+- **Milestone rewards** - commands, messages, titles and sounds at chosen levels (10, 25, 40...).
+- **Job requirements** - e.g. the slayer can only be joined with hunter level 30. Shown automatically in the GUI.
+- **Dynamic rewards** - the fewer active workers a job has, the more it pays (supply and demand).
+- **Leaderboards** - TOP 10 of every job in a GUI with player heads, your exact position and a #1 announcement.
+- **Anti-exploit protection** - player placed blocks, cobblestone generators, spawners, AFK, PvP friends, alts and more.
+- **9 GUIs** - each in its own file, with sorting, pages, custom slots and full item / text customization.
+- **Text formatting everywhere** - legacy colours, hex, MiniMessage, gradients, rainbow, ItemsAdder / Nexo / Oraxen images.
+- **Custom items** - ItemsAdder, Nexo, Oraxen and MythicCrucible items in GUIs, job icons, rewards and filters.
+- **PlaceholderAPI** - 50+ placeholders, including ready-made leaderboard lines for holograms.
+- **SQLite or MySQL** - share jobs between servers with MySQL.
+- **7 languages** - English, Polish, German, Czech, Spanish, French and Italian.
+- **Update checker** - notifies admins about new versions.
+
+Compatibility
+-------------
+
+| Platform | Versions |
+|---|---|
+| Paper | 1.19.4 - 26.3 |
+| Purpur | 1.19.4 - 26.3 |
+| Spigot | 1.19.4 - 26.3 |
+| Java | 17 or newer |
+
+One jar works on every supported version. Item, block and entity names that do not exist on your version
+(e.g. `pale_oak_log` on 1.19.4) are skipped automatically, so the same configs work everywhere.
+
+Installation
+------------
+
+1. Install [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin (e.g. EssentialsX or CMI).
+2. Put `PixelJobs.jar` into the `plugins` folder.
+3. (Optional) Install PlaceholderAPI, ItemsAdder, Nexo, Oraxen or MythicCrucible.
+4. Start the server. All files are created in `plugins/PixelJobs`.
+5. Edit the files and run `/pixeljobs reload`.
+
+> Vault is required - PixelJobs does not start without it. Vault alone does not store money, you also need an
+> economy plugin. A clear message in the console tells you when one of them is missing.
+
+> PixelJobs never overwrites files that already exist. To get the newest default `lang`, `gui` or `jobs` files after
+> an update, delete the folder (or file) and restart. Missing texts and GUI options are always taken from the
+> built-in defaults, so old files keep working.
+
+Commands
+--------
+
+### Player Commands
+
+| Command | Permission | Description |
+|---|---|---|
+| `/jobs` | `pixeljobs.command.menu` | Opens the jobs menu. |
+| `/jobs join <job>` | `pixeljobs.command.join` | Joins a job. |
+| `/jobs leave <job>` | `pixeljobs.command.leave` | Opens the leave confirmation menu. |
+| `/jobs switch <old> <new>` | `pixeljobs.command.switch` | Changes one job to another. Both prices are checked first, so you never end up without a job. Alias: `change`. |
+| `/jobs levels <job>` | `pixeljobs.command.levels` | Level progression of a job. Alias: `level`. |
+| `/jobs info <job>` | `pixeljobs.command.info` | Job information menu (chat for the console). |
+| `/jobs list` | `pixeljobs.command.list` | List of all jobs in the chat. |
+| `/jobs stats` | `pixeljobs.command.stats` | Your job statistics (GUI). |
+| `/jobs stats <player>` | `pixeljobs.command.stats.others` | Statistics of another player. |
+| `/jobs top [job\|total]` | `pixeljobs.command.leaderboard` | Leaderboards (GUI). Aliases: `leaderboard`, `lb`, `ranking`. |
+| `/jobsleaderboard [job\|total]` | `pixeljobs.command.leaderboard` | Same as `/jobs top`. Aliases: `/jtop`, `/jobslb`, `/jobstop`. |
+| `/jobs help` | `pixeljobs.command.help` | Shows only the commands you can use. |
+
+`/jobs` aliases: `/job`, `/praca`, `/prace`.
+
+### Admin Commands
+
+The word `admin` is optional: `/pixeljobs admin givexp ...` and `/pixeljobs givexp ...` do the same.
+Most commands also work for offline players. Aliases: `/pjobs`, `/jobsadmin`.
+
+| Command | Permission | Description |
+|---|---|---|
+| `/pixeljobs reload` | `pixeljobs.admin.reload` | Reloads config, languages, GUIs and jobs. |
+| `/pixeljobs version` | `pixeljobs.admin.version` | Plugin version and update status. |
+| `/pixeljobs givexp <player> <job> <amount>` | `pixeljobs.admin.givexp` | Gives job XP. |
+| `/pixeljobs takexp <player> <job> <amount>` | `pixeljobs.admin.takexp` | Takes job XP (can lower the level). |
+| `/pixeljobs setxp <player> <job> <amount>` | `pixeljobs.admin.setxp` | Sets job XP. |
+| `/pixeljobs setlevel <player> <job> <level>` | `pixeljobs.admin.setlevel` | Sets the level. |
+| `/pixeljobs addlevel <player> <job> <amount>` | `pixeljobs.admin.addlevel` | Adds levels (negative = remove). |
+| `/pixeljobs join <player> <job>` | `pixeljobs.admin.join` | Adds a player to a job (ignores prices, limits and requirements). |
+| `/pixeljobs leave <player> <job\|all>` | `pixeljobs.admin.leave` | Removes a player from a job. |
+| `/pixeljobs switch <player> <old> <new>` | `pixeljobs.admin.switch` | Changes a player's job. |
+| `/pixeljobs reset <player> <job\|all>` | `pixeljobs.admin.reset` | Resets progress. |
+| `/pixeljobs resetall <job\|all>` | `pixeljobs.admin.resetall` | Resets the progress of every player. |
+| `/pixeljobs unlock <player> <job>` | `pixeljobs.admin.unlock` | Unlocks a locked job. |
+| `/pixeljobs lock <player> <job>` | `pixeljobs.admin.lock` | Locks a job again. |
+| `/pixeljobs info <player>` | `pixeljobs.admin.info` | Jobs of a player (also offline). |
+| `/pixeljobs open <player> [job]` | `pixeljobs.admin.open` | Opens the jobs menu (or the level menu of a job) for a player - useful for NPCs. |
+| `/pixeljobs refreshtop` | `pixeljobs.admin.refreshtop` | Refreshes the leaderboards right away. |
+
+Permissions
+-----------
+
+### Groups
+
+| Permission | Default | Description |
+|---|---|---|
+| `pixeljobs.*` | op | Every permission. |
+| `pixeljobs.user` | everyone | All player commands. |
+| `pixeljobs.admin` | op | All admin commands. |
+| `pixeljobs.command.*` | - | Every player command. |
+| `pixeljobs.admin.*` | - | Every admin command. |
+
+### Other Permissions
+
+| Permission | Description |
+|---|---|
+| `pixeljobs.command.stats.others` | `/jobs stats <player>` (default: op). |
+| `pixeljobs.update.notify` | Update notification on join (default: op). |
+| `pixeljobs.limit.<n>` | Maximum number of jobs at once, e.g. `pixeljobs.limit.5`. The highest one counts. |
+| `pixeljobs.job.<job>` | Unlocks a job that is not unlocked by default, e.g. `pixeljobs.job.slayer`. |
+
+A job can also need its own permission with `permission:` in the job file.
+
+Default Jobs
+------------
+
+| Job | Earns for | Notes |
+|---|---|---|
+| `miner` | Mining ores and stone with a pickaxe | +10% money below Y 0. |
+| `lumberjack` | Chopping logs | |
+| `farmer` | Harvesting fully grown crops | Sugar cane / cactus / bamboo columns count block by block. |
+| `fisherman` | Catching fish | |
+| `hunter` | Killing mobs | Killing players never counts. |
+| `slayer` | Killing players only | Requires hunter level 30. Friends, alts, AFK players and kill trading give nothing. |
+| `builder` | Placing blocks | Place - break - place loops give nothing. |
+| `smelter` | Taking items out of furnaces | |
+| `toolsmith` | Crafting tools | |
+| `enchanter` | Enchanting items | Value = levels spent. |
+| `beekeeper` | Breeding bees | Drinking honey costs money. |
+| `alchemist` | Brewing potions | Rare ingredients pay double from level 15. Drinking potions costs money. |
+| `breeder` | Breeding animals | |
+| `crafter` | Crafting items | Reversible crafts (iron block <-> ingots, nuggets...) and cheap bulk items are excluded. |
+| `explorer` | Entering newly generated chunks | Every chunk pays once, to the first explorer. |
+| `glider` | Flying with an elytra | |
+| `gourmet` | Eating food | Cooked dishes give more. Food that can be eaten when full is excluded. |
+| `runner` | Sprinting | |
+| `swimmer` | Swimming | |
+| `tamer` | Taming animals | Animals born from breeding give nothing. |
+
+Every job has 50 levels, reward tiers, milestone rewards at levels 10 / 25 / 40 / 50 and dynamic rewards.
+Set `enabled: false` in a job file to turn it off - it disappears from the GUI and the next job takes its slot,
+so there are no empty gaps.
+
+Creating a Job
+--------------
+
+1. Copy `jobs/_example.yml` (it explains every option and is not loaded).
+2. Rename it - the file name is the job ID, e.g. `hunter.yml` = `hunter`.
+3. Edit it and run `/pixeljobs reload`.
+
+Jobs can be placed in sub folders. Files starting with `_` are skipped. Jobs appear in the GUI in the order of the
+file names (A-Z); players can change the order with the sort button.
+
+```yaml
+enabled: true
+name: "<gradient:#FFD700:#FF8C00><b>Miner</b></gradient>"
+description: "&8&oLevel up by mining ores"
+icon: diamond_pickaxe              # vanilla item, player head or custom item (nexo:id, itemsadder:ns:id...)
+unlocked-by-default: true
+permission: ""                     # optional permission to join
+reset-on-quit: false               # true = leaving the job resets the progress (warning shown in the GUI)
+
+requirements:                      # optional - levels of other jobs needed to join
+  jobs:
+    hunter: 30
+
+join-price:
+  value: 0
+  type: coins                      # coins (Vault) or levels (vanilla XP levels)
+  display: "&a$%value%"
+
+level-xp-requirements:             # one entry = one level
+  - 100
+  - 120
+  - 150
+
+xp-gain-methods:
+  - trigger: mine_block
+    multiplier: 0.5
+    filters:
+      blocks: [ "*_ore" ]
+
+level-placeholders:
+  - id: "money"
+    value: "0.4 * %level%"
+  - id: "every"
+    value:
+      1: 10                        # levels 1-10: every 10 blocks
+      11: 9                        # levels 11-20: every 9 blocks
+      21: 8                        # levels 21+: every 8 blocks
+
+effects:
+  - id: give_money
+    args:
+      every: "%every%"
+      amount: "%money%"
+    triggers:
+      - mine_block
+    filters:
+      blocks: [ "*_ore" ]
+```
+
+### Levels
+
+Every entry in `level-xp-requirements` is one level. With `starting-level: 1`, entry #1 is the XP for level 2,
+entry #2 for level 3, and so on. Insert `110` between `100` and `120` and the job gets one more level; remove an
+entry and it has one level less. The level GUI shows one tile per entry automatically, and players above the new
+maximum are moved down to it.
+
+Instead of a list you can use `xp-formula` (e.g. `"100 * %level%"`) with `max-level`.
+
+How the numbers are used depends on `jobs.xp-mode` in `config.yml`:
+
+| Mode | With 100, 120, 150 |
+|---|---|
+| `RESET` | 100 XP for the 1st level up, then another 120 XP, then another 150 XP. |
+| `CUMULATIVE` | 100 XP for the 1st level up, then only 20 XP (to reach 120), then only 30 XP (to reach 150). |
+
+You can switch modes at any time - progress is stored as "level + XP inside the level".
+
+### Formulas
+
+Every number can be a plain number, a formula or level tiers.
+
+| Variable | Description |
+|---|---|
+| `%level%` | Job level of the player. |
+| `%v%` | Value of the trigger (see Triggers). |
+| `%workers%` | Active players with this job. |
+| `%online%` | Online players. |
+| `%<id>%` | Any `level-placeholders` entry of this job (e.g. `%money%`). |
+| any PAPI placeholder | Numeric PlaceholderAPI placeholders. |
+
+Functions: `ceil`, `floor`, `round`, `abs`, `sqrt`, `min`, `max`, `pow`, `log`, `ln`, `clamp(x, min, max)`,
+`random(min, max)`. Operators: `+ - * / % ^` and `> < >= <= == != && || !`.
+
+### Triggers
+
+| Trigger | Value (`%v%`) | Description |
+|---|---|---|
+| `mine_block` | 1 | Breaking a block. |
+| `mine_block_cascade` | 1 per block | Sugar cane / cactus / bamboo / kelp columns. |
+| `place_block` | 1 | Placing a block. |
+| `kill` | Max health of the victim | Killing a mob or a player. |
+| `breed` | 1 | Breeding two animals. |
+| `tame` | 1 | Taming an animal. |
+| `shear` | 1 | Shearing a sheep / mooshroom / snow golem. |
+| `milk` | 1 | Milking a cow / goat. |
+| `catch_fish` | Amount caught | Fishing. |
+| `consume` | 1 | Eating or drinking. |
+| `craft` | Amount crafted | Crafting (shift-click supported). |
+| `smelt` | Amount taken out | Furnace / smoker / blast furnace. |
+| `enchant_item` | Level cost | Enchanting table. |
+| `brew` | Potions brewed | Brewing stand (the player that used it last). |
+| `harvest` | 1 | Right-click harvesting (sweet / glow berries). |
+| `explore` | 1 | Entering a newly generated chunk first. |
+| `run` | Blocks (10 per trigger) | Sprinting on land. |
+| `swim` | Blocks (10 per trigger) | Sprint-swimming in water. |
+| `glide` | Blocks (10 per trigger) | Flying with an elytra. |
+
+### Effects
+
+| Effect | Args | Description |
+|---|---|---|
+| `give_money` | `amount` | Money via Vault (affected by dynamic rewards and `money_multiplier`). |
+| `take_money` | `amount` | Takes money. |
+| `give_xp` | `amount` | Vanilla XP points. |
+| `give_job_xp` | `amount`, `job` | Job XP (only for joined jobs). |
+| `send_message` | `message` | Chat message (text or list). |
+| `broadcast` | `message` | Message to everyone. |
+| `run_command` | `command` | Console command, `%player%` supported. |
+| `player_command` | `command` | Command run by the player. |
+| `play_sound` | `sound`, `volume`, `pitch`, `category` | Plays a sound. |
+| `send_title` | `title`, `subtitle`, `fade-in`, `stay`, `fade-out` | Title on the screen. |
+| `send_actionbar` | `message` | Action bar message. |
+| `give_item` | `item`, `amount` | Gives an item (custom items supported). |
+| `potion_effect` | `effect`, `level`, `duration`, `particles` | Potion effect. |
+| `money_multiplier` | `multiplier` | Passive - multiplies the money of this job. |
+| `xp_multiplier` | `multiplier` | Passive - multiplies the XP of this job. |
+
+Extra args available on every effect:
+
+| Arg | Description |
+|---|---|
+| `every: 10` | Runs once every 10 triggers (number, formula or level tiers). |
+| `chance: 25` | % chance to run. |
+| `require: "%level% >= 5"` | Formula that must be true. |
+| `every-levels: 5` | (`level-up-effects`) only every 5th level. |
+| `at-level: 20` | (`level-up-effects`) only at level 20. |
+
+### Conditions
+
+Add `inverse: true` to any condition to negate it.
+
+| Condition | Args | Description |
+|---|---|---|
+| `in_mainhand` / `in_offhand` | `items` | Item in hand. |
+| `in_world` | `worlds` | Player world. |
+| `in_biome` | `biomes` | Biome of the trigger location. |
+| `above_y` / `below_y` | `y` | Height of the trigger location. |
+| `has_permission` | `permission` | Player permission. |
+| `min_level` / `max_level` | `level` | Job level. |
+| `is_day` / `is_night` / `is_storm` / `is_sneaking` | - | World / player state. |
+| `in_gamemode` | `gamemodes` | Player gamemode. |
+| `expression` | `expression` | Any formula, e.g. `"%level% >= 10 && %workers% < 5"`. |
+| `placeholder_equals` | `placeholder`, `value` | Compares a PlaceholderAPI placeholder. |
+
+### Filters
+
+Filters narrow down which trigger occurrences count. They work on `xp-gain-methods` and `effects`.
+
+| Filter | Description |
+|---|---|
+| `blocks: [ stone, "#logs", "*_ore" ]` | Block of the trigger - names, vanilla tags (`#`) or wildcards (`*`). |
+| `items: [ diamond_pickaxe ]` | Tool used, crafted / smelted / eaten / caught item, brewing ingredient. Custom items supported. |
+| `entities: [ zombie, player ]` | Entity killed / bred / tamed / sheared / milked. |
+| `fully_grown: true` | Crops must be fully grown. |
+| `player_placed: true / false` | `true` = only player placed blocks, `false` = only natural blocks. |
+| `exclude_blocks` / `exclude_items` / `exclude_entities` | The opposite - these never count, everything else does. |
+
+### Milestone Rewards
+
+```yaml
+level-rewards:
+  enabled: true
+  rewards:
+    10:
+      commands:
+        - "[console] give %player% minecraft:diamond 3"
+      display:
+        - "&b3x Diamond"
+    40:
+      commands:
+        - "[console] give %player% minecraft:netherite_scrap 2"
+        - "[broadcast] <gradient:#FFD700:#FF8C00>%player%</gradient> &freached &eLevel 40 &fin %job%&f!"
+        - "[title] <b>LEVEL 40!</b>;%job%"
+        - "[sound] entity_player_levelup 1 0.8"
+      display:
+        - "&52x Netherite Scrap"
+```
+
+Change, add or remove levels freely. Prefixes: `[console]` (default), `[player]`, `[message]`, `[broadcast]`,
+`[actionbar]`, `[title] title;subtitle`, `[sound] sound volume pitch`. Placeholders: `%player%`, `%uuid%`,
+`%level%`, `%job%`, `%job_id%` and PlaceholderAPI. `display` lines are shown in the level GUI, on the job icon
+(next bonus) and in the chat.
+
+### Requirements
+
+```yaml
+requirements:
+  jobs:
+    hunter: 30
+    miner: 15
+```
+
+The player must have reached these job levels before joining. The level counts even if the player has left that job.
+Requirements are shown automatically on the job icon, in the info menu and in `/jobs info` - one line per
+requirement with ✔ / ✖. Admins can bypass them with `/pixeljobs join`.
+
+Dynamic Rewards
+---------------
+
+The fewer active workers (online players with the job, not AFK) a job has, the more it pays. The result is a
+multiplier applied to the money and / or XP of the job.
+
+```yaml
+dynamic-rewards:
+  enabled: true
+  mode: COUNT              # COUNT or SHARE
+  target-players: 5        # COUNT: normal number of workers
+  target-share: 15.0       # SHARE: normal % of online players
+  bonus-per-player: 5.0    # +% for every missing worker
+  penalty-per-player: 3.0  # -% for every worker above the normal amount
+  min-multiplier: 0.5
+  max-multiplier: 2.0
+  affect-money: true
+  affect-xp: true
+```
+
+How it is calculated (every `dynamic-rewards.update-interval-seconds` from `config.yml`):
+
+1. **Normal amount** - `target-players` (COUNT) or `online players * target-share / 100` (SHARE).
+2. **Difference** - normal amount minus active workers.
+3. **Percent** - missing workers x `bonus-per-player`, or extra workers x `penalty-per-player`.
+4. **Multiplier** - `1 + percent / 100`, kept between `min-multiplier` and `max-multiplier`.
+
+| Active workers (normal = 5) | Result |
+|---|---|
+| 0 | +25% -> x1.25 |
+| 2 | +15% -> x1.15 |
+| 5 | x1.00 |
+| 9 | -12% -> x0.88 |
+| 30 | -75% -> limited to x0.50 |
+
+With `enabled: false` rewards are always x1 and nothing about workers or the multiplier is shown in the GUI or messages.
+
+Leaderboards
+------------
+
+`/jobs top` opens a GUI with every job and the total ranking (sum of all levels). Each icon previews the TOP 3
+and your position. Clicking a job shows its TOP 10 on a podium with player heads (also offline players).
+
+- **Your position** - always visible, also outside the TOP (e.g. #57), with the player right above you and how many levels you need.
+- **Free places** - shown as "this place can be yours!".
+- **Switching** - arrows to the previous / next ranking.
+- **New leader** - a broadcast when somebody takes #1 (`leaderboard.announce-new-leader`).
+- **Places** - every entry of `positions` in `gui/leaderboard-job.yml` is one place. Add entries to show more players.
+
+```yaml
+leaderboard:
+  enabled: true
+  refresh-interval-seconds: 300
+  size: 10
+  announce-new-leader: true
+```
+
+Example hologram (DecentHolograms, FancyHolograms...):
+
+```yaml
+- "&6&lTOP Miners"
+- "%pixeljobs_top_miner_1_line%"
+- "%pixeljobs_top_miner_2_line%"
+- "%pixeljobs_top_miner_3_line%"
+```
+
+Anti-Exploit Protection
+-----------------------
+
+| Protection | Option | Description |
+|---|---|---|
+| Player placed blocks | `protection.placed-blocks` | Placed blocks give no mining rewards. Saved in the chunks, survives restarts. Planted crops still count when grown. |
+| Block generators | `protection.block-generators` | Cobblestone / stone / basalt / obsidian from lava + water count as placed. |
+| Place - break loops | `protection.place-break-cooldown-seconds` | Builder gets nothing for re-placing blocks it just broke. |
+| Spawner mobs | `protection.spawner-mobs-multiplier` | Reward multiplier for spawner mobs (default 0). |
+| Creative | `protection.ignore-creative` | Creative / spectator players get nothing. |
+| AFK | `afk`, `jobs.prevent-*-while-afk` | No XP / money while AFK. Being pushed by water or pistons is not activity. |
+| PvP friends | `protection.player-kills.friends` | ChunkLock friends, same scoreboard team, same party / town / faction / clan / land (PlaceholderAPI). |
+| PvP alts | `protection.player-kills.ignore-same-ip` | Victim with the same IP. |
+| PvP AFK victims | `protection.player-kills.ignore-afk-victims` | AFK victims give nothing. |
+| Kill trading | `protection.player-kills.same-victim-cooldown-minutes` | Same victim again within X minutes. |
+| Bred tames | `protection.ignore-bred-tames` | Animals born from breeding give nothing for taming. |
+| Movement | `movement.min-straight-ratio` | Circles, pools, AFK machines, vehicles, creative flight, riptide and teleports give nothing. |
+| Explore | `movement.explore-enabled` | Only newly generated chunks, each pays once. |
+
+GUIs
+----
+
+Every GUI has its own file in `plugins/PixelJobs/gui`.
+
+| File | Opened with | Description |
+|---|---|---|
+| `jobs.yml` | `/jobs` | Job selection, player info, sort button, leaderboard button. |
+| `levels.yml` | Click a joined job, `/jobs levels <job>` | Level progression - one tile per level. |
+| `leave.yml` | Right-click a joined job, `/jobs leave <job>` | Leave confirmation. |
+| `info.yml` | Shift + left-click a job, `/jobs info <job>` | Job information with join / leave button. |
+| `stats.yml` | `/jobs stats [player]` | Statistics of a player. |
+| `leaderboard.yml` | `/jobs top` | All leaderboards. |
+| `leaderboard-job.yml` | `/jobs top <job>` | TOP 10 of one job. |
+
+### Sorting
+
+The sort button in `/jobs` changes the order per player (remembered after restarts). Left-click = next mode,
+right-click = previous mode.
+
+| Mode | Description |
+|---|---|
+| `default` | Order of the job files (A-Z). |
+| `level` | Highest level of the player first. |
+| `total-most` / `total-least` | Most / fewest players with the job (online + offline). |
+| `online-most` / `online-least` | Most / fewest online players with the job. |
+| `joined` | Jobs the player has joined first. |
+
+### Item Options
+
+Every `item`, `icon`, `item-inactive` and mask material uses the item lookup format:
+
+```yaml
+item: diamond
+item: arrow name:"&fNext Page"
+item: player_head texture:eyJ0ZXh0dXJlcyI6...
+item: player_head head:%player%
+item: player_head uuid:%uuid%
+item: diamond amount:3 glow:true model:1001
+item: "nexo:arrow_right name:\"<gradient:#55FF55:#00AA00>Next Page</gradient>\""
+```
+
+| Option | Description |
+|---|---|
+| `name:"..."` | Display name. |
+| `texture:<base64>` | Head texture (value from minecraft-heads.com). |
+| `head:<player>` | Head of an online player. |
+| `uuid:<uuid>` | Head of any player, also offline. |
+| `amount:<n>` | Amount. |
+| `glow:true` | Enchantment glint. |
+| `model:<n>` | Custom model data. |
+
+### Buttons and Custom Slots
+
+Buttons use `location` (`row`, `column`) or a list of `locations`. Navigation buttons use arrow heads:
+green for pages, orange for "back", red X for close. Every GUI supports `custom-slots`:
+
+```yaml
+custom-slots:
+  - item: "emerald name:\"&aShop\""
+    lore: [ "&7Click to open the shop" ]
+    location: { row: 6, column: 1 }
+    commands: [ "shop" ]            # run by the player
+    console-commands: [ ]           # run by the console, %player% supported
+    close: true
+```
+
+Text Formatting
+---------------
+
+All formats can be mixed in language files, GUIs and jobs - including output copied from web gradient editors.
+
+| Format | Example |
+|---|---|
+| Legacy | `&a &l &o &n &m &k &r` |
+| Hex | `&#FF8800`, `{#FF8800}`, `&x&F&F&8&8&0&0` |
+| MiniMessage | `<red>`, `<#FF8800>`, `<bold>`, `<italic>`, `<underlined>`, `<strikethrough>`, `<reset>` |
+| Gradient | `<gradient:#FF0000:#FFFF00>Text</gradient>` |
+| Rainbow | `<rainbow>Text</rainbow>` |
+| Language text | `{lang:gui.jobs.title}` |
+| Shortcuts | `:star:`, `:heart:`... from `text.replacements` in `config.yml` |
+| PlaceholderAPI | `%vault_eco_balance%` |
+
+### Images and Emojis
+
+| Plugin | Format |
+|---|---|
+| ItemsAdder | `%img_name%` or `:name:` |
+| Nexo / Oraxen | `<glyph:name>` (`<glyph:name:colorable>` keeps the text colour) |
+
+```yaml
+title: "%img_offset_-8%%img_jobs_menu%"          # custom GUI background (ItemsAdder)
+name: "%img_pickaxe_icon% <gradient:#FFD700:#FF8C00><b>Miner</b></gradient>"
+```
+
+Your own shortcuts:
+
+```yaml
+text:
+  replacements:
+    ":money:": "%img_money_icon%"      # ItemsAdder
+    ":coin:": "<glyph:coin>"           # Nexo / Oraxen
+    ":star:": "★"                      # plain unicode, no resource pack needed
+```
+
+Custom Items
+------------
+
+Custom items work in GUI icons, job icons, the mask, the `give_item` effect, `items` filters and the
+`in_mainhand` / `in_offhand` conditions.
+
+| Plugin | Format | Example |
+|---|---|---|
+| ItemsAdder | `itemsadder:namespace:id` or `ia:namespace:id` | `itemsadder:myitems:ruby` |
+| Nexo | `nexo:id` | `nexo:gold_trophy` |
+| Oraxen | `oraxen:id` | `oraxen:ruby_pickaxe` |
+| MythicCrucible / MythicMobs | `mythiccrucible:id`, `crucible:id` or `mythic:id` | `mythiccrucible:fire_sword` |
+
+Custom items keep their own name and lore unless you set `name` / `lore` in the GUI file.
+
+Placeholders
+------------
+
+Requires PlaceholderAPI. `<job>` = job ID (file name), e.g. `miner`. `<n>` = 1, 2, 3...
+
+### Player
+
+| Placeholder | Description |
+|---|---|
+| `%pixeljobs_jobs_count%` | Number of jobs the player has (alias: `in_jobs`). |
+| `%pixeljobs_limit%` | Max jobs the player can have (alias: `max_jobs`). |
+| `%pixeljobs_free_slots%` | Jobs the player can still join. |
+| `%pixeljobs_jobs%` | Names of the player's jobs. |
+| `%pixeljobs_jobs_ids%` | IDs of the player's jobs. |
+| `%pixeljobs_has_job%` | `true` / `false`. |
+| `%pixeljobs_job_<n>%` | Name of the n-th job of the player. |
+| `%pixeljobs_job_<n>_id\|level\|xp\|required_xp\|progress%` | Details of the n-th job. |
+| `%pixeljobs_main_job%` | Job with the highest level (also `_id`, `_level`). |
+| `%pixeljobs_total_level%` | Sum of the levels of all joined jobs. |
+| `%pixeljobs_total_position%` | Exact position in the total ranking. |
+| `%pixeljobs_total_rank%` | Place in the cached TOP of the total ranking (or `-`). |
+| `%pixeljobs_is_afk%` | `true` / `false`. |
+
+### Job of the Player
+
+| Placeholder | Description |
+|---|---|
+| `%pixeljobs_<job>_level%` | Level. |
+| `%pixeljobs_<job>_next_level%` | Next level. |
+| `%pixeljobs_<job>_xp%` | XP in the current level. |
+| `%pixeljobs_<job>_required_xp%` | XP needed for the next level. |
+| `%pixeljobs_<job>_remaining_xp%` | XP still missing. |
+| `%pixeljobs_<job>_progress%` | Progress in %. |
+| `%pixeljobs_<job>_progress_bar%` | Progress bar. |
+| `%pixeljobs_<job>_total_xp%` | All XP ever earned in the job. |
+| `%pixeljobs_<job>_active%` | `true` / `false` (alias: `has`). |
+| `%pixeljobs_<job>_unlocked%` | `true` / `false`. |
+| `%pixeljobs_<job>_rank%` | Place in the TOP list (or `-`). |
+| `%pixeljobs_<job>_position%` | Exact position, also outside the TOP. |
+| `%pixeljobs_<job>_next_bonus_level%` | Next level with a milestone reward. |
+
+### Job (Global)
+
+| Placeholder | Description |
+|---|---|
+| `%pixeljobs_<job>_name%` | Display name. |
+| `%pixeljobs_<job>_max_level%` | Max level. |
+| `%pixeljobs_<job>_total%` | Players that have the job (online + offline). |
+| `%pixeljobs_<job>_online%` | Online players with the job. |
+| `%pixeljobs_<job>_workers%` | Active workers (online, not AFK). |
+| `%pixeljobs_<job>_multiplier%` | Dynamic reward multiplier, e.g. `1.25`. |
+| `%pixeljobs_<job>_multiplier_percent%` | Multiplier in %, e.g. `+25%`. |
+| `%pixeljobs_jobs_available%` | Number of enabled jobs. |
+
+### Leaderboards
+
+| Placeholder | Description |
+|---|---|
+| `%pixeljobs_top_<job>_<rank>_name\|level\|xp\|uuid%` | Player on a place, e.g. `%pixeljobs_top_miner_1_name%`. |
+| `%pixeljobs_top_total_<rank>_name\|level\|xp\|uuid%` | Total ranking (sum of all levels). |
+| `%pixeljobs_top_<job\|total>_<rank>_line%` | Ready line `1. Steve - Lvl. 50` for holograms. |
+| `%pixeljobs_top_<job\|total>_size%` | Players in the ranking. |
+| `%pixeljobs_top_<job\|total>_name%` | Name of the ranking. |
+
+Database
+--------
+
+```yaml
+storage:
+  type: SQLITE                 # SQLITE or MYSQL
+  table-prefix: "pixeljobs_"
+  save-interval-seconds: 300
+  sqlite:
+    file: "data.db"            # inside plugins/PixelJobs/data/
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft"
+    username: "root"
+    password: ""
+    use-ssl: false
+    properties: "useUnicode=true&characterEncoding=utf8&autoReconnect=true"
+```
+
+All database files are kept in `plugins/PixelJobs/data/`. Use MySQL / MariaDB to share jobs between servers.
+Data is saved every `save-interval-seconds`, on quit and on shutdown.
+
+Languages
+---------
+
+Language files are in `plugins/PixelJobs/lang`: `en`, `pl`, `de`, `cs`, `es`, `fr`, `it`. Set the language with
+`language:` in `config.yml`. You can create your own file (e.g. `lang/nl.yml`) and set `language: nl` - missing
+texts fall back to English.
+
+The prefix can be changed or removed in the language file. Use `%prefix%` anywhere to place it yourself.
+
+Configuration Files
+-------------------
+
+| File | Description |
+|---|---|
+| `config.yml` | Language, database, leaderboards, job limit, XP mode, AFK, protection, movement, text shortcuts, placeholder list. |
+| `jobs/*.yml` | One file per job. `_example.yml` explains every option. |
+| `gui/*.yml` | One file per GUI. |
+| `lang/*.yml` | Translations. |
+| `data/` | Database files. |
+
+Main options of `config.yml`:
+
+| Option | Default | Description |
+|---|---|---|
+| `language` | `en` | Language file. |
+| `update-checker.enabled` | `true` | Checks for new versions. |
+| `disabled-in-worlds` | `[ ]` | Worlds without jobs. |
+| `jobs.limit` | `3` | Jobs at once (more with `pixeljobs.limit.<n>`). |
+| `jobs.starting-level` | `1` | Level every job starts at. |
+| `jobs.xp-mode` | `RESET` | `RESET` or `CUMULATIVE`. |
+| `jobs.prevent-levelling-while-afk` | `true` | No XP while AFK. |
+| `jobs.prevent-rewards-while-afk` | `true` | No money / effects while AFK. |
+| `jobs.reset-on-quit-relocks` | `false` | `reset-on-quit` locks jobs that are not unlocked by default again. |
+| `afk.timeout-seconds` | `300` | Time without activity before a player is AFK. |
+| `dynamic-rewards.update-interval-seconds` | `10` | How often active workers are counted. |
+| `dynamic-rewards.count-afk-players` | `false` | Count AFK players as workers. |
+| `movement.distance-per-trigger` | `10` | Blocks per run / swim / glide trigger. |
+| `movement.min-straight-ratio` | `0.5` | Anti-circle protection. |
+| `notifications.xp-actionbar` | `true` | XP in the action bar. |
+| `notifications.money-actionbar` | `true` | Money in the action bar. |
+| `level-up.*` | | Level up message, title and sound. |
+
+Optional Integrations
+---------------------
+
+| Plugin | Used for |
+|---|---|
+| [Vault](https://www.spigotmc.org/resources/vault.34315/) | **Required** - money rewards and job prices. |
+| PlaceholderAPI | Placeholders in PixelJobs texts and PixelJobs placeholders in other plugins, PvP friend detection. |
+| ItemsAdder | Custom items and images (`%img_name%`, `:name:`). |
+| Nexo | Custom items and glyphs (`<glyph:name>`). |
+| Oraxen | Custom items and glyphs. |
+| MythicCrucible / MythicMobs | Custom items. |
+| ChunkLock | Friends are not counted for slayer rewards. |
+
+Notes
+-----
+
+- XP only applies to jobs a player has joined. Giving XP for a job the player has not joined does nothing and logs a warning.
+- Disabled jobs keep the progress of players - enable them again and nothing is lost.
+- `/pixeljobs reload` reloads everything: config, languages, GUIs and jobs. Open menus are closed.
