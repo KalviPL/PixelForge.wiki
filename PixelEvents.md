@@ -2,7 +2,7 @@ PixelEvents is a multi-event plugin for Paper and Purpur servers.
 
 It bundles PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, and Bosses into one plugin with shared rewards, MiniMessage formatting, SQL or MySQL storage, PlaceholderAPI support, and soft integrations for protection, economy, vote, map, and custom item or mob plugins.
 
-[Download PixelEvents](https://builtbybit.com/resources/pixelevents.98817/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/pixelevents.98817/)
 
 ## Features
 
