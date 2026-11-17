@@ -34,16 +34,6 @@ Compatibility
 
 Items, enchantments and potions that do not exist on your Minecraft version (for example `MACE` on 1.19.4) are skipped automatically, so one configuration works on every version.
 
-Installation
-------------
-
-1.  Install **Vault** and an economy plugin.
-2.  Put `PixelMarket.jar` into the `plugins` folder.
-3.  Start the server. All configuration files are created in `plugins/PixelMarket/`.
-4.  Edit the files and run `/pixelmarket reload`.
-
-> PixelMarket never overwrites files that already exist. After an update, new options from the default files can be copied over manually, or the file can be deleted so a fresh one is generated.
-
 Main Command
 ------------
 
