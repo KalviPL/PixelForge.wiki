@@ -25,9 +25,11 @@ It lets you rotate multiple MOTD layouts, switch to seasonal MOTDs by date range
 
 ## Compatibility
 
-- Platform: `Paper`, `Bungee / Waterfall`, `Velocity`
-- Minecraft (Paper): `1.19.4 - 26.3`
-- Java: `17+` (Minecraft 26.x servers require Java 25)
+| Item | Supported |
+| --- | --- |
+| Server software | Paper, Spigot, Purpur, Folia, Bungee, Waterfall, Velocity |
+| Minecraft versions | 1.19.4 - 26.x |
+| Java | 17 or newer |
 
 ## Main Command
 
