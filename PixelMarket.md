@@ -703,7 +703,7 @@ Languages
 Messages are in the `lang/` folder. Choose the language in `config.yml`:
 
 ```yaml
-language: en    # en, pl, de, es, fr, cs
+language: en    # en, pl, de, es, fr, cs, it
 ```
 
 You can add your own language, e.g. copy `lang/en.yml` to `lang/it.yml` and set `language: it`. Missing messages fall back to English.
