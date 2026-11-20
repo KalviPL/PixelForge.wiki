@@ -1,16 +1,20 @@
+PixelJobs
+=========
+
 PixelJobs is a fully configurable jobs plugin for Paper, Purpur and Spigot. Players join jobs, earn money and job XP
 for normal gameplay, level up, unlock milestone rewards and compete in leaderboards. Every job is a single YAML file
-built from triggers, effects, conditions and filters, so you can edit the 20 default jobs or create your own without
+built from triggers, effects, conditions and filters, so you can edit the 21 default jobs or create your own without
 writing any code.
 
-**Download:** [BuiltByBit](https://builtbybit.com/)
+**Download:** <!-- add the BuiltByBit link here -->
 
 Features
 --------
 
-- **20 ready-to-use jobs** - miner, lumberjack, farmer, fisherman, hunter, slayer, builder, smelter, toolsmith,
-  enchanter, beekeeper, alchemist, breeder, crafter, explorer, glider, gourmet, runner, swimmer and tamer.
-- **Create your own jobs** - one `.yml` file per job with triggers, effects, conditions, filters and formulas.
+- **21 ready-to-use jobs** - miner, lumberjack, farmer, fisherman, hunter, slayer, builder, smelter, toolsmith,
+  enchanter, beekeeper, alchemist, archaeologist, breeder, crafter, explorer, glider, gourmet, runner, swimmer and tamer.
+- **Create your own jobs** - one `.yml` file per job built from 35 triggers, 27 effects, 54 conditions, 24 filters
+  and 13 mutators, with formulas everywhere.
 - **Two XP modes** - `RESET` (XP starts from 0 every level) or `CUMULATIVE` (only the difference is needed).
 - **Levels from a list** - every entry in `level-xp-requirements` is one level. Add an entry = +1 level, remove one = -1 level.
 - **Reward tiers** - e.g. money every 10 blocks up to level 10, every 9 blocks up to level 20, and so on.
@@ -19,6 +23,7 @@ Features
 - **Dynamic rewards** - the fewer active workers a job has, the more it pays (supply and demand).
 - **Leaderboards** - TOP 10 of every job in a GUI with player heads, your exact position and a #1 announcement.
 - **Anti-exploit protection** - player placed blocks, cobblestone generators, spawners, AFK, PvP friends, alts and more.
+- **Permission multipliers** - `pixeljobs.xpmultiplier.<percent>` and `pixeljobs.moneymultiplier.<percent>` for ranks.
 - **9 GUIs** - each in its own file, with sorting, pages, custom slots and full item / text customization.
 - **Text formatting everywhere** - legacy colours, hex, MiniMessage, gradients, rainbow, ItemsAdder / Nexo / Oraxen images.
 - **Custom items** - ItemsAdder, Nexo, Oraxen and MythicCrucible items in GUIs, job icons, rewards and filters.
@@ -35,6 +40,25 @@ Compatibility
 | Server software | Paper, Spigot, Purpur, Folia |
 | Minecraft versions | 1.19.4 - 26.x |
 | Java | 17 or newer |
+
+One jar works on every supported version. Item, block and entity names that do not exist on your version
+(e.g. `pale_oak_log` on 1.19.4) are skipped automatically, so the same configs work everywhere.
+
+Installation
+------------
+
+1. Install [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin (e.g. EssentialsX or CMI).
+2. Put `PixelJobs.jar` into the `plugins` folder.
+3. (Optional) Install PlaceholderAPI, ItemsAdder, Nexo, Oraxen or MythicCrucible.
+4. Start the server. All files are created in `plugins/PixelJobs`.
+5. Edit the files and run `/pixeljobs reload`.
+
+> Vault is required - PixelJobs does not start without it. Vault alone does not store money, you also need an
+> economy plugin. A clear message in the console tells you when one of them is missing.
+
+> PixelJobs never overwrites files that already exist. To get the newest default `lang`, `gui` or `jobs` files after
+> an update, delete the folder (or file) and restart. Missing texts and GUI options are always taken from the
+> built-in defaults, so old files keep working.
 
 Commands
 --------
@@ -104,6 +128,8 @@ Permissions
 | `pixeljobs.update.notify` | Update notification on join (default: op). |
 | `pixeljobs.limit.<n>` | Maximum number of jobs at once, e.g. `pixeljobs.limit.5`. The highest one counts. |
 | `pixeljobs.job.<job>` | Unlocks a job that is not unlocked by default, e.g. `pixeljobs.job.slayer`. |
+| `pixeljobs.xpmultiplier.<percent>` | More job XP in every job, e.g. `pixeljobs.xpmultiplier.50` = +50% (x1.5). The highest one counts. |
+| `pixeljobs.moneymultiplier.<percent>` | More job money in every job, e.g. `pixeljobs.moneymultiplier.100` = x2. The highest one counts. |
 
 A job can also need its own permission with `permission:` in the job file.
 
@@ -124,6 +150,7 @@ Default Jobs
 | `enchanter` | Enchanting items | Value = levels spent. |
 | `beekeeper` | Breeding bees | Drinking honey costs money. |
 | `alchemist` | Brewing potions | Rare ingredients pay double from level 15. Drinking potions costs money. |
+| `archaeologist` | Brushing suspicious sand / gravel | Requires a brush. Player placed suspicious blocks give nothing. Lucky emerald finds from level 20. Minecraft 1.20+. |
 | `breeder` | Breeding animals | |
 | `crafter` | Crafting items | Reversible crafts (iron block <-> ingots, nuggets...) and cheap bulk items are excluded. |
 | `explorer` | Entering newly generated chunks | Every chunk pays once, to the first explorer. |
@@ -253,6 +280,21 @@ Functions: `ceil`, `floor`, `round`, `abs`, `sqrt`, `min`, `max`, `pow`, `log`, 
 | `run` | Blocks (10 per trigger) | Sprinting on land. |
 | `swim` | Blocks (10 per trigger) | Sprint-swimming in water. |
 | `glide` | Blocks (10 per trigger) | Flying with an elytra. |
+| `brush` | 1 | Finishing brushing suspicious sand / gravel with a brush (archaeology). |
+| `plant_crop` | 1 | Planting a crop, nether wart or berry bush. Re-planting where you just broke it gives nothing. |
+| `bone_meal_crop` | 1 | Using bone meal on a block. |
+| `melee_attack` | Damage dealt | Hitting a mob or player in melee (never more than the health it had left). |
+| `bow_attack` | Damage dealt | Hitting with an arrow or trident. |
+| `take_damage` | Damage taken | Text = damage cause (`fall`, `lava`, `entity_attack`...). |
+| `smith_item` | 1 | Taking the result out of a smithing table. |
+| `anvil` | 1 | Taking a repaired / renamed item out of an anvil (only when the XP levels were paid). |
+| `trade` | Number of trades | Villager / wandering trader trades (shift-click counts every trade). |
+| `fill_bucket` / `empty_bucket` | 1 | Buckets. Infinite water is free - use filters. |
+| `gain_xp` | XP amount | Picking up vanilla experience. |
+| `complete_advancement` | 1 | Text = advancement key (e.g. `story/mine_diamond`). Recipe unlocks never count. |
+| `leash_entity` | 1 | Putting an animal on a lead (the same animal once per 10 minutes). |
+| `pick_up_item` | Amount | Picking up an item. Items thrown by players never count. |
+| `win_raid` | 1 | Winning a raid. |
 
 ### Effects
 
@@ -273,6 +315,18 @@ Functions: `ceil`, `floor`, `round`, `abs`, `sqrt`, `min`, `max`, `pow`, `log`, 
 | `potion_effect` | `effect`, `level`, `duration`, `particles` | Potion effect. |
 | `money_multiplier` | `multiplier` | Passive - multiplies the money of this job. |
 | `xp_multiplier` | `multiplier` | Passive - multiplies the XP of this job. |
+| `drop_item` | `item`, `amount` | Drops an item at the trigger location. |
+| `give_random_item` | `items` | Gives one random item of the list. Add `::weight` to an entry, e.g. `"emerald amount:3::5"`. |
+| `multiply_drops` | `multiplier` | Mining: drops the block's drops again (2 = double, 1.5 = 50% chance). |
+| `replant_crops` | - | Farming: plants the crop again right after it is harvested. |
+| `repair_item` | `amount` | Repairs the item in the main hand. |
+| `give_food` | `amount` | Food points (20 = full). |
+| `give_saturation` | `amount` | Saturation. |
+| `give_health` | `amount` | Heals the player (2 = one heart). |
+| `drop_xp` | `amount` | Vanilla experience orbs. |
+| `remove_potion_effect` | `effect` | Removes a potion effect. |
+| `strike_lightning` | - | Lightning visual only - never hurts or burns. |
+| `spawn_particle` | `particle`, `amount` | Particles, e.g. `happy_villager`, `flame`, `totem_of_undying`. |
 
 Extra args available on every effect:
 
@@ -300,6 +354,47 @@ Add `inverse: true` to any condition to negate it.
 | `in_gamemode` | `gamemodes` | Player gamemode. |
 | `expression` | `expression` | Any formula, e.g. `"%level% >= 10 && %workers% < 5"`. |
 | `placeholder_equals` | `placeholder`, `value` | Compares a PlaceholderAPI placeholder. |
+| `placeholder_greater_than` / `placeholder_less_than` | `placeholder`, `value` | Numeric placeholder. |
+| `placeholder_contains` | `placeholder`, `value` | Placeholder contains a text. |
+| `above_health` / `below_health` | `health` | Health (20 = 10 hearts). |
+| `above_hunger` / `below_hunger` | `hunger` | Food level (20 = full). |
+| `above_xp_level` / `below_xp_level` | `level` | Vanilla XP level. |
+| `above_balance` / `below_balance` | `amount` | Vault balance. |
+| `has_potion_effect` | `effect` | Active potion effect. |
+| `in_water` / `in_air` / `on_ground` | - | Where the player is. |
+| `is_flying` / `is_gliding` / `is_swimming` / `is_sprinting` / `on_fire` | - | Player state. |
+| `riding_entity` | `entities` | Riding an entity (empty list = any vehicle). |
+| `wearing_helmet` / `wearing_chestplate` / `wearing_leggings` / `wearing_boots` | `items` | Armor (empty list = anything). |
+| `has_item` | `items`, `amount` | Items in the inventory. |
+| `has_inventory_space` | `slots` | Free inventory slots. |
+| `light_level_above` / `light_level_below` | `level` | Light level at the player (0-15). |
+| `standing_on_block` | `blocks` | Block under the player. |
+| `near_block` | `blocks`, `radius` | Block nearby (radius up to 8). |
+| `near_entity` | `entities`, `radius` | Entity nearby (radius up to 32). |
+| `has_completed_advancement` | `advancement` | E.g. `story/mine_diamond`. |
+| `is_hour_between` | `from`, `to` | Real server clock, also over midnight (e.g. 22 -> 6). |
+| `is_day_of_week` | `days` | E.g. `[ saturday, sunday ]`, also `weekend` and `weekday`. |
+| `has_job` | `jobs` | The player has one of these jobs. |
+| `job_level_above` | `job`, `level` | Level of another job, e.g. hunter 30. |
+| `any_of` | `conditions` | At least one of the nested conditions passes. |
+
+Example - an extra reward on weekend evenings (18:00 - 23:00):
+
+```yaml
+effects:
+  - id: give_money
+    args:
+      amount: "%money%"
+    triggers: [ mine_block ]
+    conditions:
+      - id: is_day_of_week
+        args:
+          days: [ weekend ]
+      - id: is_hour_between
+        args:
+          from: 18
+          to: 23
+```
 
 ### Filters
 
@@ -313,6 +408,51 @@ Filters narrow down which trigger occurrences count. They work on `xp-gain-metho
 | `fully_grown: true` | Crops must be fully grown. |
 | `player_placed: true / false` | `true` = only player placed blocks, `false` = only natural blocks. |
 | `exclude_blocks` / `exclude_items` / `exclude_entities` | The opposite - these never count, everything else does. |
+| `from_spawner: true / false` | Mob from a spawner. |
+| `bosses: true / false` | Ender dragon, wither, elder guardian, warden. |
+| `hostile: true / false` | Hostile mob (zombie, slime, ghast, phantom...). |
+| `baby: true / false` | Baby animal / mob. |
+| `tamed: true / false` | Tamed animal. |
+| `npc: true / false` | Citizens (and similar) NPCs. |
+| `sheep_colors: [ white ]` | Colour of the sheep (shear / kill). |
+| `value_above` / `value_below` / `value_equals` | The value (`%v%`) of the trigger. |
+| `text: [ fall, lava ]` | The text of the trigger (damage cause, advancement key...) is one of these. |
+| `text_contains: [ "story/" ]` | The text of the trigger contains one of these. |
+| `enchants` / `exclude_enchants` | The item has (or has none of) these enchantments, e.g. `[ silk_touch ]`. |
+| `durability_above_percent` / `durability_below_percent` | Durability left of the item (tool). |
+
+### Mutators
+
+Mutators change the data of a trigger **before** filters, conditions and effects see it - only for the effect or
+`xp-gain-method` they are written in. They run in the order they are listed.
+
+| Mutator | Args | Description |
+|---|---|---|
+| `set_value` | `value` | `%v%` = a formula (`%v%` inside = the old value). |
+| `multiply_value` | `multiplier` | `%v%` x multiplier. |
+| `add_value` | `amount` | `%v%` + amount (negative = minus). |
+| `round_value` | `mode` | `round`, `floor` or `ceil`. |
+| `clamp_value` | `min`, `max` | Keeps `%v%` between min and max. |
+| `location_to_player` | - | Location (for `in_biome`, `above_y`, `drop_item`...) = the player. |
+| `location_to_victim` | - | Location = the entity of the trigger. |
+| `location_to_block` | - | Location = the block of the trigger. |
+| `item_to_mainhand` / `item_to_offhand` | - | Item (for the `items` filter) = the item in that hand. |
+| `set_text` | `text` | Text (for `text` / `text_contains`). |
+| `text_to_block_type` / `text_to_world_name` | - | Text = the block type / the world name. |
+
+Example - XP for melee damage, at most 10 per hit, only for hostile mobs:
+
+```yaml
+xp-gain-methods:
+  - trigger: melee_attack
+    multiplier: 1
+    mutators:
+      - id: clamp_value
+        args:
+          max: 10
+    filters:
+      hostile: true
+```
 
 ### Milestone Rewards
 
@@ -437,6 +577,12 @@ Anti-Exploit Protection
 | Bred tames | `protection.ignore-bred-tames` | Animals born from breeding give nothing for taming. |
 | Movement | `movement.min-straight-ratio` | Circles, pools, AFK machines, vehicles, creative flight, riptide and teleports give nothing. |
 | Explore | `movement.explore-enabled` | Only newly generated chunks, each pays once. |
+| Archaeology | `protection.placed-blocks` | Suspicious sand / gravel placed by players gives nothing; every block can be brushed once. |
+| Attacks | `protection.player-kills`, `protection.spawner-mobs-multiplier` | `melee_attack` / `bow_attack`: armor stands, friends, alts and spawner mobs are handled like kills; damage never counts above the victim's health. |
+| Planting | `protection.place-break-cooldown-seconds` | Re-planting where you just broke your own crop gives nothing. |
+| Leashing | - | The same animal pays once per 10 minutes. |
+| Picking up | - | Items thrown by players never count. |
+| Anvil / trades | - | Only counted when the levels were paid / the items really arrived. |
 
 GUIs
 ----
