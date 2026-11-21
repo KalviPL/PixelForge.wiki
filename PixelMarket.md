@@ -1,3 +1,6 @@
+PixelMarket
+===========
+
 PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, a player Auction House, buy orders, player vaults, safe player-to-player trades and duplication-proof cheques. Every menu is fully configurable, and custom items from ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible are supported everywhere.
 
 **Download:** [BuiltByBit](https://builtbybit.com/)
@@ -5,22 +8,23 @@ PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, 
 Features
 --------
 
-*   **Server Shop** (`/shop`) - categories, buy & sell, Sell All, Sell Hand, quick stack buying and an amount menu.
-*   **Dynamic prices** - popular items get more expensive, unpopular ones get cheaper, always between `min-price` and `max-price`.
-*   **Auction House** (`/ah`) - list items, sorting, search, collection bin, listing fees, sales tax and per-rank limits.
-*   **Buy Orders** (`/orders`) - players order items for a price, others deliver them and get paid instantly.
-*   **Vaults** (`/vault`) - numbered storage chests players can buy, with fixed, increasing or multiplied prices.
-*   **Trades** (`/trade`) - a safe two-sided trade window with money, a countdown and a blacklist.
-*   **Cheques** (`/cheque`) - turn money into an item. Every cheque is stored in the database, so copied or edited cheques are worthless.
-*   **Custom items** - ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible items can be sold, ordered, traded and used as GUI icons.
-*   **Enchanted books & potions in the shop** - `enchantments:` and `potion:` options for shop items.
-*   **Fully configurable GUIs** - every button, slot, title, sound and click action can be changed, including invisible buttons for custom GUI textures.
-*   **Number shortcuts** - players can type `5k`, `2.5m`, `1b` or `5.000.000` on signs, in chat and in commands.
-*   **Discord webhooks** - purchases, sales, listings, orders, trades and cheques posted to your Discord.
-*   **Transaction history** - `/pixelmarket history` for players and admins.
-*   **SQLite or MySQL / MariaDB** storage.
-*   **6 languages** included: English, Polish, German, Spanish, French and Czech.
-*   **Folia support.**
+- **Server Shop** (`/shop`) - categories, buy & sell, a Sell chest, Sell Hand, quick stack buying and an amount menu.
+- **Dynamic prices** - popular items get more expensive, unpopular ones get cheaper, always between `min-price` and `max-price`.
+- **Market events** - from time to time the prices of an item, a category or the whole shop go up or down for a while, with chat announcements and a boss bar.
+- **Auction House** (`/ah`) - list items, sorting, search, collection bin, listing fees, sales tax and per-rank limits.
+- **Buy Orders** (`/orders`) - players order items for a price, others deliver them and get paid instantly.
+- **Vaults** (`/vault`) - numbered storage chests players can buy, with fixed, increasing or multiplied prices.
+- **Trades** (`/trade`) - a safe two-sided trade window with money, a countdown and a blacklist.
+- **Cheques** (`/cheque`) - turn money into an item. Every cheque is stored in the database, so copied or edited cheques are worthless.
+- **Custom items** - ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible items can be sold, ordered, traded and used as GUI icons.
+- **Enchanted books & potions in the shop** - `enchantments:` and `potion:` options for shop items.
+- **Fully configurable GUIs** - every button, slot, title, sound and click action can be changed, including invisible buttons for custom GUI textures.
+- **Number shortcuts** - players can type `5k`, `2.5m`, `1b` or `5.000.000` on signs, in chat and in commands.
+- **Discord webhooks** - purchases, sales, listings, orders, trades and cheques posted to your Discord.
+- **Transaction history** - `/pixelmarket history` for players and admins.
+- **SQLite or MySQL / MariaDB** storage.
+- **7 languages** included: English, Polish, German, Spanish, French, Czech and Italian.
+- **Folia support.**
 
 Compatibility
 -------------
@@ -34,72 +38,51 @@ Compatibility
 
 Items, enchantments and potions that do not exist on your Minecraft version (for example `MACE` on 1.19.4) are skipped automatically, so one configuration works on every version.
 
-Main Command
+Installation
 ------------
 
-`/pixelmarket` (aliases: `/pmarket`, `/pxm`)
+1. Install **Vault** and an economy plugin.
+2. Put `PixelMarket.jar` into the `plugins` folder.
+3. Start the server. All configuration files are created in `plugins/PixelMarket/`.
+4. Edit the files and run `/pixelmarket reload`.
+
+> Vault is required - PixelMarket does not start without it.
+
+> PixelMarket never overwrites files that already exist. After an update, new options from the default files can be copied over manually, or the file can be deleted so a fresh one is generated.
+
+Commands
+--------
+
+### Player Commands
+
+All player commands are given to everyone by default (permission group `pixelmarket.user`).
 
 | Command | Permission | Description |
 | --- | --- | --- |
-| `/pixelmarket help` | `pixelmarket.help` | Shows the list of commands. |
+| `/pixelmarket help` | `pixelmarket.help` | Shows the list of commands. Aliases: `/pmarket`, `/pxm`. |
 | `/pixelmarket version` | `pixelmarket.version` | Shows the plugin version. |
 | `/pixelmarket history [page]` | `pixelmarket.history` | Shows your own transactions. |
-| `/pixelmarket reload` | `pixelmarket.reload` | Reloads all configuration files (except `database` and `modules`). |
-
-Player Commands
----------------
-
-### Shop
-
-| Command | Permission | Description |
-| --- | --- | --- |
 | `/shop` | `pixelmarket.shop` | Opens the main shop menu. |
 | `/shop <category>` | `pixelmarket.shop.category.<id>` | Opens a category directly, e.g. `/shop ores`. |
 | `/shop sellhand` | `pixelmarket.shop.sellhand` | Sells the item stack in your main hand. |
 | `/shop sellall` | `pixelmarket.shop.sellall` | Sells every item from your inventory that the shop buys. |
 | `/shop help` | `pixelmarket.shop.help` | Shows the shop help. |
-
-### Auction House
-
-`/auction` (aliases: `/ah`, `/auctionhouse`)
-
-| Command | Permission | Description |
-| --- | --- | --- |
-| `/ah` | `pixelmarket.ah` | Opens the Auction House. |
+| `/ah` | `pixelmarket.ah` | Opens the Auction House. Aliases: `/auction`, `/auctionhouse`. |
 | `/ah sell` | `pixelmarket.ah.sell` | Lists the item in your hand: price and amount on a sign (or in chat), then the number of days in a menu. |
 | `/ah sell <price> [days] [amount]` | `pixelmarket.ah.sell` | Lists the item in your hand directly, without the sign and the menu. |
 | `/ah my` | `pixelmarket.ah.my` | Shows your active listings. |
 | `/ah collect` | `pixelmarket.ah.collect` | Opens the collection bin (expired and cancelled items). |
 | `/ah search <text>` | `pixelmarket.ah.search` | Searches listings by item name. |
 | `/ah help` | `pixelmarket.ah.help` | Shows the Auction House help. |
-
-### Buy Orders
-
-`/orders` (alias: `/order`)
-
-| Command | Permission | Description |
-| --- | --- | --- |
-| `/orders` | `pixelmarket.orders` | Browses buy orders and delivers items to them. |
+| `/orders` | `pixelmarket.orders` | Browses buy orders and delivers items to them. Alias: `/order`. |
 | `/orders create` | `pixelmarket.orders.create` | Creates a new buy order. |
 | `/orders my` | `pixelmarket.orders.my` | Shows your orders. |
 | `/orders collect` | `pixelmarket.orders.collect` | Picks up items delivered to your orders. |
 | `/orders help` | `pixelmarket.orders.help` | Shows the orders help. |
-
-### Vaults
-
-`/vault` (alias: `/vaults`)
-
-| Command | Permission | Description |
-| --- | --- | --- |
-| `/vault` | `pixelmarket.vault` | Opens the list of your vaults. |
+| `/vault` | `pixelmarket.vault` | Opens the list of your vaults. Alias: `/vaults`. |
 | `/vault <number>` | `pixelmarket.vault` | Opens a vault directly. |
 | `/vault buy` | `pixelmarket.vault.buy` | Buys the next vault. |
 | `/vault help` | `pixelmarket.vault.help` | Shows the vault help. |
-
-### Trades
-
-| Command | Permission | Description |
-| --- | --- | --- |
 | `/trade <player>` | `pixelmarket.trade` | Sends a trade request to a nearby player. |
 | `/trade accept [player]` | `pixelmarket.trade` | Accepts a trade request. |
 | `/trade deny [player]` | `pixelmarket.trade` | Denies a trade request. |
@@ -107,22 +90,18 @@ Player Commands
 | `/trade toggle` | `pixelmarket.trade.toggle` | Turns incoming trade requests on or off. |
 | `/trade help` | `pixelmarket.trade.help` | Shows the trade help. |
 | Shift + Right-click a player | `pixelmarket.trade.shiftclick` | Sends a trade request. |
-
-### Cheques
-
-| Command | Permission | Description |
-| --- | --- | --- |
 | `/cheque <amount>` | `pixelmarket.cheque` | Writes a cheque, e.g. `/cheque 1500` or `/cheque 2.5m`. |
 | `/cheque check` | `pixelmarket.cheque.check` | Checks if the cheque in your hand is real. |
 | `/cheque redeem` | `pixelmarket.cheque.redeem` | Cashes in the cheque in your hand (right-click works too). |
 | `/cheque help` | `pixelmarket.cheque.help` | Shows the cheque help. |
 
-Admin Commands
---------------
+### Admin Commands
+
+Admin commands are sub-commands of `/pixelmarket`. Operators have all of them through the permission group `pixelmarket.admin`.
 
 | Command | Permission | Description |
 | --- | --- | --- |
-| `/pixelmarket reload` | `pixelmarket.reload` | Reloads the configuration. |
+| `/pixelmarket reload` | `pixelmarket.reload` | Reloads all configuration files (except `database` and `modules`). |
 | `/pixelmarket history <player> [page]` | `pixelmarket.history.others` | Shows the transactions of another player. |
 | `/pixelmarket admin open shop [category] <player>` | `pixelmarket.admin.open.shop` | Opens the shop (or a category) for a player. |
 | `/pixelmarket admin open auction <player>` | `pixelmarket.admin.open.auction` | Opens the Auction House for a player. |
@@ -131,6 +110,9 @@ Admin Commands
 | `/pixelmarket admin price info <category:item>` | `pixelmarket.admin.price.info` | Shows the current and base prices of a shop item, its price change and how many units were bought and sold. |
 | `/pixelmarket admin price set <category:item> <price>` | `pixelmarket.admin.price.set` | Sets the current price of a shop item. |
 | `/pixelmarket admin price reset <category:item\|all>` | `pixelmarket.admin.price.reset` | Resets one item or all items to the base price. |
+| `/pixelmarket admin event start [shop\|category\|category:item] [percent] [minutes]` | `pixelmarket.admin.event` | Starts a market event, e.g. `start ores -30 20`. Missing values are random (from `shop.yml`). |
+| `/pixelmarket admin event stop` | `pixelmarket.admin.event` | Stops the running market event. |
+| `/pixelmarket admin event info` | `pixelmarket.admin.event` | Shows the running event, or the time until the next one. |
 | `/pixelmarket admin auction remove <id>` | `pixelmarket.admin.ah.remove` | Removes a listing. The item goes to the seller's collection bin. |
 | `/pixelmarket admin orders remove <id>` | `pixelmarket.admin.orders.remove` | Removes an order. The unused money is refunded to the buyer. |
 | `/pixelmarket admin vault give <player> [amount]` | `pixelmarket.admin.vault.give` | Gives vaults to a player. |
@@ -211,6 +193,7 @@ Given to operators by default (through `pixelmarket.admin`).
 | `pixelmarket.history.others` | `/pixelmarket history <player>` |
 | `pixelmarket.admin.open` | All `/pixelmarket admin open ...` commands. |
 | `pixelmarket.admin.price` | All `/pixelmarket admin price ...` commands. |
+| `pixelmarket.admin.event` | `/pixelmarket admin event ...` - market events. |
 | `pixelmarket.admin.ah.remove` | Remove Auction House listings. |
 | `pixelmarket.admin.orders.remove` | Remove buy orders. |
 | `pixelmarket.admin.vault` | All `/pixelmarket admin vault ...` commands. |
@@ -315,9 +298,9 @@ categories:
 
 **Adding a category:**
 
-1.  Add a new key under `categories:` in `shop.yml` with its items.
-2.  Add a button with the **same key** under `categories:` in `gui/guishop.yml`.
-3.  Run `/pixelmarket reload`.
+1. Add a new key under `categories:` in `shop.yml` with its items.
+2. Add a button with the **same key** under `categories:` in `gui/guishop.yml`.
+3. Run `/pixelmarket reload`.
 
 ```yaml
 # gui/guishop.yml
@@ -393,9 +376,70 @@ dynamic-pricing:
   save-interval-minutes: 5
 ```
 
-*   The buy price always stays between `min-price` and `max-price`.
-*   The sell price moves by the same percent and can never be higher than the current buy price.
-*   With `enabled: false` every item always uses its base price.
+- The buy price always stays between `min-price` and `max-price`.
+- The sell price moves by the same percent and can never be higher than the current buy price.
+- With `enabled: false` every item always uses its base price.
+
+### Sell Chest
+
+The **Sell items** buttons (`[sell-all]`) in the main menu and in the categories open a small chest:
+
+1. Players put the items they want to sell into the chest (Shift-click works, and the **Add all sellable items** button moves every sellable item from the inventory).
+2. The **Sell** button shows how much money they will get, how many items the shop buys and how many it does not buy.
+3. **Sell** sells everything the shop buys. Items the shop does not buy go back to the inventory, and the player returns to the menu they came from.
+4. **Cancel**, closing the chest, leaving the server or a server stop always give every item back.
+
+The chest is configured in `gui/guishop.yml -> sell-menu` (title, rows, item slots, buttons). With `enabled: false` the buttons sell every sellable item at once, without the chest. `/shop sellall` always sells everything at once.
+
+```yaml
+sell-menu:
+  enabled: true
+  title: "<gradient:#FF512F:#F09819>&lSell items</gradient>"
+  rows: 3
+  item-slots: ["0-17"]      # slots players put items into
+```
+
+Placeholders for the buttons: `{value}`, `{sellable}`, `{unsellable}`, `{balance}`, `{player}`.
+
+### Market Events
+
+From time to time the prices of **one item**, **one category** or **the whole shop** go up or down by a random percent for a random time. Buy and sell prices change by the same percent, on top of the dynamic price. One event runs at a time.
+
+- A chat message is sent to everyone when an event starts and ends.
+- A boss bar shows the event and the time left.
+- Items affected by an event show an extra line in the shop, e.g. `Event: ▲ +25% (12m)`.
+
+```yaml
+# shop.yml
+events:
+  enabled: true
+  delay-minutes:            # waiting time between two events
+    min: 60
+    max: 180
+  duration-minutes:         # how long an event lasts
+    min: 15
+    max: 45
+  change-percent:           # how much prices change (a drop is never bigger than 90%)
+    min: 10
+    max: 40
+  increase-chance: 50       # chance (0-100) that prices go up, otherwise they go down
+  weights:                  # how often each kind of event is chosen (0 = never)
+    item: 60
+    category: 30
+    shop: 10
+  excluded: []              # categories (id) and items (category:item) without events
+  announce:
+    chat-start: true
+    chat-end: true
+    sound: "block.note_block.pling"
+  bossbar:
+    enabled: true
+    color-increase: GREEN   # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+    color-decrease: RED
+    style: SOLID            # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+```
+
+The texts of the messages and the boss bar are in `lang/<code>.yml -> events`. Admins can start and stop events with `/pixelmarket admin event` (see [Admin Commands](#admin-commands)).
 
 ### Other Shop Settings
 
@@ -411,9 +455,9 @@ Auction House
 
 Configured in `auctionhouse.yml`, the menus are in `gui/guiauction.yml`.
 
-*   `/ah sell` opens a sign (or chat) for the **price** (line 1) and the **amount** (line 3, empty = whole stack), then a menu where the number of days is chosen.
-*   Listings can be sorted (newest, oldest, price low / high, ending soon) and searched.
-*   Expired and cancelled items go to the **collection bin**.
+- `/ah sell` opens a sign (or chat) for the **price** (line 1) and the **amount** (line 3, empty = whole stack), then a menu where the number of days is chosen.
+- Listings can be sorted (newest, oldest, price low / high, ending soon) and searched.
+- Expired and cancelled items go to the **collection bin**.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -434,10 +478,10 @@ Buy Orders
 
 Configured in `orders.yml`, the menus are in `gui/guiorders.yml`.
 
-*   The buyer pays for the whole order when creating it (plus tax and the fee for the days).
-*   Sellers get the money **immediately** when they deliver items.
-*   Delivered items wait in the collection (ender chest in `/orders`, or `/orders collect`).
-*   When an order expires or is cancelled, the money for undelivered items is refunded. The tax and the day fee are not refunded.
+- The buyer pays for the whole order when creating it (plus tax and the fee for the days).
+- Sellers get the money **immediately** when they deliver items.
+- Delivered items wait in the collection (ender chest in `/orders`, or `/orders collect`).
+- When an order expires or is cancelled, the money for undelivered items is refunded. The tax and the day fee are not refunded.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -470,9 +514,9 @@ items:
     max-price: 5000
 ```
 
-*   Vanilla items must be undamaged to be delivered.
-*   Enchanted books must have **exactly** the listed enchantments.
-*   Other items must have **at least** the listed enchantments. Without `enchantments` only items without enchantments are accepted.
+- Vanilla items must be undamaged to be delivered.
+- Enchanted books must have **exactly** the listed enchantments.
+- Other items must have **at least** the listed enchantments. Without `enchantments` only items without enchantments are accepted.
 
 Vaults
 ------
@@ -507,10 +551,10 @@ Trades
 
 Configured in `trade.yml`, the window is in `gui/guitrade.yml`.
 
-1.  `/trade <player>` (or Shift + Right-click) sends a request. The other player clicks **[ACCEPT]** in chat or types `/trade accept`.
-2.  A window opens for both players: your offer on the left, the partner's offer on the right. Money can be added with the money button.
-3.  Both players click **Accept** and a countdown starts. Any change stops it, and both have to accept again.
-4.  After the countdown the items and money are exchanged. Closing the window, leaving, dying or walking away cancels the trade and everything goes back to its owner.
+1. `/trade <player>` (or Shift + Right-click) sends a request. The other player clicks **[ACCEPT]** in chat or types `/trade accept`.
+2. A window opens for both players: your offer on the left, the partner's offer on the right. Money can be added with the money button.
+3. Both players click **Accept** and a countdown starts. Any change stops it, and both have to accept again.
+4. After the countdown the items and money are exchanged. Closing the window, leaving, dying or walking away cancels the trade and everything goes back to its owner.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -542,9 +586,9 @@ Cheques
 
 Configured in `cheque.yml`.
 
-*   Every cheque has a unique ID stored in the database with its amount and writer.
-*   The item only points to that entry. A renamed paper, a copied cheque (creative, dupe glitch) or a cheque with an edited amount is worth **nothing**.
-*   A cheque can be cashed in only once. `/cheque check` shows if a cheque is real.
+- Every cheque has a unique ID stored in the database with its amount and writer.
+- The item only points to that entry. A renamed paper, a copied cheque (creative, dupe glitch) or a cheque with an edited amount is worth **nothing**.
+- A cheque can be cashed in only once. `/cheque check` shows if a cheque is real.
 
 | Option | Default | Description |
 | --- | --- | --- |
@@ -615,9 +659,9 @@ Every button, icon and filler supports these keys:
 | `[console] <command>` | The console runs a command (`{player}` = player name). |
 | `[message] <text>` | Sends a message to the player. |
 | `[sound] <key>` | Plays a sound. |
-| `[sell-all]` | Sells every sellable item. |
+| `[sell-all]` | Opens the [Sell Chest](#sell-chest) (or sells every sellable item at once when `sell-menu.enabled` is `false`). |
 
-Menus also have their own actions, such as `[previous-page]`, `[next-page]`, `[sort]`, `[search]`, `[refresh]`, `[confirm]`, `[cancel]`, `[days]` and `[amount]`. They are listed at the top of each GUI file.
+Menus also have their own actions, such as `[previous-page]`, `[next-page]`, `[sort]`, `[search]`, `[refresh]`, `[confirm]`, `[cancel]`, `[add-all]`, `[days]` and `[amount]`. They are listed at the top of each GUI file.
 
 ### Text Formatting
 
@@ -706,7 +750,7 @@ Messages are in the `lang/` folder. Choose the language in `config.yml`:
 language: en    # en, pl, de, es, fr, cs, it
 ```
 
-You can add your own language, e.g. copy `lang/en.yml` to `lang/it.yml` and set `language: it`. Missing messages fall back to English.
+You can add your own language, e.g. copy `lang/en.yml` to `lang/pt.yml` and set `language: pt`. Missing messages fall back to English.
 
 Configuration Files
 -------------------
@@ -760,7 +804,7 @@ Optional Integrations
 Notes
 -----
 
-*   `/pixelmarket reload` reloads everything except the `database` section and `modules` - those need a server restart.
-*   Existing configuration files are never overwritten by updates.
-*   When a value is typed in chat (instead of on a sign), players can type `cancel` to stop.
-*   Admins with `pixelmarket.update.notify` are told about new versions when they join (`update-checker.enabled` in `config.yml`).
+- `/pixelmarket reload` reloads everything except the `database` section and `modules` - those need a server restart.
+- Existing configuration files are never overwritten by updates.
+- When a value is typed in chat (instead of on a sign), players can type `cancel` to stop.
+- Admins with `pixelmarket.update.notify` are told about new versions when they join (`update-checker.enabled` in `config.yml`).
