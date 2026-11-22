@@ -19,6 +19,7 @@ Features
 - **Job requirements** - e.g. the slayer can only be joined with hunter level 30. Shown automatically in the GUI.
 - **Dynamic rewards** - the fewer active workers a job has, the more it pays (supply and demand).
 - **Job events** - from time to time the rewards of one job, a few jobs or all jobs go up or down for a while, with a boss bar, chat announcements and admin commands.
+- **Discord webhooks** - one webhook for joins, leaves and level ups, a separate one for job events.
 - **Leaderboards** - TOP 10 of every job in a GUI with player heads, your exact position and a #1 announcement.
 - **Anti-exploit protection** - player placed blocks, cobblestone generators, spawners, AFK, PvP friends, alts and more.
 - **Permission multipliers** - `pixeljobs.xpmultiplier.<percent>` and `pixeljobs.moneymultiplier.<percent>` for ranks.
@@ -593,6 +594,74 @@ events:
 The texts of the messages and the boss bar are in the language files (`events` section). A running event is not
 saved on restart - after a restart the waiting time starts again.
 
+Discord Webhooks
+----------------
+
+Two **separate** webhooks in `config.yml -> discord`:
+
+| Webhook  | Messages                                                 |
+|----------|----------------------------------------------------------|
+| `jobs`   | A player joins a job, leaves a job, reaches a new level. |
+| `events` | A job event starts (rewards up / down) and ends.         |
+
+Get a webhook URL in Discord: channel settings -> Integrations -> Webhooks -> New Webhook -> Copy Webhook URL.
+An empty or invalid `webhook-url` turns that webhook off. Every message can be turned off with `enabled: false`
+and changed freely. Messages are sent in the background, so the server never waits for Discord.
+
+```yaml
+discord:
+  enabled: true
+  username: "PixelJobs"
+  avatar-url: ""
+  footer: "PixelJobs"
+  jobs:
+    webhook-url: "https://discord.com/api/webhooks/..."
+    join:
+      enabled: true
+      color: "#43E97B"
+      title: "💼 New worker"
+      message: "**%player%** joined the job **%job%** (level %level%)."
+    leave:
+      enabled: true
+      color: "#F7971E"
+      title: "👋 Job left"
+      message: "**%player%** left the job **%job%** (level %level%)."
+    level-up:
+      enabled: true
+      color: "#FFD200"
+      title: "⬆ Level up"
+      message: "**%player%** reached **level %level%** in **%job%**!"
+      min-level: 1          # only from this level
+      every-levels: 1       # only every X levels (5 = 5, 10, 15...)
+      max-level-only: false # only when the max level is reached
+  events:
+    webhook-url: "https://discord.com/api/webhooks/..."
+    start-up:
+      enabled: true
+      color: "#43E97B"
+      title: "📈 Job event started!"
+      message: "Rewards for **%jobs%** go **UP %change%** (x%multiplier%).\nEnds in **%duration%** - get to work!"
+    start-down:
+      enabled: true
+      color: "#FF416C"
+      title: "📉 Job event started!"
+      message: "Rewards for **%jobs%** go **DOWN %change%** (x%multiplier%).\nEnds in **%duration%**."
+    end:
+      enabled: true
+      color: "#9AA0A6"
+      title: "⏹ Job event ended"
+      message: "The job event **%jobs% %change%** has ended - rewards are back to normal."
+```
+
+| Message                                     | Placeholders                                                              |
+|---------------------------------------------|---------------------------------------------------------------------------|
+| `jobs` -> `join`, `leave`                   | `%player%`, `%job%`, `%job_id%`, `%level%`, `%max_level%`                 |
+| `jobs` -> `level-up`                        | The same + `%previous_level%`                                             |
+| `events` -> `start-up`, `start-down`, `end` | `%jobs%`, `%change%`, `%percent%`, `%multiplier%`, `%duration%`, `%time%` |
+
+Use `**text**` for bold and `\n` for a new line. Names are sent without colour codes and cannot break the message
+(Discord formatting in player names is escaped, mentions are disabled).
+
 Leaderboards
 ------------
 
@@ -907,6 +976,7 @@ Main options of `config.yml`:
 | `dynamic-rewards.update-interval-seconds` | `10`    | How often active workers are counted.                              |
 | `dynamic-rewards.count-afk-players`       | `false` | Count AFK players as workers.                                      |
 | `events.enabled`                          | `true`  | Job events (see Job Events).                                       |
+| `discord.enabled`                         | `true`  | Discord webhooks (see Discord Webhooks).                           |
 | `movement.distance-per-trigger`           | `10`    | Blocks per run / swim / glide trigger.                             |
 | `movement.min-straight-ratio`             | `0.5`   | Anti-circle protection.                                            |
 | `notifications.xp-actionbar`              | `true`  | XP in the action bar.                                              |
