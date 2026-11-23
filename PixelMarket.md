@@ -1,3 +1,6 @@
+PixelMarket
+===========
+
 PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, a player Auction House, buy orders, player vaults, safe player-to-player trades and duplication-proof cheques. Every menu is fully configurable, and custom items from ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible are supported everywhere.
 
 **Download:** [BuiltByBit](https://builtbybit.com/)
@@ -7,9 +10,9 @@ Features
 
 - **Server Shop** (`/shop`) - categories, buy & sell, a Sell chest, Sell Hand, quick stack buying and an amount menu.
 - **Dynamic prices** - popular items get more expensive, unpopular ones get cheaper, always between `min-price` and `max-price`.
-- **Market events** - from time to time the prices of an item, a category or the whole shop go up or down for a while, with chat announcements and a boss bar.
-- **Auction House** (`/ah`) - list items, sorting, search, collection bin, listing fees, sales tax and per-rank limits.
-- **Buy Orders** (`/orders`) - players order items for a price, others deliver them and get paid instantly.
+- **Market events** - from time to time the prices of an item, a category or the whole shop go up or down for a while, with chat announcements, a start title (on / off), a boss bar and a minimum of online players.
+- **Auction House** (`/ah`) - list items, sorting, item category filter, search, collection bin, listing fees, sales tax and per-rank limits.
+- **Buy Orders** (`/orders`) - players order items for a price, others deliver them and get paid instantly. Sorting and an item category filter.
 - **Vaults** (`/vault`) - numbered storage chests players can buy, with fixed, increasing or multiplied prices.
 - **Trades** (`/trade`) - a safe two-sided trade window with money, a countdown and a blacklist.
 - **Cheques** (`/cheque`) - turn money into an item. Every cheque is stored in the database, so copied or edited cheques are worthless.
@@ -107,7 +110,7 @@ Admin commands are sub-commands of `/pixelmarket`. Operators have all of them th
 | `/pixelmarket admin price info <category:item>` | `pixelmarket.admin.price.info` | Shows the current and base prices of a shop item, its price change and how many units were bought and sold. |
 | `/pixelmarket admin price set <category:item> <price>` | `pixelmarket.admin.price.set` | Sets the current price of a shop item. |
 | `/pixelmarket admin price reset <category:item\|all>` | `pixelmarket.admin.price.reset` | Resets one item or all items to the base price. |
-| `/pixelmarket admin event start [shop\|category\|category:item] [percent] [minutes]` | `pixelmarket.admin.event` | Starts a market event, e.g. `start ores -30 20`. Missing values are random (from `shop.yml`). |
+| `/pixelmarket admin event start [shop\|category\|category:item] [percent] [minutes]` | `pixelmarket.admin.event` | Starts a market event, e.g. `start ores -30 20`. Several targets with commas: `ores,wood` or `ores:diamond,ores:coal`. `item` / `category` = random targets (`several-items-amount` / `several-categories-amount`). Missing values are random (from `shop.yml`). |
 | `/pixelmarket admin event stop` | `pixelmarket.admin.event` | Stops the running market event. |
 | `/pixelmarket admin event info` | `pixelmarket.admin.event` | Shows the running event, or the time until the next one. |
 | `/pixelmarket admin auction remove <id>` | `pixelmarket.admin.ah.remove` | Removes a listing. The item goes to the seller's collection bin. |
@@ -400,9 +403,13 @@ Placeholders for the buttons: `{value}`, `{sellable}`, `{unsellable}`, `{balance
 
 ### Market Events
 
-From time to time the prices of **one item**, **one category** or **the whole shop** go up or down by a random percent for a random time. Buy and sell prices change by the same percent, on top of the dynamic price. One event runs at a time.
+From time to time the prices of **several random items**, **several random categories** or **the whole shop** go up or down by a random percent for a random time. How many items and categories one event changes is set with `several-items-amount` and `several-categories-amount` (e.g. `min: 1`, `max: 4`). Buy and sell prices change by the same percent, on top of the dynamic price. One event runs at a time.
 
+- Only items that can be bought or sold and are not in `excluded` get an event (a "whole shop" event skips the excluded ones too).
 - A chat message is sent to everyone when an event starts and ends.
+- A title appears on the screen of every player when an event starts - never when it ends (`announce.title: true/false`).
+- With fewer than `min-online-players` players online a random event does not start: it waits and starts as soon as
+  enough players are online (`/pixelmarket admin event start` always works).
 - A boss bar shows the event and the time left.
 - Items affected by an event show an extra line in the shop, e.g. `Event: ▲ +25% (12m)`.
 
@@ -424,10 +431,18 @@ events:
     item: 60
     category: 30
     shop: 10
+  several-items-amount:     # how many random items one "item" event changes
+    min: 1
+    max: 4
+  several-categories-amount: # how many random categories one "category" event changes
+    min: 1
+    max: 2
   excluded: []              # categories (id) and items (category:item) without events
+  min-online-players: 0     # a random event needs at least this many players online (0 = always)
   announce:
     chat-start: true
     chat-end: true
+    title: true             # title at the START of an event (never at the end)
     sound: "block.note_block.pling"
   bossbar:
     enabled: true
@@ -436,7 +451,7 @@ events:
     style: SOLID            # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
 ```
 
-The texts of the messages and the boss bar are in `lang/<code>.yml -> events`. Admins can start and stop events with `/pixelmarket admin event` (see [Admin Commands](#admin-commands)).
+The texts of the messages, the title (`events.title`, `subtitle-up`, `subtitle-down`) and the boss bar are in `lang/<code>.yml -> events`. Admins can start and stop events with `/pixelmarket admin event` (see [Admin Commands](#admin-commands)).
 
 ### Other Shop Settings
 
@@ -600,6 +615,47 @@ Configured in `cheque.yml`.
 
 Changing the cheque item later does not break old cheques.
 
+Item Categories
+---------------
+
+The Auction House (`/ah`) and the orders menu (`/orders`) have a **category filter** button next to the sort button. Every listed or ordered item is put into a category **automatically** - players do not choose anything when listing.
+
+The filter goes through: **All** -> Building Blocks -> Colored Blocks -> Natural Blocks -> Functional Blocks -> Redstone Blocks -> Tools & Utilities -> Combat -> Food & Drinks -> Ores & Minerals -> Enchanted Books -> Potions -> **Other**. Left-click shows the next category, Right-click the previous one. Every option shows how many items it has.
+
+- **All** shows every item.
+- **Other** contains every item that no category matches.
+
+The categories and their rules are in `categories.yml`. Categories can be renamed, removed (`enabled: false`) or added - a new key appears in the filter automatically.
+
+```yaml
+categories:
+  combat:
+    name: "&4Combat"
+    items:
+      - "*_SWORD"                      # "*" = any text
+      - BOW                            # exact material
+      - "nexo:mythril_sword"           # one Nexo item
+      - "itemsadder:iasurvival:*"      # every item of an ItemsAdder namespace
+      - "oraxen:*_helmet"              # Oraxen items whose id ends with _helmet
+      - "mythiccrucible:frost_blade"   # MythicCrucible item (also "crucible:...")
+      - "mmoitems:SWORD:*"             # every MMOItems sword
+```
+
+| Rule | Matches |
+| --- | --- |
+| `DIAMOND` | One material (also `minecraft:diamond`). |
+| `"*_ORE"`, `"RAW_*"`, `"*CORAL*"` | Materials that end with, start with or contain the text. |
+| `"@edible"` | Every food item. |
+| `"itemsadder:namespace:id"`, `"itemsadder:id"`, `"itemsadder:*"` | ItemsAdder items. |
+| `"nexo:id"`, `"nexo:*"` | Nexo items. |
+| `"oraxen:id"`, `"oraxen:*"` | Oraxen items. |
+| `"mythiccrucible:id"`, `"mythiccrucible:*"` | MythicCrucible items. |
+| `"mmoitems:TYPE:ID"`, `"mmoitems:TYPE:*"` | MMOItems items. |
+
+An item goes into the category whose rule fits it **best**: an exact name beats a pattern, a longer pattern beats a shorter one, and `@edible` is the weakest rule. A custom item that no custom rule matches is sorted by the vanilla material it is made of.
+
+The button is configured in `gui/guiauction.yml` and `gui/guiorders.yml` (`browse-menu -> items -> category`, action `[category]`, placeholders `{category}` and `{category_options}`).
+
 Number Input
 ------------
 
@@ -637,10 +693,21 @@ Every button, icon and filler supports these keys:
 | `hide-tooltip` | No tooltip at all (1.20.5+). |
 | `texture-url` | Custom head texture (`material: PLAYER_HEAD`). |
 | `head-owner` | Head of a player, e.g. `"{player}"`. |
-| `slot` / `slots` | One slot, or several: `[0, 8, "36-44"]`. |
+| `slot` / `slots` | One slot, or several: `[0, 8, "36-44"]` (slot numbers, see below). |
 | `permission` | The button is only visible with this permission. |
 | `enabled` | `false` hides the button without deleting it. |
 | `actions` | What happens on click. |
+
+Slot numbers (a menu has at most 6 rows = slots **0 - 53**, 9 per row):
+
+```
+row 1:   0   1   2   3   4   5   6   7   8
+row 2:   9  10  11  12  13  14  15  16  17
+row 3:  18  19  20  21  22  23  24  25  26
+row 4:  27  28  29  30  31  32  33  34  35
+row 5:  36  37  38  39  40  41  42  43  44
+row 6:  45  46  47  48  49  50  51  52  53
+```
 
 ### Actions
 
@@ -658,7 +725,7 @@ Every button, icon and filler supports these keys:
 | `[sound] <key>` | Plays a sound. |
 | `[sell-all]` | Opens the [Sell Chest](#sell-chest) (or sells every sellable item at once when `sell-menu.enabled` is `false`). |
 
-Menus also have their own actions, such as `[previous-page]`, `[next-page]`, `[sort]`, `[search]`, `[refresh]`, `[confirm]`, `[cancel]`, `[add-all]`, `[days]` and `[amount]`. They are listed at the top of each GUI file.
+Menus also have their own actions, such as `[previous-page]`, `[next-page]`, `[sort]`, `[search]`, `[refresh]`, `[confirm]`, `[cancel]`, `[add-all]`, `[category]`, `[days]` and `[amount]`. They are listed at the top of each GUI file.
 
 ### Text Formatting
 
@@ -687,6 +754,7 @@ Every module has its own webhook in `config.yml -> discord`. An empty `webhook-u
 | `orders` | `create`, `deliver` |
 | `trade` | `complete` |
 | `cheque` | `create`, `redeem`, `void` |
+| `market-events` | `start-increase`, `start-decrease`, `end` (see [Market Events](#market-events)) |
 
 ```yaml
 discord:
@@ -758,6 +826,7 @@ Configuration Files
 | `shop.yml` | Shop settings, dynamic prices, categories, items and prices. |
 | `auctionhouse.yml` | Auction House settings: days, fees, tax, limits, blacklist. |
 | `orders.yml` | Order settings and the items players can order. |
+| `categories.yml` | Item categories of the category filter in `/ah` and `/orders` (also custom items). |
 | `vault.yml` | Number of vaults, prices and limits. |
 | `trade.yml` | Distance, countdown, money and blocked items. |
 | `cheque.yml` | Limits, fee and the cheque item. |
