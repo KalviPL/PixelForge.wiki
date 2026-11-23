@@ -18,12 +18,12 @@ Features
 - **Milestone rewards** - commands, messages, titles and sounds at chosen levels (10, 25, 40...).
 - **Job requirements** - e.g. the slayer can only be joined with hunter level 30. Shown automatically in the GUI.
 - **Dynamic rewards** - the fewer active workers a job has, the more it pays (supply and demand).
-- **Job events** - from time to time the rewards of one job, a few jobs or all jobs go up or down for a while, with a boss bar, chat announcements and admin commands.
+- **Job events** - from time to time the rewards of one job, a few jobs or all jobs go up or down for a while, with a boss bar, chat announcements, a start title (on / off), a minimum of online players and admin commands.
 - **Discord webhooks** - one webhook for joins, leaves and level ups, a separate one for job events.
 - **Leaderboards** - TOP 10 of every job in a GUI with player heads, your exact position and a #1 announcement.
 - **Anti-exploit protection** - player placed blocks, cobblestone generators, spawners, AFK, PvP friends, alts and more.
 - **Permission multipliers** - `pixeljobs.xpmultiplier.<percent>` and `pixeljobs.moneymultiplier.<percent>` for ranks.
-- **9 GUIs** - each in its own file, with sorting, pages, custom slots and full item / text customization.
+- **9 GUIs** - each in its own file, with sorting, pages, custom slots, slot numbers (`slot: 13`, `slots: [ "19-25" ]`) and full item / text customization.
 - **Text formatting everywhere** - legacy colours, hex, MiniMessage, gradients, rainbow, ItemsAdder / Nexo / Oraxen images.
 - **Custom items** - ItemsAdder, Nexo, Oraxen and MythicCrucible items in GUIs, job icons, rewards and filters.
 - **PlaceholderAPI** - 50+ placeholders, including ready-made leaderboard lines for holograms.
@@ -34,11 +34,12 @@ Features
 Compatibility
 -------------
 
-| Item | Supported |
-| --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 26.x |
-| Java | 17 or newer |
+| Platform | Versions      |
+|----------|---------------|
+| Paper    | 1.19.4 - 26.3 |
+| Purpur   | 1.19.4 - 26.3 |
+| Spigot   | 1.19.4 - 26.3 |
+| Java     | 17 or newer   |
 
 One jar works on every supported version. Item, block and entity names that do not exist on your version
 (e.g. `pale_oak_log` on 1.19.4) are skipped automatically, so the same configs work everywhere.
@@ -545,6 +546,7 @@ dynamic rewards disabled. Nothing has to be added to the job files. One event ru
 While an event runs:
 
 - **Chat** - a message to everyone when it starts and ends.
+- **Title** - on the screen of every player, only when the event starts (`announce.title: true/false`).
 - **Sound** - played to everyone at the start.
 - **Boss bar** - the event and the time left, green when rewards go up, red when they go down.
 - **Job icons** - the affected jobs show the event in their lore automatically (`%event_lore%`).
@@ -570,11 +572,13 @@ events:
     min: 2
     max: 4
   excluded: [ ]           # jobs that never get an event
+  min-online-players: 0   # a random event needs at least this many players online (0 = always)
   affect-money: true      # what the event changes
   affect-xp: true
   announce:
     chat-start: true
     chat-end: true
+    title: true                        # title at the START of an event (never at the end)
     sound: "block.note_block.pling"    # "" = no sound
   bossbar:
     enabled: true
@@ -591,8 +595,12 @@ events:
 | +50% for every job, 1 hour     | `/pixeljobs event start all 50 60`        |
 | End the event                  | `/pixeljobs event stop`                   |
 
-The texts of the messages and the boss bar are in the language files (`events` section). A running event is not
-saved on restart - after a restart the waiting time starts again.
+- **Which jobs** - only enabled jobs that are not in `excluded` get an event; an "all jobs" event skips the excluded ones too.
+- **Minimum players** - with fewer than `min-online-players` players online a random event does not start: it waits
+  and starts as soon as enough players are online. `/pixeljobs event start` always works.
+
+The texts of the messages, the title (`events.title`, `subtitle-up`, `subtitle-down`) and the boss bar are in the
+language files (`events` section). A running event is not saved on restart - after a restart the waiting time starts again.
 
 Discord Webhooks
 ----------------
@@ -672,7 +680,9 @@ and your position. Clicking a job shows its TOP 10 on a podium with player heads
 - **Free places** - shown as "this place can be yours!".
 - **Switching** - arrows to the previous / next ranking.
 - **New leader** - a broadcast when somebody takes #1 (`leaderboard.announce-new-leader`).
-- **Places** - every entry of `positions` in `gui/leaderboard-job.yml` is one place. Add entries to show more players.
+- **Into the top** - a broadcast when somebody gets into the TOP 10 of a job (`leaderboard.announce-new-top`,
+  `announce-top-places`). Normal level ups are only shown to the player.
+- **Places** - every entry of `positions` in `gui/leaderboard-job.yml` is one place (a slot number, e.g. `[ 13, 21, 23 ]`). Add entries to show more players.
 
 ```yaml
 leaderboard:
@@ -680,6 +690,8 @@ leaderboard:
   refresh-interval-seconds: 300
   size: 10
   announce-new-leader: true
+  announce-new-top: true
+  announce-top-places: 10
 ```
 
 Example hologram (DecentHolograms, FancyHolograms...):
@@ -772,14 +784,28 @@ materials:                                          # (mask materials are a list
 
 ### Buttons and Custom Slots
 
-Buttons use `location` (`row`, `column`) or a list of `locations`. Navigation buttons use arrow heads:
+Buttons are placed with **slot numbers**: `slot: 13`, or several at once `slots: [ 10, 11, "19-25" ]`
+The jobs area of `jobs.yml`, `leaderboard.yml` and `stats.yml` is
+`job-area: slots: [ "19-25", "28-34", "37-43" ]` - jobs fill these slots in this order. A menu has at most 6 rows =
+slots **0 - 53**:
+
+```
+row 1:   0   1   2   3   4   5   6   7   8
+row 2:   9  10  11  12  13  14  15  16  17
+row 3:  18  19  20  21  22  23  24  25  26
+row 4:  27  28  29  30  31  32  33  34  35
+row 5:  36  37  38  39  40  41  42  43  44
+row 6:  45  46  47  48  49  50  51  52  53
+```
+
+Navigation buttons use arrow heads:
 green for pages, orange for "back", red X for close. Every GUI supports `custom-slots`:
 
 ```yaml
 custom-slots:
   - item: "emerald name:\"&aShop\""
     lore: [ "&7Click to open the shop" ]
-    location: { row: 6, column: 1 }
+    slot: 45
     commands: [ "shop" ]            # run by the player
     console-commands: [ ]           # run by the console, %player% supported
     close: true
@@ -976,6 +1002,8 @@ Main options of `config.yml`:
 | `dynamic-rewards.update-interval-seconds` | `10`    | How often active workers are counted.                              |
 | `dynamic-rewards.count-afk-players`       | `false` | Count AFK players as workers.                                      |
 | `events.enabled`                          | `true`  | Job events (see Job Events).                                       |
+| `events.min-online-players`               | `0`     | A random event waits until this many players are online (0 = always). |
+| `events.announce.title`                   | `true`  | Title on the screen when an event starts (never when it ends).     |
 | `discord.enabled`                         | `true`  | Discord webhooks (see Discord Webhooks).                           |
 | `movement.distance-per-trigger`           | `10`    | Blocks per run / swim / glide trigger.                             |
 | `movement.min-straight-ratio`             | `0.5`   | Anti-circle protection.                                            |
