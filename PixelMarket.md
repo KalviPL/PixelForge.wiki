@@ -1,6 +1,6 @@
 PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, a player Auction House, buy orders, player vaults, safe player-to-player trades and duplication-proof cheques. Every menu is fully configurable, and custom items from ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible are supported everywhere.
 
-**Download:** [BuiltByBit](https://builtbybit.com/)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/pixelmarket.141343/)
 
 Features
 --------
