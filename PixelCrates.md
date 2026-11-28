@@ -27,7 +27,7 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur |
+| Server software | Paper, Spigot, Purpur, Folia |
 | Minecraft versions | 1.19.4 - 26.3 |
 | Java | 17 or newer |
 
