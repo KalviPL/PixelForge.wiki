@@ -2,8 +2,7 @@ PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, 
 
 **Download:** [BuiltByBit](https://builtbybit.com/resources/pixelmarket.141343/)
 
-Features
---------
+## Features
 
 - **Server Shop** (`/shop`) - categories, buy & sell, a Sell chest, Sell Hand, quick stack buying and an amount menu.
 - **Dynamic prices** - popular items get more expensive, unpopular ones get cheaper, always between `min-price` and `max-price`.
@@ -23,8 +22,7 @@ Features
 - **7 languages** included: English, Polish, German, Spanish, French, Czech and Italian.
 - **Folia support.**
 
-Compatibility
--------------
+## Compatibility
 
 | Item | Supported |
 | --- | --- |
@@ -35,8 +33,7 @@ Compatibility
 
 Items, enchantments and potions that do not exist on your Minecraft version (for example `MACE` on 1.19.4) are skipped automatically, so one configuration works on every version.
 
-Installation
-------------
+## Installation
 
 1. Install **Vault** and an economy plugin.
 2. Put `PixelMarket.jar` into the `plugins` folder.
@@ -47,10 +44,12 @@ Installation
 
 > PixelMarket never overwrites files that already exist. After an update, new options from the default files can be copied over manually, or the file can be deleted so a fresh one is generated.
 
-Commands
---------
+## Main Command
 
-### Player Commands
+- Player commands: `/shop`, `/auction` (`/ah`, `/auctionhouse`), `/orders` (`/order`), `/vault` (`/vaults`), `/cheque`, `/trade`
+- Main / admin command: `/pixelmarket` (aliases: `/pmarket`, `/pxm`)
+
+## Player Commands
 
 All player commands are given to everyone by default (permission group `pixelmarket.user`).
 
@@ -92,7 +91,7 @@ All player commands are given to everyone by default (permission group `pixelmar
 | `/cheque redeem` | `pixelmarket.cheque.redeem` | Cashes in the cheque in your hand (right-click works too). |
 | `/cheque help` | `pixelmarket.cheque.help` | Shows the cheque help. |
 
-### Admin Commands
+## Admin Commands
 
 Admin commands are sub-commands of `/pixelmarket`. Operators have all of them through the permission group `pixelmarket.admin`.
 
@@ -128,8 +127,7 @@ Admin commands are sub-commands of `/pixelmarket`. Operators have all of them th
 
 > Admins with `pixelmarket.admin.ah.remove` or `pixelmarket.admin.orders.remove` can also remove listings and orders with **Shift + Right-click** in `/ah` and `/orders`.
 
-Permissions
------------
+## Permissions
 
 ### Groups
 
@@ -237,8 +235,7 @@ max-listings:
     pixelmarket.ah.limit.50: 50
 ```
 
-Modules
--------
+## Modules
 
 Every part of the plugin can be turned off in `config.yml`. A server restart is required.
 
@@ -268,8 +265,7 @@ commands:
   cheque: true
 ```
 
-Shop
-----
+## Shop
 
 The shop is configured in `shop.yml`. The look of the menus is in `gui/guishop.yml`.
 
@@ -459,8 +455,7 @@ quick-buy-stack: true       # Shift + Left-click buys a full stack instantly
 sell-all: true              # false = no Sell All buttons and no /shop sellall
 ```
 
-Auction House
--------------
+## Auction House
 
 Configured in `auctionhouse.yml`, the menus are in `gui/guiauction.yml`.
 
@@ -482,8 +477,7 @@ Configured in `auctionhouse.yml`, the menus are in `gui/guiauction.yml`.
 | `notify-collection-on-join` | `true` | Remind players about items in the collection bin. |
 | `blacklist` | | Materials and name parts that cannot be listed. |
 
-Buy Orders
-----------
+## Buy Orders
 
 Configured in `orders.yml`, the menus are in `gui/guiorders.yml`.
 
@@ -527,8 +521,7 @@ items:
 - Enchanted books must have **exactly** the listed enchantments.
 - Other items must have **at least** the listed enchantments. Without `enchantments` only items without enchantments are accepted.
 
-Vaults
-------
+## Vaults
 
 Configured in `vault.yml`, the menus are in `gui/guivault.yml`.
 
@@ -555,8 +548,7 @@ max-vaults-per-player:
 
 Vaults are saved when closed, when the server stops and every `autosave-seconds` while open. Making vaults smaller later never deletes items. Materials in `blacklist.materials` cannot be stored.
 
-Trades
-------
+## Trades
 
 Configured in `trade.yml`, the window is in `gui/guitrade.yml`.
 
@@ -590,8 +582,7 @@ blacklist:
     - "untradeable"
 ```
 
-Cheques
--------
+## Cheques
 
 Configured in `cheque.yml`.
 
@@ -612,8 +603,7 @@ Configured in `cheque.yml`.
 
 Changing the cheque item later does not break old cheques.
 
-Item Categories
----------------
+## Item Categories
 
 The Auction House (`/ah`) and the orders menu (`/orders`) have a **category filter** button next to the sort button. Every listed or ordered item is put into a category **automatically** - players do not choose anything when listing.
 
@@ -653,8 +643,7 @@ An item goes into the category whose rule fits it **best**: an exact name beats 
 
 The button is configured in `gui/guiauction.yml` and `gui/guiorders.yml` (`browse-menu -> items -> category`, action `[category]`, placeholders `{category}` and `{category_options}`).
 
-Number Input
-------------
+## Number Input
 
 Prices and amounts can be typed with shortcuts everywhere: on signs, in chat and in commands.
 
@@ -670,8 +659,7 @@ Prices and amounts can be typed with shortcuts everywhere: on signs, in chat and
 
 A single separator followed by exactly three digits (`5.000`, `1,500`) is a thousands separator. Otherwise it is the decimal point (`5.5`, `2,25`).
 
-GUI Customization
------------------
+## GUI Customization
 
 Every menu has its own file in the `gui/` folder: `guishop.yml`, `guiauction.yml`, `guiorders.yml`, `guivault.yml` and `guitrade.yml`. Each file also contains the sounds of its menus.
 
@@ -739,8 +727,7 @@ Menus also have their own actions, such as `[previous-page]`, `[next-page]`, `[s
 
 Custom GUI textures can be placed in menu titles, and buttons drawn on the texture can be made invisible with `material: AIR` or a transparent resource pack item. Examples are in the header of `gui/guishop.yml`.
 
-Discord Webhooks
-----------------
+## Discord Webhooks
 
 Every module has its own webhook in `config.yml -> discord`. An empty `webhook-url` disables it, and `min-total` sends only transactions worth at least that much.
 
@@ -770,8 +757,7 @@ discord:
 
 Every message can be turned off with `enabled: false`. The title, message and color can be changed freely. The available placeholders are listed above each message in `config.yml`.
 
-Database
---------
+## Database
 
 ```yaml
 database:
@@ -792,8 +778,7 @@ database:
 
 The database stores transactions, Auction House listings, orders, vaults, cheques and dynamic prices. Changes to the `database` section require a server restart.
 
-Economy Display
----------------
+## Economy Display
 
 ```yaml
 economy:
@@ -803,8 +788,7 @@ economy:
   compact-numbers: false      # true -> 1.5k / 2.3M / 1B
 ```
 
-Languages
----------
+## Languages
 
 Messages are in the `lang/` folder. Choose the language in `config.yml`:
 
@@ -814,8 +798,7 @@ language: en    # en, pl, de, es, fr, cs, it
 
 You can add your own language, e.g. copy `lang/en.yml` to `lang/pt.yml` and set `language: pt`. Missing messages fall back to English.
 
-Configuration Files
--------------------
+## Configuration Files
 
 | File | Description |
 | --- | --- |
@@ -835,8 +818,7 @@ Configuration Files
 | `lang/<code>.yml` | Messages. |
 | `database/` | SQLite database files. |
 
-Item Sources
-------------
+## Item Sources
 
 Wherever an item is configured (shop items, orders, blacklists, GUI icons, the cheque item), these formats can be used:
 
@@ -851,8 +833,7 @@ Wherever an item is configured (shop items, orders, blacklists, GUI icons, the c
 
 Custom items keep all their data (texture, stats, abilities) and are recognised through the API of their plugin, so only the real custom item can be sold, delivered or blocked.
 
-Optional Integrations
----------------------
+## Optional Integrations
 
 | Plugin | Usage |
 | --- | --- |
@@ -864,8 +845,7 @@ Optional Integrations
 | MMOItems | Custom items. |
 | MythicCrucible | Custom items. |
 
-Notes
------
+## Notes
 
 - `/pixelmarket reload` reloads everything except the `database` section and `modules` - those need a server restart.
 - Existing configuration files are never overwritten by updates.
