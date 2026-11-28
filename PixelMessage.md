@@ -22,7 +22,7 @@ PixelMessage is a combined messaging and UI plugin for Paper servers. It bundles
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper |
+| Server software | Paper, Spigot, PurPur |
 | Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.3 |
 | Java | 17 or newer (Minecraft 26.x servers require Java 25) |
 
