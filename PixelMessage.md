@@ -1,130 +1,77 @@
-PixelMessage is a combined messaging and UI plugin for Paper servers.
+PixelMessage is a combined messaging and UI plugin for Paper servers. It bundles chat announcements, tablist formatting, animated sidebars, join / quit messages, action bars, titles, boss bars, toast popups, prefixes above the head and chat formats into one plugin with shared formatting support and modular configuration.
 
 **Download:** [BuiltByBit](https://builtbybit.com/resources/pixelmessage.98772/)
 
 ## Features
 
-- Combines chat announcements, tablist formatting, animated sidebars, join / quit messages, actionbars, titles, bossbars, toast popups, nametag prefixes and chat formatting into one plugin.
-- Shared formatting support and modular configuration - every module can be enabled or disabled in `config.yml`.
-- Chat announcements with manual send commands for chat, actionbar, title, and bossbar.
-- AdvancedTABList module:
-  - Header / footer profiles
-  - Formatted player names
-  - Sorting
-  - Player-list objective values
-  - Animated placeholders
-- AdvancedScoreboard module:
-  - Animated sidebar titles and lines
-  - Per-world scoreboard file selection
-  - Player toggle command
-  - HEX colors, gradients and custom font icons in lines
-- JoinMessage module:
-  - Personal join messages
-  - Global join messages
-  - Title
-  - Actionbar
-  - Toast popup
-  - Quit message
-  - Optional pixel-rendered player head in the personal chat message
-- HeadPrefix module:
-  - Prefix and suffix above the player's head (e.g. `[ADMIN] Nick`)
-  - Groups with priorities, assigned by LuckPerms group or permission
-  - Per-player overrides
-  - Nick color (`AUTO` takes the last color of the prefix)
-  - Optional tab list sorting by group priority
-  - Nametag visibility and player collision options
-- ChatPrefix module:
-  - Chat format with a prefix before and a suffix after the nick (e.g. `[ADMIN] Nick » message`)
-  - Groups with priorities, assigned by LuckPerms group or permission
-  - Per-player overrides and per-group chat formats
-  - Nick color and message color per group
-  - Hover text and click action on the nick
-  - Permission to use colors in chat messages
-- Server-wide chat lock - turn the whole chat off / on with one command, saved after restart.
-- Database support - SQLite (default) or MySQL.
-- MiniMessage, legacy `&` colors, and hex color support - all styles can be mixed in one line.
-- PlaceholderAPI support in every module.
-- ItemsAdder, Nexo, Oraxen and MythicCrucible icons in every module.
-- LuckPerms and Essentials integration (prefix, suffix, group, nickname, AFK).
-- Internal `%pixelmessage_*%` placeholders for tablist / scoreboard formatting.
-- Optional Vault support for money placeholders and chat prefixes.
+- Chat announcements with manual send commands for chat, action bar, title and boss bar.
+- AdvancedTABList module: header / footer profiles, formatted player names, sorting, player list objective values and animated placeholders.
+- AdvancedScoreboard module: animated sidebar titles and lines, per-world scoreboard files and a player toggle command.
+- JoinMessage module: personal and global join messages, title, action bar, toast popup, quit message and an optional pixel-rendered player head.
+- PrefixHead module: prefix / suffix above the player's head, groups from LuckPerms groups or permissions with priorities, optional tab list sorting.
+- ChatPrefix module: chat format with prefix / suffix around the nick, hover and click actions, per-group formats and a colour permission.
+- Server-wide chat lock that survives restarts, with a bypass permission.
+- LuckPerms prefix / suffix / group and Essentials nickname / AFK placeholders.
+- PlaceholderAPI and ItemsAdder / Nexo / Oraxen / MythicCrucible icons in every module (`%img_x%`, `%nexo_x%`, `%oraxen_x%`, `<glyph:x>`, `<img:x>`, `<fontimage.x>`, `<shift:n>`).
+- Legacy `&`, hex and MiniMessage formatting can be mixed in the same line.
+- Every module can be enabled or disabled in `config.yml`.
+- SQLite and MySQL support.
+- Internal `%pixelmessage_*%` placeholders for the tablist / scoreboard.
 
 ## Compatibility
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 26.x |
-| Java | 17 or newer |
+| Server software | Paper |
+| Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.3 |
+| Java | 17 or newer (Minecraft 26.x servers require Java 25) |
 
-## Commands
+## Main Command
+
+- Root command: `/pixelmessage`
+
+## Player Commands
 
 | Command | Permission | Description |
 |---|---|---|
-| `/pixelmessage sb` | `pixelmessage.scoreboard.toggle` | Toggles your personal sidebar scoreboard on or off. |
+| `/pixelmessage sb` | `pixelmessage.scoreboard.toggle` | Toggles your personal sidebar scoreboard (saved in the database). |
 
 ## Admin Commands
 
 | Command | Permission | Description |
 |---|---|---|
-| `/pixelmessage reload` | `pixelmessage.reload` | Reloads the whole PixelMessage plugin and all enabled modules. |
+| `/pixelmessage reload` | `pixelmessage.reload` | Reloads the whole plugin and every enabled module. |
+| `/pixelmessage version` | `pixelmessage.version` | Shows the plugin version, update status, server software, Minecraft and Java versions. |
+| `/pixelmessage chat <on\|off\|toggle\|status>` | `pixelmessage.chat.toggle` | Disables / enables the whole server chat (saved in `config.yml`, survives restarts). |
 | `/pixelmessage message [player]` | `pixelmessage.send.chat` | Sends one configured chat announcement immediately. |
-| `/pixelmessage actionbar [player]` | `pixelmessage.send.actionbar` | Sends one configured actionbar announcement immediately. |
+| `/pixelmessage actionbar [player]` | `pixelmessage.send.actionbar` | Sends one configured action bar announcement immediately. |
 | `/pixelmessage title [player]` | `pixelmessage.send.title` | Sends one configured title immediately. |
-| `/pixelmessage bossbar [player]` | `pixelmessage.send.bossbar` | Sends one configured bossbar immediately. |
-| `/pixelmessage chat <on\|off>` | `pixelmessage.chat.toggle` | Disables or enables the whole server chat. The state is kept after a restart. |
-| `/pixelmessage chat toggle` | `pixelmessage.chat.toggle` | Switches the chat state. |
-| `/pixelmessage chat status` | `pixelmessage.chat.toggle` | Shows whether the chat is enabled. |
+| `/pixelmessage bossbar [player]` | `pixelmessage.send.bossbar` | Sends one configured boss bar immediately. |
 
 ## Permissions
 
+### General
+
+- `pixelmessage.scoreboard.toggle`
+- `pixelmessage.chat.bypass` — write in chat while it is disabled.
+- `pixelmessage.chatprefix.color` — `&` colours in chat messages (ChatPrefix module).
+- `pixelmessage.update.notify` — update notifications in the chat.
+
+### Admin
+
 - `pixelmessage.reload`
+- `pixelmessage.version`
+- `pixelmessage.chat.toggle`
 - `pixelmessage.send.chat`
 - `pixelmessage.send.actionbar`
 - `pixelmessage.send.title`
 - `pixelmessage.send.bossbar`
-- `pixelmessage.scoreboard.toggle`
-- `pixelmessage.update.notify`
-- `pixelmessage.chat.toggle` - use `/pixelmessage chat on|off|toggle|status`
-- `pixelmessage.chat.bypass` - write in chat while the chat is disabled
-- `pixelmessage.chatprefix.color` - use `&` colors and `&#hex` in chat messages (ChatPrefix)
-
-## Configuration Files
-
-| File | Description |
-|---|---|
-| `config.yml` | Module toggles, update checker, chat lock and database settings |
-| `announcements.yml` | Chat / actionbar / title / bossbar announcements |
-| `tablist.yml` | Header / footer, tab names, sorting, objective, animations |
-| `scoreboard.yml` | Scoreboard settings and per-world board selection |
-| `scoreboards/*.yml` | Sidebar layouts (`default.yml`, `example.yml`) |
-| `joinmessage.yml` | Join / quit messages, title, actionbar, toast, player head |
-| `headprefix.yml` | Prefix / suffix above the player's head |
-| `chatprefix.yml` | Chat format, prefix / suffix around the nick |
-| `database/database.db` | SQLite database (created automatically) |
-
-### Module Toggles
-
-```yaml
-announcements: true
-tablist: true
-scoreboard: true
-joinmessage: true
-prefixhead: true   # headprefix.yml
-chatprefix: true
-```
 
 ## PlaceholderAPI
 
-Any PlaceholderAPI placeholder works in every module, for example `%player_name%`, `%luckperms_prefix%` or `%vault_eco_balance%`.
+PixelMessage does not register its own PlaceholderAPI expansion. It renders placeholders of installed expansions inside every supported text field and has built-in `%pixelmessage_*%` placeholders for the tablist / scoreboard systems.
 
-You can also use the tag form, which is handy inside MiniMessage:
-
-```text
-<papi:player_name>
-```
-
-Internal placeholders (tablist / scoreboard):
+### Internal Placeholders
 
 - `%pixelmessage_player%`
 - `%pixelmessage_prefix%`
@@ -142,210 +89,31 @@ Internal placeholders (tablist / scoreboard):
 - `%pixelmessage_ram_max%`
 - `%pixelmessage_anim:<name>%`
 
-### Built-in Placeholders (HeadPrefix / ChatPrefix)
+## Modules
 
-These work without PlaceholderAPI.
+Every module can be turned on or off in `config.yml`.
 
-| Placeholder | Description |
+| Module | File |
 |---|---|
-| `{player}` | Player name |
-| `{displayname}` | Display name |
-| `{world}` | World name |
-| `{luckperms_prefix}` | LuckPerms prefix (Vault chat prefix without LuckPerms) |
-| `{luckperms_suffix}` | LuckPerms suffix (Vault chat suffix without LuckPerms) |
-| `{luckperms_group}` | LuckPerms primary group |
-| `{luckperms_group_display}` | LuckPerms group display name |
-| `{essentials_nickname}` | Essentials `/nick` (player name when not set) |
-| `{essentials_afk}` | AFK text when the player is AFK, otherwise empty |
+| ChatAnnouncements | `announcements.yml` |
+| AdvancedTABList | `tablist.yml` |
+| AdvancedScoreboard | `scoreboard.yml`, `scoreboards/*.yml` |
+| JoinMessage | `joinmessage.yml` |
+| PrefixHead | `headprefix.yml` |
+| ChatPrefix | `chatprefix.yml` |
 
-## Icons
+## Configuration Files
 
-ItemsAdder, Nexo, Oraxen and MythicCrucible icons work in every module - announcements, tablist, scoreboard, join messages, head prefix and chat prefix.
-
-| Plugin | Usage | Example |
-|---|---|---|
-| ItemsAdder | `%img_<name>%` or `<img:<name>>` | `%img_coin% &eCoins` |
-| Nexo | `%nexo_<glyph>%`, `<glyph:<glyph>>` or `<nexo:<glyph>>` | `<glyph:heart> &cHealth` |
-| Oraxen | `%oraxen_<glyph>%`, `<glyph:<glyph>>` or `<oraxen:<glyph>>` | `%oraxen_crown% &6VIP` |
-| MythicCrucible | `<fontimage.<name>>` or `<font.<name>>` | `<fontimage.logo>` |
-| Space / offset | `<shift:<amount>>` (Nexo / Oraxen) | `<shift:-8>` |
-
-- Icons keep their original texture colors. To let the text color tint an icon, add `:colorable`, e.g. `<glyph:heart:colorable>`.
-- `%...%` icons and `<glyph>` / `<img>` tags require PlaceholderAPI. ItemsAdder, Nexo and Oraxen register their placeholders automatically.
-
-## HeadPrefix
-
-Shows a prefix and suffix above the player's head. Configured in `headprefix.yml`.
-
-```text
-[ADMIN] Kalvi
-```
-
-The matching group with the **highest priority** is used.
-
-```yaml
-groups:
-  admin:
-    priority: 900
-    luckperms-group: "admin"   # player is in the LuckPerms group "admin"
-    permission: ""             # or a required permission
-    prefix: "&c&l[ADMIN] &r"
-    suffix: "{essentials_afk}"
-    name-color: RED            # AUTO, RED, GOLD, &c, #ff5555 ...
-
-  default:
-    priority: 0
-    luckperms-group: ""
-    permission: ""
-    prefix: "{luckperms_prefix}"
-    suffix: "{essentials_afk}"
-    name-color: AUTO
-```
-
-- `luckperms-group` respects inheritance, and OP players do not match automatically.
-- Minecraft only allows changing the text before and after the nick - the nick itself is always the real player name.
-- The nick color can only be one of the 16 Minecraft colors. HEX is mapped to the nearest one.
-
-## ChatPrefix
-
-Formats the chat with a prefix before and a suffix after the nick. Configured in `chatprefix.yml`.
-
-```text
-[ADMIN] Kalvi [AFK] » hello
-```
-
-### Chat Format
-
-```yaml
-settings:
-  format: "{prefix}{name_color}{name}{suffix} &8» {message_color}{message}"
-  name: "{player}"              # or {essentials_nickname} / {displayname}
-  name-hover:
-    - "&7Player: &f{player}"
-    - "&7Rank: &f{luckperms_group}"
-  name-click: "/msg {player} "
-  color-permission: "pixelmessage.chatprefix.color"
-  event-priority: HIGH
-```
-
-| Placeholder | Description |
+| File | Description |
 |---|---|
-| `{prefix}` / `{suffix}` | Prefix / suffix of the player's group |
-| `{name}` | Player nick (with hover / click) |
-| `{name_color}` | Nick color of the group |
-| `{message}` | The chat message |
-| `{message_color}` | Message color of the group |
-
-### Groups
-
-Groups decide how a player's chat message looks, based on their rank. The matching group with the **highest priority** is used - for example an admin who also has VIP gets the admin prefix.
-
-```yaml
-groups:
-  admin:
-    priority: 900
-    luckperms-group: "admin"
-    permission: ""
-    prefix: "&c&l[ADMIN] &r"
-    suffix: "{essentials_afk}"
-    name-color: "&c"
-    message-color: "&f"
-
-  vip:
-    priority: 100
-    luckperms-group: ""
-    permission: "pixelmessage.chatprefix.vip"
-    prefix: "&6[VIP] "
-    suffix: ""
-    name-color: "&e"
-    message-color: "&7"
-```
-
-You can also set prefixes in LuckPerms and use one `default` group with `prefix: "{luckperms_prefix}"`:
-
-```text
-/lp group vip meta setprefix "&6[VIP] "
-```
-
-## Chat Lock
-
-Turns the whole server chat off or on.
-
-```text
-/pixelmessage chat off
-/pixelmessage chat on
-```
-
-- The state is saved in `config.yml` (`chat-lock.enabled`) and kept after a restart.
-- Players with `pixelmessage.chat.bypass` can still write while the chat is disabled.
-- All messages can be changed in `config.yml` -> `chat-lock.messages`.
-
-## Database
-
-Player data, such as the `/pixelmessage sb` toggle, is stored in a database.
-
-```yaml
-database:
-  type: SQLITE        # SQLITE or MYSQL
-  table-prefix: "pixelmessage_"
-
-  sqlite:
-    file: "database.db"   # plugins/PixelMessage/database/database.db
-
-  mysql:
-    host: "localhost"
-    port: 3306
-    database: "minecraft"
-    username: "root"
-    password: ""
-    use-ssl: false
-    pool-size: 10
-```
-
-- `SQLITE` works without any setup.
-- `MYSQL` can be shared between multiple servers.
-- An old `data.yml` is imported automatically on the first start.
-- Changing database settings requires a server restart.
-
-## Text Formatting
-
-PixelMessage supports MiniMessage and legacy formatting. Both styles can be used in supported message fields - and can be mixed in the same line.
-
-### MiniMessage
-
-```text
-<red>Hello</red>
-<bold><green>Server</green></bold>
-<gradient:#00c6ff:#0072ff>Gradient Text</gradient>
-<rainbow>Rainbow</rainbow>
-```
-
-### Legacy
-
-```text
-&aGreen text
-&cRed text
-&#ff00ffHex text
-```
-
-### Mixed
-
-```text
-&8[<gradient:#ffaa00:#ff5500>EVENT</gradient>&8] &7Starts in &e5 min
-%img_star% <bold>&6TOP PLAYER</bold> &f%player_name%
-```
-
-### Clickable Links
-
-Chat messages sent by the plugin automatically detect links and make them clickable.
-
-Supported examples:
-
-- `https://yourwebsite.net`
-- `http://yourwebsite.net`
-- `www.yourwebsite.net`
-- `yourwebsite.net`
-- `discord.gg/yourinvite`
+| `config.yml` | Module toggles, update checker, chat lock and database (`SQLITE` / `MYSQL`, SQLite file in `database/database.db`) |
+| `announcements.yml` | Chat / action bar / title / boss bar announcements |
+| `tablist.yml` | Header / footer, tab name formatting, sorting, objective and placeholder animations |
+| `scoreboard.yml` | Scoreboard runtime settings and board selection rules |
+| `scoreboards/*.yml` | Editable sidebar layouts such as `default.yml` and `example.yml` |
+| `joinmessage.yml` | Join / quit messages, title, action bar, toast and the personal head rendering |
+| `headprefix.yml` | Prefix / suffix above the player's head, groups and per-player overrides |
+| `chatprefix.yml` | Chat format, prefix / suffix around the nick, hover / click, groups and per-player overrides |
 
 ## Optional Integrations
 
@@ -359,3 +127,12 @@ PixelMessage uses soft dependencies. These plugins are supported but not require
 - Oraxen
 - Nexo
 - MythicCrucible
+- Crucible
+
+## Notes
+
+- All major text outputs support MiniMessage, legacy `&` formatting and hex colours.
+- `/pixelmessage sb` stores the scoreboard state in the database, so the toggle persists after reconnect.
+- An existing `data.yml` is imported into the database automatically on the first start.
+- PrefixHead uses scoreboard teams - only text before / after the nick can be changed, the nick itself stays the real player name.
+- The JoinMessage player head applies only to the personal join message block.
