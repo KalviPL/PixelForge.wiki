@@ -4,7 +4,7 @@ AdvancedMOTD is a cross-platform MOTD and server-icon plugin for Paper, Bungee /
 
 ## Features
 
-- One shared core for Paper, Bungee / Waterfall and Velocity.
+- One shared core for Paper, Spigot, Purpur, Folia, Bungee / Waterfall and Velocity.
 - Multiple MOTD entries with random or fixed selection.
 - Seasonal MOTD overrides with inclusive date ranges (ranges can cross the year boundary).
 - Built-in placeholders: `%online%`, `%max%`, `%server_name%`, `%time%`, `%date%`, `%tps%`.
