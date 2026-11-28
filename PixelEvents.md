@@ -20,7 +20,7 @@ PixelEvents is a multi-event plugin for Paper/Spigot. It bundles PinataParty, It
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Purpur, Spigot |
+| Server software | Paper, Spigot, Purpur, Folia |
 | Minecraft versions | 1.19.4 - 1.21.11, 26.3 |
 | Java | 17 or newer (Minecraft 26.x servers run on Java 25) |
 
