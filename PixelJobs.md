@@ -26,7 +26,7 @@ PixelJobs is a fully configurable jobs plugin for Paper/Spigot. Players join job
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur |
+| Server software | Paper, Spigot, Purpur, Folia |
 | Minecraft versions | 1.19.4 - 26.3 |
 | Java | 17 or newer |
 | Required | Vault + an economy plugin (EssentialsX, CMI...) |
