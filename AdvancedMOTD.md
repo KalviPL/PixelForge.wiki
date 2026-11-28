@@ -19,7 +19,7 @@ AdvancedMOTD is a cross-platform MOTD and server-icon plugin for Paper, Bungee /
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Bungee / Waterfall, Velocity |
+| Server software | Paper, Spigot, Purpur, Folia, Bungee / Waterfall, Velocity |
 | Minecraft versions (Paper) | 1.19.4 - 26.3 |
 | Velocity API | 3.3.0 |
 | Java | 17 or newer (Minecraft 26.x servers require Java 25) |
