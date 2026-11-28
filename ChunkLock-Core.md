@@ -427,7 +427,8 @@ With `modules.nether: true`, ChunkLock generates a second world, `ChunkLock-neth
 - A nether portal built and lit inside your own unlocked chunk leads to `ChunkLock-nether` instead of the vanilla `world_nether`.
 - The first portal trip of a home / team creates its nether start chunk near the portal position divided by 8 (vanilla scale).
 - Nether chunks are unlocked exactly like in the overworld - glass walls, TextDisplay / ItemDisplay requirements, Chunk Points, money / EXP / item costs, limits, friends and visits.
-- Returning through a portal brings players back to the portal they used, to the scaled overworld position if it is unlocked, or to their home spawn.
+- Portals are paired permanently (`nether.portal.persistent-links`): the first trip through a portal pairs it with the portal you arrive in, the pair is saved in the database and survives restarts, and the way back always uses that pair.
+- A pair is dropped automatically when one of its portals is destroyed, its chunk is no longer accessible or the home is removed; the next trip creates a new pair (scaled position, nearest own nether chunk, or home spawn).
 - Nether portals can only be lit inside chunks of your own home / team.
 - Removing a home also resets all of its nether chunks.
 
@@ -443,6 +444,7 @@ nether:
   portal:
     search-radius: 6
     creation-radius: 2
+    persistent-links: true      # permanent portal pairs saved in the database
 ```
 
 ### Nether Access Upgrade
@@ -471,7 +473,7 @@ Unlock item groups in `unlock-items.yml` can be limited to a world type with `en
 | `quests.yml` | Daily, weekly, and general quests |
 | `unlock-items.yml` | Unlock item groups and detection rules, including per-group `environments` |
 | `upgrades.yml` | Home upgrades |
-| `messages/<language>.yml` | Language files |
+| `lang/<language>.yml` | Language files (older versions: `messages/`, moved automatically) |
 | `guis/*.yml` | Editable GUI layouts and items |
 
 ## Optional Integrations
