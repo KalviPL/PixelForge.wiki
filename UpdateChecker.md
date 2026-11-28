@@ -21,7 +21,7 @@ UpdateChecker is a marketplace update scanner for Paper servers. It inspects ins
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper |
+| Server software | Paper, Spigot, Purpur, Folia |
 | Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.3 |
 | Java | 17 or newer |
 
