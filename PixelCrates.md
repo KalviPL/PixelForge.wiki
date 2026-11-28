@@ -4,14 +4,14 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 
 ## Features
 
-- One file per crate in `crates/` (`_example.yml` explains every option).
+- One file per crate in `crates/` (`_example.yml` explains every option) and 7 ready crates: `common`, `rare`, `legendary`, `mystery-pouch`, `vote`, `winter`, `warrior`.
 - Virtual keys (database) and physical keys (items recognised by a hidden tag).
 - Crate looks: any block, or a model from ItemsAdder / Oraxen / Nexo / MythicCrucible (or any vanilla item / custom model data / item model) with spin / float animations and an invisible hitbox. Crates keep the direction they face.
 - Holograms without a hologram plugin - text displays with animated texts and a rotating preview of the rewards.
-- 23 ready opening animations: 13 GUI animations, 9 world animations above the crate and instant.
-- Your own animations - copy a file in `animations/`, or build one frame by frame.
-- 16 animated hologram texts (wave, rainbow, shine, fade, glitch, bounce, blink, typewriter, marquee, own frames).
-- Rewards: items with enchantments, books, potions, colours, flags, heads and custom model data; custom items from ItemsAdder, Nexo, Oraxen, MythicCrucible, MMOItems, eco and ExecutableItems; any item of any plugin with `/pixelcrates additem`.
+- 46 ready opening animations: 25 GUI animations (`animations/gui/`), 20 world animations above the crate (`animations/world/`) and instant.
+- Your own animations - `animations/_example.yml` explains step by step how to make one and every option (start / tick / finish sounds, rising tick pitch, finish actions like titles and commands).
+- 19 animated hologram texts (wave, rainbow, shine, fade, glitch, bounce, blink, typewriter, marquee, own frames).
+- Rewards: items with enchantments, books, potions, colours, flags, heads and custom model data; custom items from ItemsAdder, Nexo, Oraxen, MythicCrucible and MMOItems; any item of any plugin with `/pixelcrates admin additem`.
 - Reward actions: console / player commands, messages, broadcasts, titles, action bars, sounds, money, XP, levels, potion effects and keys.
 - Rarities with broadcasts, fireworks, sounds and Discord webhooks.
 - Win limits and permissions per reward, milestones for the 10th, 50th... opening.
@@ -27,7 +27,7 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
+| Server software | Paper, Spigot, Purpur |
 | Minecraft versions | 1.19.4 - 26.3 |
 | Java | 17 or newer |
 
@@ -35,7 +35,8 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 
 - Player command: `/crates` (aliases: `/crate`, `/skrzynie`, `/skrzynki`)
 - Keys command: `/keys` (aliases: `/klucze`, `/cratekeys`)
-- Admin command: `/pixelcrates` (aliases: `/pcrates`, `/pc`, `/cratesadmin`)
+- Admin command: `/pixelcrates admin <subcommand>` (aliases of `/pixelcrates`: `/pcrates`, `/pc`, `/cratesadmin`)
+- Version: `/pixelcrates version`
 
 ## Player Commands
 
@@ -47,33 +48,32 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 | `/crates preview <crate>` | `pixelcrates.command.preview` | Shows the rewards of a crate. |
 | `/crates open <crate>` | `pixelcrates.command.open` | Opens a crate with a virtual key (also from the menu). |
 | `/crates massopen <crate>` | `pixelcrates.command.massopen` | Opens every virtual key at once. |
-| `/crates transfer <player> <crate> [amount]` | `pixelcrates.command.transfer` | Sends your virtual keys to another player. |
+| `/crates transfer keys <player> <crate> [amount]` | `pixelcrates.command.transfer` | Sends your virtual keys to another player (can be turned off: `crates.transfer-keys`). |
 | `/crates help` | `pixelcrates.command.help` | Shows help. |
 
 ## Admin Commands
 
 | Command | Permission | Description |
 |---|---|---|
-| `/pixelcrates reload` | `pixelcrates.admin.reload` | Reloads every file. |
-| `/pixelcrates version` | `pixelcrates.admin.version` | Shows the plugin version. |
-| `/pixelcrates list` | `pixelcrates.admin.list` | Lists every crate. |
-| `/pixelcrates give <player\|all> <crate> [amount] [virtual\|physical]` | `pixelcrates.admin.give` | Gives keys. |
-| `/pixelcrates giveall <crate> [amount] [virtual\|physical]` | `pixelcrates.admin.giveall` | Gives keys to everyone online. |
-| `/pixelcrates take <player> <crate> [amount]` | `pixelcrates.admin.take` | Takes virtual keys. |
-| `/pixelcrates setkeys <player> <crate> <amount>` | `pixelcrates.admin.setkeys` | Sets virtual keys. |
-| `/pixelcrates keys <player>` | `pixelcrates.admin.keys` | Shows the keys of a player (also offline). |
-| `/pixelcrates set <crate>` | `pixelcrates.admin.set` | Turns the block you look at into a crate. |
-| `/pixelcrates remove` | `pixelcrates.admin.remove` | Removes the crate you look at (also sneak + break). |
-| `/pixelcrates locations [crate]` | `pixelcrates.admin.locations` | Lists placed crates. |
-| `/pixelcrates open <player> <crate> [nokey]` | `pixelcrates.admin.open` | Opens a crate for a player. |
-| `/pixelcrates preview <player> <crate>` | `pixelcrates.admin.preview` | Opens the preview for a player (NPCs, menus). |
-| `/pixelcrates givecrate <player\|all> <crate> [amount]` | `pixelcrates.admin.givecrate` | Gives the crate as an item (pouch). |
-| `/pixelcrates additem <crate> [weight] [rarity]` | `pixelcrates.admin.additem` | Adds the held item (any plugin) as a reward. |
-| `/pixelcrates create <crate>` | `pixelcrates.admin.create` | Creates a new crate file from a template. |
-| `/pixelcrates test <crate> [animation]` | `pixelcrates.admin.test` | Plays an animation without keys and rewards. |
-| `/pixelcrates resetstats <player> [crate]` | `pixelcrates.admin.resetstats` | Resets openings and win limits. |
-| `/pixelcrates animations` | `pixelcrates.admin.animations` | Lists the animations. |
+| `/pixelcrates version` | `pixelcrates.admin.version` | Shows the plugin version, update status, server software, Minecraft and Java versions. |
 | `/pixelcrates help` | `pixelcrates.admin.help` | Shows admin help. |
+| `/pixelcrates admin reload` | `pixelcrates.admin.reload` | Reloads every file. |
+| `/pixelcrates admin list` | `pixelcrates.admin.list` | Lists every crate. |
+| `/pixelcrates admin give keys <player\|all> <crate> [amount] [virtual\|physical]` | `pixelcrates.admin.give` | Gives keys (`all` = everyone online). |
+| `/pixelcrates admin give crates <player\|all> <crate> [amount]` | `pixelcrates.admin.give` | Gives the crate as an item (pouch). |
+| `/pixelcrates admin take <player> <crate> [amount]` | `pixelcrates.admin.take` | Takes virtual keys. |
+| `/pixelcrates admin setkeys <player> <crate> <amount>` | `pixelcrates.admin.setkeys` | Sets virtual keys. |
+| `/pixelcrates admin keys <player>` | `pixelcrates.admin.keys` | Shows the keys of a player (also offline). |
+| `/pixelcrates admin set <crate>` | `pixelcrates.admin.set` | Turns the block you look at into a crate. |
+| `/pixelcrates admin remove` | `pixelcrates.admin.remove` | Removes the crate you look at (also sneak + break). |
+| `/pixelcrates admin locations [crate]` | `pixelcrates.admin.locations` | Lists placed crates. |
+| `/pixelcrates admin open <player> <crate> [nokey]` | `pixelcrates.admin.open` | Opens a crate for a player. |
+| `/pixelcrates admin preview <player> <crate>` | `pixelcrates.admin.preview` | Opens the preview for a player (NPCs, menus). |
+| `/pixelcrates admin additem <crate> [weight] [rarity]` | `pixelcrates.admin.additem` | Adds the held item (any plugin) as a reward. |
+| `/pixelcrates admin create <crate>` | `pixelcrates.admin.create` | Creates a new crate file from a template. |
+| `/pixelcrates admin test <crate> [animation]` | `pixelcrates.admin.test` | Plays an animation without keys and rewards. |
+| `/pixelcrates admin resetstats <player> [crate]` | `pixelcrates.admin.resetstats` | Resets openings and win limits. |
+| `/pixelcrates admin animations` | `pixelcrates.admin.animations` | Lists the animations. |
 
 ## Permissions
 
@@ -83,7 +83,7 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 - `pixelcrates.user` — every player command (default: everyone).
 - `pixelcrates.admin` — every admin command (default: op).
 - `pixelcrates.command.*` — every `/crates` command, also `/keys <player>`.
-- `pixelcrates.admin.*` — every `/pixelcrates` command.
+- `pixelcrates.admin.*` — every `/pixelcrates admin` command and `/pixelcrates version`.
 
 ### General
 
@@ -105,7 +105,6 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 - `pixelcrates.admin.version`
 - `pixelcrates.admin.list`
 - `pixelcrates.admin.give`
-- `pixelcrates.admin.giveall`
 - `pixelcrates.admin.take`
 - `pixelcrates.admin.setkeys`
 - `pixelcrates.admin.keys`
@@ -114,7 +113,6 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 - `pixelcrates.admin.locations`
 - `pixelcrates.admin.open`
 - `pixelcrates.admin.preview`
-- `pixelcrates.admin.givecrate`
 - `pixelcrates.admin.additem`
 - `pixelcrates.admin.create`
 - `pixelcrates.admin.test`
@@ -153,13 +151,13 @@ PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open
 
 ## Animations
 
-Every file in `animations/` is one opening animation; the file name is its id (`animation: csgo` in a crate file). Test any of them with `/pixelcrates test <crate> <animation>`.
+Animations are split into two folders: `animations/gui/` (in an inventory) and `animations/world/` (above the crate). Every file is one opening animation; the file name is its id (`animation: csgo` in a crate file). Test any of them with `/pixelcrates admin test <crate> <animation>`.
 
 | Type | Animations |
 |---|---|
-| GUI | `csgo`, `vertical`, `wheel`, `roulette`, `mystery`, `flash`, `snake`, `vortex`, `reels`, `twin`, `elimination`, `lottery`, `sweep` |
-| World (items above the crate) | `rise`, `spiral`, `orbit`, `halo`, `tornado`, `carousel`, `fountain`, `pulse`, `meteor` |
-| None | `instant` |
+| GUI (`animations/gui/`) | `csgo`, `vertical`, `wheel`, `roulette`, `mystery`, `flash`, `snake`, `vortex`, `reels`, `twin`, `elimination`, `lottery`, `sweep`, `countdown`, `dice`, `zigzag`, `spotlight`, `ring`, `rain`, `cards`, `heartbeat`, `hourglass`, `treasure`, `traffic`, `diamond` |
+| World (`animations/world/`, items above the crate) | `rise`, `spiral`, `orbit`, `halo`, `tornado`, `carousel`, `fountain`, `pulse`, `meteor`, `firework`, `galaxy`, `geyser`, `whirlpool`, `beacon`, `crown`, `comet`, `volcano`, `quake`, `atom`, `rift` |
+| None (`animations/gui/`) | `instant` |
 
 GUI modes: `SCROLL`, `SHUFFLE`, `PICK`, `FRAMES`, `REELS`, `ELIMINATE`.
 World modes: `RISE`, `ORBIT`, `CAROUSEL`, `FOUNTAIN`, `PULSE`, `METEOR`.
@@ -177,7 +175,7 @@ Ready texts: `legendary-title`, `epic-title`, `rare-title`, `rainbow-title`, `sh
 ```yaml
 appearance:
   type: MODEL                      # BLOCK or MODEL
-  block: keep                      # BLOCK: the block set by /pixelcrates set (keep = keep the block)
+  block: keep                      # BLOCK: the block set by /pixelcrates admin set (keep = keep the block)
   model:
     item: "itemsadder:mypack:legendary_crate"   # or nexo:id, oraxen:id, mythiccrucible:id, a vanilla item
     scale: 1.0
@@ -209,8 +207,10 @@ Other reward options: `items`, `xp`, `xp-levels`, `money`, `effects`, `keys`, `t
 | File | Description |
 |---|---|
 | `config.yml` | Language, storage, clicks, keys, holograms, particles, rarities, Discord, text formatting, placeholders and permissions |
-| `crates/<crate>.yml` | One file per crate: `common`, `rare`, `legendary`, `mystery-pouch` (`_example.yml` explains every option) |
-| `animations/<animation>.yml` | Opening animations |
+| `crates/<crate>.yml` | One file per crate: `common`, `rare`, `legendary`, `mystery-pouch`, `vote`, `winter`, `warrior` (`_example.yml` explains every option) |
+| `animations/gui/<animation>.yml` | Opening animations in an inventory |
+| `animations/world/<animation>.yml` | Opening animations above the crate |
+| `animations/_example.yml` | How to make your own animation (not loaded) |
 | `animations/hologram-text.yml` | Animated hologram texts |
 | `gui/crates.yml` | Crates menu (`/crates`) |
 | `gui/preview.yml` | Rewards preview |
@@ -228,12 +228,12 @@ PixelCrates uses soft dependencies. These plugins are supported but not required
 - Oraxen
 - MythicMobs / MythicCrucible
 - MMOItems
-- eco (EcoItems, Talismans...)
-- ExecutableItems
 
 ## Notes
 
 - Left click on a crate = preview, right click = open, shift + right click = open every key (configurable in `config.yml -> crates.clicks`).
-- Crates keep the direction of the block they are set on; blocks without a direction face the admin who used `/pixelcrates set`.
+- Crates keep the direction of the block they are set on; blocks without a direction face the admin who used `/pixelcrates admin set`.
 - Rewards of a running animation are always given - also when the player closes the GUI, quits or the server stops.
-- New default animations are added to `animations/` with updates; animations you delete stay deleted (`animations/.installed`).
+- Missing default animations are copied to `animations/gui/` and `animations/world/` on every start and reload (also new ones after an update); your changes are never overwritten. A deleted default animation comes back - just do not use it.
+- Animation files put straight into `animations/` (also the ones from older versions) are moved to `animations/gui/` or `animations/world/` by their type - your changes stay.
+- Default crates are only created on the first start (empty `crates/` folder). To get the new ones (`vote`, `winter`, `warrior`) on an existing server, copy them from the jar or GitHub.
