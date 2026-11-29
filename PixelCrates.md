@@ -1,6 +1,6 @@
 PixelCrates is a fully configurable crates plugin for Paper/Spigot. Players open crates with virtual or physical keys and win items, commands, money, XP, potion effects or keys of other crates. Every crate and every opening animation is a single YAML file - edit the defaults or create your own without writing any code. Crates can be normal blocks or models from ItemsAdder, Oraxen, Nexo or MythicCrucible, with holograms and particles and no hologram plugin needed.
 
-**Download:** BuiltByBit (link will be added after the release)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/pixelcrates.142331/)
 
 ## Features
 
