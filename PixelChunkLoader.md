@@ -1,6 +1,6 @@
 PixelChunkLoader is a chunk loader plugin for Spigot / Paper / Purpur / Folia. Players place a chunk loader (a beacon), keep it running with experience levels or Vault money and upgrade it level by level to load a bigger area. Loaded chunks keep working **even when no player is online** - farms, redstone, furnaces and hoppers keep running.
 
-**Download:** BuiltByBit (coming soon)
+**Download:** [BuiltByBit](https://builtbybit.com/resources/pixelchunkloader.144341/)
 
 ## Features
 
