@@ -15,6 +15,9 @@ PixelMessage is a combined messaging and UI plugin for Paper servers. It bundles
 - PlaceholderAPI and ItemsAdder / Nexo / Oraxen / MythicCrucible icons in every module (`%img_x%`, `%nexo_x%`, `%oraxen_x%`, `<glyph:x>`, `<img:x>`, `<fontimage.x>`, `<shift:n>`).
 - Legacy `&`, hex and MiniMessage formatting can be mixed in the same line.
 - Every module can be enabled or disabled in `config.yml`.
+- Interactive help with `/pixelmessage help` - hover over a command for its usage or click to fill it in. Only commands you have permission to use are listed.
+- Automatic reloads - edited files are reloaded on save, only the module that uses the file is reloaded.
+- Auto Config Updater - new options are added to existing files with their comments, your values and comments are kept.
 - SQLite and MySQL support.
 - Internal `%pixelmessage_*%` placeholders for the tablist / scoreboard.
 
@@ -22,8 +25,8 @@ PixelMessage is a combined messaging and UI plugin for Paper servers. It bundles
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.3 |
+| Server software | Paper |
+| Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.4 |
 | Java | 17 or newer (Minecraft 26.x servers require Java 25) |
 
 ## Main Command
@@ -34,6 +37,7 @@ PixelMessage is a combined messaging and UI plugin for Paper servers. It bundles
 
 | Command | Permission | Description |
 |---|---|---|
+| `/pixelmessage help [page]` | - | Opens the interactive help. Hover over a command for details, click to fill it in. |
 | `/pixelmessage sb` | `pixelmessage.scoreboard.toggle` | Toggles your personal sidebar scoreboard (saved in the database). |
 
 ## Admin Commands
@@ -106,10 +110,10 @@ Every module can be turned on or off in `config.yml`.
 
 | File | Description |
 |---|---|
-| `config.yml` | Module toggles, update checker, chat lock and database (`SQLITE` / `MYSQL`, SQLite file in `database/database.db`) |
+| `config.yml` | Module toggles, update checker, automatic reloads, Auto Config Updater, chat lock and database (`SQLITE` / `MYSQL`, SQLite file in `database/database.db`) |
 | `announcements.yml` | Chat / action bar / title / boss bar announcements |
 | `tablist.yml` | Header / footer, tab name formatting, sorting, objective and placeholder animations |
-| `scoreboard.yml` | Scoreboard runtime settings and board selection rules |
+| `scoreboard.yml` | Scoreboard runtime settings, placeholder refresh rate and board selection rules |
 | `scoreboards/*.yml` | Editable sidebar layouts such as `default.yml` and `example.yml` |
 | `joinmessage.yml` | Join / quit messages, title, action bar, toast and the personal head rendering |
 | `headprefix.yml` | Prefix / suffix above the player's head, groups and per-player overrides |
@@ -136,3 +140,5 @@ PixelMessage uses soft dependencies. These plugins are supported but not require
 - An existing `data.yml` is imported into the database automatically on the first start.
 - PrefixHead uses scoreboard teams - only text before / after the nick can be changed, the nick itself stays the real player name.
 - The JoinMessage player head applies only to the personal join message block.
+- Files with a YAML error are never loaded by automatic reloads and never changed by the Auto Config Updater.
+- Before the Auto Config Updater changes a file, a copy is saved in `plugins/PixelMessage/backups/`.
