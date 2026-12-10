@@ -16,13 +16,17 @@ UpdateChecker is a marketplace update scanner for Paper servers. It inspects ins
 - Discord webhook dashboard: latest scan summary, installed plugins, update / broken / not found lists, server software, Minecraft version, IP, players, TPS, RAM and CPU usage.
 - Automatic webhook refresh every minute and an offline update when the server shuts down.
 - Notification when a new UpdateChecker version is available.
+- Interactive help pages with `/updatechecker help`: hover over a command for its usage, click to fill it in. Only commands you have permission to use are listed.
+- Automatic reloads: `config.yml` and `plugin-links.yml` are reloaded a moment after you save them, without `/updatechecker reload`. The last scan results are kept and a new scan starts only when scan settings or plugin links changed.
+- Auto Config Updater: options added in a plugin update are written into your `config.yml` with their comments, while your values and your own comments are kept.
+- Light on the server: the main thread only copies the plugin list and live values; jar files, `server.properties` and marketplace requests are handled in the background.
 
 ## Compatibility
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.3 |
+| Server software | Paper |
+| Minecraft versions | 1.19.4 - 1.21.x, 26.1 - 26.4 |
 | Java | 17 or newer |
 
 ## Main Command
@@ -35,20 +39,21 @@ UpdateChecker is a marketplace update scanner for Paper servers. It inspects ins
 | Command | Permission | Description |
 |---|---|---|
 | `/updatechecker` | `updatechecker.use` | Opens the GUI. If no scan has finished yet, starts one and opens the GUI when it completes. |
+| `/updatechecker help [page]` | - | Interactive help pages. Lists only the commands you have permission to use. |
 
 ## Admin Commands
 
 | Command | Permission | Description |
 |---|---|---|
 | `/updatechecker scan` | `updatechecker.scan` | Runs a manual update scan asynchronously. |
-| `/updatechecker reload` | `updatechecker.reload` | Reloads `config.yml`, re-syncs `plugin-links.yml` and rebuilds the runtime state. |
+| `/updatechecker reload` | `updatechecker.reload` | Reloads `config.yml`, re-syncs `plugin-links.yml` and rebuilds the runtime state. A file with a YAML error is not loaded. |
 | `/updatechecker version` | `updatechecker.version` | Shows the plugin version, update status, server software, Minecraft and Java versions. |
 
 ## Permissions
 
 - `updatechecker.use` — opens the GUI.
 - `updatechecker.scan` — runs a manual scan.
-- `updatechecker.reload` — reloads UpdateChecker and `plugin-links.yml`.
+- `updatechecker.reload` — reloads `config.yml` and `plugin-links.yml`.
 - `updatechecker.version` — `/updatechecker version`.
 - `updatechecker.update.notify` — chat notification when a new UpdateChecker version is available.
 
@@ -66,15 +71,17 @@ UpdateChecker is a marketplace update scanner for Paper servers. It inspects ins
 
 | File | Description |
 |---|---|
-| `config.yml` | Scan interval, timeouts, provider toggles, ignored plugins, BuiltByBit token and Discord webhook settings |
+| `config.yml` | Scan interval, timeouts, provider toggles, ignored plugins, BuiltByBit token, Discord webhook, automatic reload and auto config updater settings |
 | `plugin-links.yml` | Manual marketplace URLs for installed plugins; generated and synchronized automatically |
 | `discord-state.yml` | Stored Discord webhook message id, used to keep updating the same message |
 
 ## Notes
 
-- `/updatechecker` opens the GUI only for players; the console can use `scan`, `reload` and `version`.
+- `/updatechecker` opens the GUI only for players; the console can use `help`, `scan`, `reload` and `version`.
 - If no scan result exists yet, opening the GUI starts an asynchronous scan automatically.
 - `plugin-links.yml` is rewritten to match the discovered plugins while keeping saved URLs.
 - BuiltByBit automatic matching is disabled - use an exact BuiltByBit resource URL in `plugin-links.yml`.
 - With `scan.include-disabled-jars` jars that exist on disk but were not loaded can still appear in the results.
 - The Discord webhook edits one persistent message instead of posting a new message every refresh.
+- Automatic reloads skip a file with a YAML error (the console says where) and keep the last working settings.
+- Only one scan runs at a time - the hourly scan, `/updatechecker scan` and the GUI share the running scan.
