@@ -1,11 +1,13 @@
-PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, a player Auction House, buy orders, player vaults, safe player-to-player trades and duplication-proof cheques. Every menu is fully configurable, and custom items from ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible are supported everywhere.
+PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, a player Auction House, buy orders, chest shops, a limited shop event, player vaults, safe player-to-player trades and duplication-proof cheques. Every menu is fully configurable, and custom items from ItemsAdder, Nexo, Oraxen, MMOItems and MythicCrucible are supported everywhere.
 
 **Download:** [BuiltByBit](https://builtbybit.com/resources/pixelmarket.141343/)
 
 ## Features
 
 - **Server Shop** (`/shop`) - categories, buy & sell, a Sell chest, Sell Hand, quick stack buying and an amount menu.
-- **Dynamic prices** - popular items get more expensive, unpopular ones get cheaper, always between `min-price` and `max-price`.
+- **Dynamic prices** - items that are bought a lot get more expensive, items that are sold a lot get cheaper, and quiet items slowly return to their base price. Prices always stay between `min-price` and `max-price`. With **balancing**, prices move slowly and step by step. The change depends on how many players are online, and one player selling 10 stacks cannot make a price jump.
+- **Chest Shops** (`/chestshop`) - players turn a chest into their own shop with a command, a craftable shop chest or a `buy` / `sell` sign. Customers get a menu, owners an editor, and a floating text shows the prices. Shops can buy, sell or both, for money, EXP levels or a barter item. You choose the worlds, limits per rank, protection and a blacklist.
+- **Limited Shop** (`/limitedshop`) - from time to time a special shop opens for a short time with a few random offers. Each offer can be buy-only, sell-only or both, with an optional stock and per-player limit.
 - **Market events** - from time to time the prices of an item, a category or the whole shop go up or down for a while, with chat announcements, a start title (on / off), a boss bar and a minimum of online players.
 - **Auction House** (`/ah`) - list items, sorting, item category filter, search, collection bin, listing fees, sales tax and per-rank limits.
 - **Buy Orders** (`/orders`) - players order items for a price, others deliver them and get paid instantly. Sorting and an item category filter.
@@ -18,6 +20,10 @@ PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, 
 - **Number shortcuts** - players can type `5k`, `2.5m`, `1b` or `5.000.000` on signs, in chat and in commands.
 - **Discord webhooks** - purchases, sales, listings, orders, trades and cheques posted to your Discord.
 - **Transaction history** - `/pixelmarket history` for players and admins.
+- **Interactive help** - `/pixelmarket help` and `/pixelmarket admin help`. Hover a command to see its usage, click it to type it into the chat. Players only see the commands they have permission for.
+- **Automatic reloads** - settings, messages and GUIs reload as soon as you save a file.
+- **Auto Config Updater** - after an update, new options are added to your files with their comments. Your values, formatting and comments stay as they are.
+- **PlaceholderAPI** - placeholders for the limited shop and chest shops.
 - **SQLite or MySQL / MariaDB** storage.
 - **7 languages** included: English, Polish, German, Spanish, French, Czech and Italian.
 - **Folia support.**
@@ -27,7 +33,7 @@ PixelMarket is an all-in-one economy plugin: a server shop with dynamic prices, 
 | Item | Supported |
 | --- | --- |
 | Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 26.x |
+| Minecraft versions | 1.19.4 - 26.4 |
 | Java | 17 or newer |
 | Required | [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin (EssentialsX, CMI, XConomy, TheNewEconomy, ...) |
 
@@ -38,15 +44,17 @@ Items, enchantments and potions that do not exist on your Minecraft version (for
 1. Install **Vault** and an economy plugin.
 2. Put `PixelMarket.jar` into the `plugins` folder.
 3. Start the server. All configuration files are created in `plugins/PixelMarket/`.
-4. Edit the files and run `/pixelmarket reload`.
+4. Edit the files. They are reloaded automatically when you save them (or run `/pixelmarket reload`).
 
 > Vault is required - PixelMarket does not start without it.
 
-> PixelMarket never overwrites files that already exist. After an update, new options from the default files can be copied over manually, or the file can be deleted so a fresh one is generated.
+> PixelMarket never overwrites files that already exist. After an update the **Auto Config Updater** adds the new options to your files with their comments. Values you changed are never touched and nothing is removed. Sections with your own content (shop categories, GUI buttons, orderable items, limited shop offers) are never refilled, so things you deleted do not come back. Before a file is changed, a copy is saved in `plugins/PixelMarket/backups/`. You can turn this off in `config.yml` -> `config-updater.enabled`.
+
+> **Automatic reloads** (`config.yml` -> `auto-reload`): saving a file reloads it after `delay-seconds`, and online admins with `pixelmarket.reload` get a short message. Database settings and turning modules on or off still need a restart.
 
 ## Main Command
 
-- Player commands: `/shop`, `/auction` (`/ah`, `/auctionhouse`), `/orders` (`/order`), `/vault` (`/vaults`), `/cheque`, `/trade`
+- Player commands: `/shop`, `/auction` (`/ah`, `/auctionhouse`), `/orders` (`/order`), `/vault` (`/vaults`), `/cheque`, `/trade`, `/chestshop` (`/cshop`), `/limitedshop` (`/lshop`)
 - Main / admin command: `/pixelmarket` (aliases: `/pmarket`, `/pxm`)
 
 ## Player Commands
@@ -55,7 +63,7 @@ All player commands are given to everyone by default (permission group `pixelmar
 
 | Command | Permission | Description |
 | --- | --- | --- |
-| `/pixelmarket help` | `pixelmarket.help` | Shows the list of commands. Aliases: `/pmarket`, `/pxm`. |
+| `/pixelmarket help [page]` | `pixelmarket.help` | Interactive list of commands: hover = usage, click = types the command. Aliases: `/pmarket`, `/pxm`. |
 | `/pixelmarket version` | `pixelmarket.version` | Shows the plugin version. |
 | `/pixelmarket history [page]` | `pixelmarket.history` | Shows your own transactions. |
 | `/shop` | `pixelmarket.shop` | Opens the main shop menu. |
@@ -90,6 +98,13 @@ All player commands are given to everyone by default (permission group `pixelmar
 | `/cheque check` | `pixelmarket.cheque.check` | Checks if the cheque in your hand is real. |
 | `/cheque redeem` | `pixelmarket.cheque.redeem` | Cashes in the cheque in your hand (right-click works too). |
 | `/cheque help` | `pixelmarket.cheque.help` | Shows the cheque help. |
+| `/chestshop` | `pixelmarket.chestshop.create` | Shows how to create a chest shop. Alias: `/cshop`. |
+| `/chestshop create` | `pixelmarket.chestshop.create` | Turns the chest you look at into a shop and opens the editor. |
+| `/chestshop list [page]` | `pixelmarket.chestshop.create` | Lists your chest shops. |
+| `/chestshop help` | `pixelmarket.chestshop.help` | Shows the chest shop help. |
+| Sign on a chest | `pixelmarket.chestshop.create` | Creates a chest shop (see [Chest Shops](#chest-shops)). |
+| Right-click a chest shop | `pixelmarket.chestshop.buy` / `.sell` | Opens the shop menu (customers) or the editor (owner). |
+| `/limitedshop` | `pixelmarket.limitedshop` | Opens the limited shop while it is open. Alias: `/lshop`. |
 
 ## Admin Commands
 
@@ -98,6 +113,7 @@ Admin commands are sub-commands of `/pixelmarket`. Operators have all of them th
 | Command | Permission | Description |
 | --- | --- | --- |
 | `/pixelmarket reload` | `pixelmarket.reload` | Reloads all configuration files (except `database` and `modules`). |
+| `/pixelmarket admin help [page]` | any admin permission | Interactive list of admin commands. |
 | `/pixelmarket history <player> [page]` | `pixelmarket.history.others` | Shows the transactions of another player. |
 | `/pixelmarket admin open shop [category] <player>` | `pixelmarket.admin.open.shop` | Opens the shop (or a category) for a player. |
 | `/pixelmarket admin open auction <player>` | `pixelmarket.admin.open.auction` | Opens the Auction House for a player. |
@@ -124,6 +140,14 @@ Admin commands are sub-commands of `/pixelmarket`. Operators have all of them th
 | `/pixelmarket admin cheque history <player> [page]` | `pixelmarket.admin.cheque.history` | Shows the cheques of a player. |
 | `/pixelmarket admin cheque void <id> [refund]` | `pixelmarket.admin.cheque.void` | Makes a cheque worthless, optionally refunding the writer. |
 | `/pixelmarket admin cheque give <player> <amount>` | `pixelmarket.admin.cheque.give` | Gives a free cheque (e.g. as a reward). |
+| `/pixelmarket admin chestshop info` | `pixelmarket.admin.chestshop` | Shows the chest shop you are looking at. |
+| `/pixelmarket admin chestshop edit` | `pixelmarket.admin.chestshop` | Opens the editor of the chest shop you are looking at. |
+| `/pixelmarket admin chestshop give <player> [amount]` | `pixelmarket.admin.chestshop` | Gives shop chests to a player. |
+| `/pixelmarket admin chestshop remove` | `pixelmarket.admin.chestshop` | Removes the chest shop you are looking at. |
+| `/pixelmarket admin chestshop list <player> [page]` | `pixelmarket.admin.chestshop` | Lists the chest shops of a player. |
+| `/pixelmarket admin limitedshop start [minutes]` | `pixelmarket.admin.limitedshop` | Opens the limited shop now. |
+| `/pixelmarket admin limitedshop stop` | `pixelmarket.admin.limitedshop` | Closes the limited shop. |
+| `/pixelmarket admin limitedshop info` | `pixelmarket.admin.limitedshop` | Shows the open limited shop, or the time until the next one. |
 
 > Admins with `pixelmarket.admin.ah.remove` or `pixelmarket.admin.orders.remove` can also remove listings and orders with **Shift + Right-click** in `/ah` and `/orders`.
 
@@ -174,6 +198,11 @@ All of these are given to everyone by default (through `pixelmarket.user`).
 | `pixelmarket.cheque.redeem` | Cash in cheques. |
 | `pixelmarket.cheque.check` | `/cheque check` |
 | `pixelmarket.cheque.help` | `/cheque help` |
+| `pixelmarket.chestshop.create` | Create chest shops, craft the shop chest, `/chestshop`, `/chestshop create`, `/chestshop list` |
+| `pixelmarket.chestshop.buy` | Buy from chest shops. |
+| `pixelmarket.chestshop.sell` | Sell to chest shops. |
+| `pixelmarket.chestshop.help` | `/chestshop help` |
+| `pixelmarket.limitedshop` | `/limitedshop` |
 | `pixelmarket.help` | `/pixelmarket help` |
 | `pixelmarket.version` | `/pixelmarket version` |
 | `pixelmarket.history` | `/pixelmarket history` - own transactions. |
@@ -194,6 +223,9 @@ Given to operators by default (through `pixelmarket.admin`).
 | `pixelmarket.admin.vault` | All `/pixelmarket admin vault ...` commands. |
 | `pixelmarket.admin.trade` | All `/pixelmarket admin trade ...` commands. |
 | `pixelmarket.admin.cheque` | All `/pixelmarket admin cheque ...` commands. |
+| `pixelmarket.admin.chestshop` | `/pixelmarket admin chestshop ...` |
+| `pixelmarket.admin.limitedshop` | `/pixelmarket admin limitedshop ...` |
+| `pixelmarket.chestshop.admin` | Create admin chest shops (editor, or `admin` on the 4th line of the sign). |
 | `pixelmarket.update.notify` | Update notification on join. |
 
 ### Bypasses
@@ -212,6 +244,9 @@ Given to operators by default (through `pixelmarket.admin`).
 | `pixelmarket.trade.bypass.world` | Trade in blocked worlds. |
 | `pixelmarket.trade.bypass.toggle` | Send requests to players who turned trade requests off. |
 | `pixelmarket.trade.bypass.cooldown` | No waiting time between trade requests. |
+| `pixelmarket.chestshop.bypass` | Open and break other players' chest shops. |
+| `pixelmarket.chestshop.bypass.blacklist` | Trade blacklisted items in chest shops. |
+| `pixelmarket.chestshop.unlimited` | No limit of chest shops. |
 
 ### Dynamic Permissions
 
@@ -224,6 +259,7 @@ These permissions are defined in the configuration files. You can add, change or
 | `pixelmarket.ah.quantitysell.<n>` | `auctionhouse.yml` | Maximum number of items in one listing. |
 | `pixelmarket.orders.limit.<n>` | `orders.yml` | Maximum number of active orders. |
 | `pixelmarket.vault.limit.<n>` | `vault.yml` | Maximum number of vaults a player may own. |
+| `pixelmarket.chestshop.limit.<rank>` | `chestshop.yml` | Maximum number of chest shops (`limits.permissions`). |
 
 ```yaml
 # auctionhouse.yml
@@ -247,6 +283,8 @@ modules:
   vault: true
   trade: true
   cheque: true
+  chest-shop: true     # settings: chestshop.yml
+  limited-shop: true   # settings: limitedshop.yml
 ```
 
 Single command names can be turned off too, for example if another plugin already uses `/shop` or `/trade`. A disabled name is removed from the server and from tab completion. The menus stay available through GUI buttons and `/pixelmarket admin open ...`.
@@ -263,6 +301,10 @@ commands:
   vaults: true
   trade: true
   cheque: true
+  chestshop: true
+  cshop: true
+  limitedshop: true
+  lshop: true
 ```
 
 ## Shop
@@ -364,14 +406,41 @@ dynamic-pricing:
   sell-decrease-percent: 0.25       # every unit sold lowers the price by this percent
   update-interval-minutes: 15
   low-demand-threshold: 32          # fewer units bought in one interval = low demand ...
-  low-demand-decrease-percent: 1.5  # ... and the price drops by this percent
-  decay-target: MIN                 # MIN (towards min-price) or BASE (back to the base price)
+  low-demand-decrease-percent: 1.5  # ... and the price moves by this percent towards decay-target
+  decay-target: BASE                # BASE (back to the base price) or MIN (towards min-price)
   save-interval-minutes: 5
 ```
 
 - The buy price always stays between `min-price` and `max-price`.
 - The sell price moves by the same percent and can never be higher than the current buy price.
+- The price of an item that is rarely bought slowly returns to its base price (`decay-target: BASE`) or drops to `min-price` (`MIN`). Files from 1.0.0 keep their `MIN` until you change it.
 - With `enabled: false` every item always uses its base price.
+
+**Balancing** (`dynamic-pricing.balancing`) keeps the market calm. Purchases and sales only decide where a price is heading, and the price then moves there step by step:
+
+```yaml
+  balancing:
+    enabled: true
+    step-interval-seconds: 30              # the price moves one step every 30 seconds ...
+    max-step-percent: 1.0                  # ... by at most 1%
+    max-change-per-interval-percent: 10    # at most 10% per update interval (0 = no limit)
+    max-units-per-player: 256              # one player moves one item's price with at most 256 units per interval
+    player-scaling:
+      enabled: true
+      reference-players: 20                # full effect with 20+ players online ...
+      min-effect-percent: 10               # ... and at least 10% of it with 1-2 players
+    diminishing:
+      enabled: true
+      full-effect-units: 64                # units above 64 count less and less
+  trend:
+    mode: AVERAGE                          # compare with the average price of the last hour (BASE = with the base price)
+    window-minutes: 60
+    stable-below-percent: 0.5              # smaller changes are shown as "stable"
+```
+
+`price-sensitivity` in a category or an item of `shop.yml` changes how strongly trading moves its price: `1` = normal, `0.3` = 30% of the normal change, `0` = never. Use low values for items traded in thousands. In the default file the `blocks` and `natural` categories use `0.3`.
+
+Example: a player sells 10 stacks of cobblestone on a server with 5 players. The 640 units count like about 211 (`diminishing`), at 25% effect (5 / 20) and 30% sensitivity. The price heads down by about 4% and gets there over a few minutes, instead of dropping to the minimum at once. Everything is still bought and sold normally. With `balancing.enabled: false` prices change instantly, as in 1.0.0.
 
 ### Sell Chest
 
@@ -603,6 +672,79 @@ Configured in `cheque.yml`.
 
 Changing the cheque item later does not break old cheques.
 
+## Chest Shops
+
+Player shops in chests, configured in `chestshop.yml` (menus: `gui/guichestshop.yml`) and turned on with `modules.chest-shop`.
+
+A player creates a shop in one of three ways (each can be turned off in `creation`):
+
+- **Command** - look at a chest or a barrel and type `/chestshop create`.
+- **Shop chest** - craft it (default: 8 emeralds around a chest) and place it.
+- **Sign** - hold the product and put a sign on a chest:
+
+| Line | Content |
+| --- | --- |
+| 1 | `buy` (players buy from you) or `sell` (players sell to you) |
+| 2 | Amount per trade, e.g. `16` (empty = 1) |
+| 3 | Price in money for that amount, e.g. `250`, `1.5k`, `2m` |
+| 4 | Empty. Admins: `admin` = server shop with unlimited stock and money (`pixelmarket.chestshop.admin`) |
+
+**Owner:** Right-click opens the editor: product, mode (buy, sell or both), currency, items per trade, prices, name, EXP bank and delete. Shift + Right-click opens the chest itself.
+
+**Customers:** Right-click opens a menu to choose the amount and buy or sell (also all at once). Left-click on the sign shows the information in chat.
+
+| Currency | How it is paid |
+| --- | --- |
+| Money | From and to the owner's balance, also while the owner is offline. |
+| EXP levels | From and to the EXP bank of the shop. The owner fills and empties it in the editor. |
+| Barter item | From and to the shop chest. |
+
+- The stock is the content of the chest. Only the owner can open or break it.
+- Breaking the chest removes the shop, breaking the sign only removes the sign.
+- Explosions, fire, pistons and hoppers cannot damage or empty shops (explosions, fire and hoppers can be turned off in `protection`).
+- The owner gets a message for every sale, or when they join if they were offline.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `worlds` | `[]` | Worlds where shops work. Empty = every world. |
+| `containers` | `CHEST, TRAPPED_CHEST, BARREL` | Blocks that can be a shop. |
+| `limits` | `10` | Shops per player, with rank permissions (`-1` = unlimited). |
+| `creation.command` / `sign` / `recipe` | on | Ways to create a shop, sign words, the shop chest item and its recipe. |
+| `creation.cost` | free | Money, EXP levels and / or items paid for a new shop. |
+| `defaults` | `BUY`, `MONEY` | Mode and currency of new shops. |
+| `currencies` | all | Currencies owners can choose. |
+| `values` | | Highest and lowest prices, amounts and the name length. |
+| `sales-tax-percent` | `0` | Tax taken from every money payment. |
+| `hologram` | on | Floating text above the shop: height, view range, shadow, `see-through` (visible through walls, `true` / `false`), `background` (dark background, `true` / `false`) and `background-color`. |
+| `blacklist` | | Materials and names that cannot be traded. |
+
+Admins: `/pixelmarket admin chestshop info | edit | remove` (the shop you are looking at), `list <player>` and `give <player> [amount]`.
+
+## Limited Shop
+
+A shop event, configured in `limitedshop.yml` (look: `gui/guilimitedshop.yml`) and turned on with `modules.limited-shop`.
+
+- From time to time (`schedule.delay-minutes`, with at least `min-online-players` online) a limited shop opens for `duration-minutes` with a few random offers (`offers-per-event`).
+- The opening is announced in chat with a clickable **[OPEN]** button, a title, a sound, a boss bar with the remaining time and on Discord (`discord.limited-shop`).
+- Players open it with `/limitedshop` (permission `pixelmarket.limitedshop`). While it is closed they only get a message that it is closed. Left-click = buy, Right-click = sell, with Shift = a whole stack.
+
+```yaml
+offers:
+  diamonds:
+    item: DIAMOND
+    amount: 4
+    buy-price: 300          # 0 / missing = cannot be bought
+    sell-price: 0           # 0 / missing = cannot be sold
+    stock: 128              # items that can be bought in total (-1 = unlimited)
+    sell-stock: -1          # items the shop buys in total (-1 = unlimited)
+    player-buy-limit: 16    # items one player can buy (-1 = unlimited)
+    player-sell-limit: -1
+    weight: 10              # chance to be chosen
+    always: false           # true = in every limited shop
+```
+
+Stock and limits reset every time the shop opens. The open shop is kept in memory, so a server restart closes it. Admins: `/pixelmarket admin limitedshop start [minutes] | stop | info`.
+
 ## Item Categories
 
 The Auction House (`/ah`) and the orders menu (`/orders`) have a **category filter** button next to the sort button. Every listed or ordered item is put into a category **automatically** - players do not choose anything when listing.
@@ -661,7 +803,7 @@ A single separator followed by exactly three digits (`5.000`, `1,500`) is a thou
 
 ## GUI Customization
 
-Every menu has its own file in the `gui/` folder: `guishop.yml`, `guiauction.yml`, `guiorders.yml`, `guivault.yml` and `guitrade.yml`. Each file also contains the sounds of its menus.
+Every menu has its own file in the `gui/` folder: `guishop.yml`, `guiauction.yml`, `guiorders.yml`, `guivault.yml`, `guitrade.yml`, `guichestshop.yml` and `guilimitedshop.yml`. Each file also contains the sounds of its menus.
 
 ### Item Options
 
@@ -704,6 +846,7 @@ row 6:  45  46  47  48  49  50  51  52  53
 | `[open] auction` / `auction:my` / `auction:collection` | Opens the Auction House menus. |
 | `[open] orders` / `orders:my` / `orders:collection` / `orders:create` | Opens the orders menus. |
 | `[open] vault` | Opens "My Vaults". |
+| `[open] limitedshop` | Opens the limited shop (while it is open). |
 | `[player] <command>` | The player runs a command. |
 | `[console] <command>` | The console runs a command (`{player}` = player name). |
 | `[message] <text>` | Sends a message to the player. |
@@ -739,6 +882,7 @@ Every module has its own webhook in `config.yml -> discord`. An empty `webhook-u
 | `trade` | `complete` |
 | `cheque` | `create`, `redeem`, `void` |
 | `market-events` | `start-increase`, `start-decrease`, `end` (see [Market Events](#market-events)) |
+| `limited-shop` | `start`, `end` |
 
 ```yaml
 discord:
@@ -776,7 +920,7 @@ database:
     properties: "useUnicode=true&characterEncoding=utf8&serverTimezone=UTC"
 ```
 
-The database stores transactions, Auction House listings, orders, vaults, cheques and dynamic prices. Changes to the `database` section require a server restart.
+The database stores transactions, Auction House listings, orders, vaults, cheques, chest shops and dynamic prices. Changes to the `database` section require a server restart.
 
 ## Economy Display
 
@@ -802,8 +946,10 @@ You can add your own language, e.g. copy `lang/en.yml` to `lang/pt.yml` and set 
 
 | File | Description |
 | --- | --- |
-| `config.yml` | Language, modules, commands, database, economy display, Discord webhooks, update checker. |
-| `shop.yml` | Shop settings, dynamic prices, categories, items and prices. |
+| `config.yml` | Language, modules, commands, database, economy display, Discord webhooks, update checker, config updater, auto reload, help. |
+| `shop.yml` | Shop settings, dynamic prices and balancing, categories, items and prices. |
+| `chestshop.yml` | Chest shops: worlds, limits, ways to create a shop, recipe, cost, currencies, floating text, protection, blacklist. |
+| `limitedshop.yml` | Limited shop: schedule, announcements, offers. |
 | `auctionhouse.yml` | Auction House settings: days, fees, tax, limits, blacklist. |
 | `orders.yml` | Order settings and the items players can order. |
 | `categories.yml` | Item categories of the category filter in `/ah` and `/orders` (also custom items). |
@@ -815,8 +961,11 @@ You can add your own language, e.g. copy `lang/en.yml` to `lang/pt.yml` and set 
 | `gui/guiorders.yml` | Orders menus. |
 | `gui/guivault.yml` | Vault menus. |
 | `gui/guitrade.yml` | Trade window. |
+| `gui/guilimitedshop.yml` | Limited shop menu. |
+| `gui/guichestshop.yml` | Chest shop menus: customer menu and editor. |
 | `lang/<code>.yml` | Messages. |
 | `database/` | SQLite database files. |
+| `backups/` | Copies of files made by the Auto Config Updater before it changed them. |
 
 ## Item Sources
 
@@ -844,6 +993,35 @@ Custom items keep all their data (texture, stats, abilities) and are recognised 
 | Oraxen | Custom items, glyphs, GUI textures. |
 | MMOItems | Custom items. |
 | MythicCrucible | Custom items. |
+| [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | [Placeholders](#placeholders) of the limited shop and chest shops. |
+
+## Placeholders
+
+With [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) installed these placeholders work in every plugin that supports it (scoreboards, TAB, holograms, ...). Nothing has to be downloaded. Their texts (open, closed, unlimited, ...) are in `lang/<code>.yml` -> `placeholders`. Placeholders of a disabled module are empty.
+
+### Limited Shop Placeholders
+
+| Placeholder | Description |
+| --- | --- |
+| `%pixelmarket_limitedshop_open%` | `true` / `false` |
+| `%pixelmarket_limitedshop_status%` | Open / closed as text. |
+| `%pixelmarket_limitedshop_time_left%` | Time until the open shop closes. |
+| `%pixelmarket_limitedshop_time_left_seconds%` | The same in seconds (`0` = closed). |
+| `%pixelmarket_limitedshop_next%` | Time until the next limited shop. |
+| `%pixelmarket_limitedshop_offers%` | Names of the current offers. |
+| `%pixelmarket_limitedshop_offers_count%` | Number of current offers. |
+| `%pixelmarket_limitedshop_offer_<n>_<value>%` | One offer, `<n>` = 1, 2, 3 ... Values: `name`, `amount`, `buy_price`, `sell_price`, `stock`, `sell_stock`, `bought` and `sold` (items this player bought / sold). |
+
+### Chest Shop Placeholders
+
+| Placeholder | Description |
+| --- | --- |
+| `%pixelmarket_chestshop_total%` | Number of chest shops on the server. |
+| `%pixelmarket_chestshop_count%` | Shops of the player. |
+| `%pixelmarket_chestshop_limit%` | How many shops the player may own (online players only). |
+| `%pixelmarket_chestshop_left%` | How many more shops the player can create (online players only). |
+| `%pixelmarket_chestshop_exp_bank%` | EXP levels in the banks of all shops of the player. |
+| `%pixelmarket_chestshop_shop_<n>_<value>%` | One shop of the player, `<n>` = 1 is the oldest. Values: `name`, `item`, `amount`, `mode`, `currency`, `buy_price`, `sell_price`, `world`, `x`, `y`, `z`. |
 
 ## Notes
 
