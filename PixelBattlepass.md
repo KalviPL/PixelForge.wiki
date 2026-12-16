@@ -18,6 +18,9 @@ PixelBattlepass is a fully configurable battle pass plugin for Paper/Spigot. Pla
 - Leaderboards in a GUI and as placeholders for holograms.
 - Anti-exploit protection: placed blocks, generators, place-break loops, AFK, creative, spawner mobs, alt accounts, thrown items, spam.
 - Text formatting everywhere: legacy colours, hex, MiniMessage, gradients, rainbow, ItemsAdder / Nexo / Oraxen images.
+- Interactive help pages - hover a command for its usage and an example, click to write it in the chat; only commands you have permission to use are listed.
+- Automatic reloads - settings, messages, GUIs, passes and quests are reloaded as you save the files.
+- Auto Config Updater - new options are added to your existing files with their comments; your values, comments and formatting stay.
 - Language files: English, Polish, Czech, German, Spanish, French, Italian.
 - SQLite and MySQL support.
 - PlaceholderAPI support.
@@ -27,14 +30,14 @@ PixelBattlepass is a fully configurable battle pass plugin for Paper/Spigot. Pla
 
 | Item | Supported |
 | --- | --- |
-| Server software | Paper, Spigot, Purpur, Folia |
-| Minecraft versions | 1.19.4 - 26.3 |
+| Server software | Paper, Spigot, Purpur |
+| Minecraft versions | 1.19.4 - 26.4 |
 | Java | 17 or newer |
 
 ## Main Command
 
 - Player command: `/battlepass`
-- Aliases: `/bp`, `/pass`, `/battlepas`, `/przepustka`
+- Aliases: `/bp`, `/pass`, `/battlepas`
 - Admin command: `/pixelbattlepass` (aliases: `/pbp`, `/bpadmin`)
 
 ## Player Commands
@@ -52,7 +55,7 @@ PixelBattlepass is a fully configurable battle pass plugin for Paper/Spigot. Pla
 | `/battlepass info` | `pixelbattlepass.command.info` | Shows your progress in the chat. |
 | `/battlepass info <player>` | `pixelbattlepass.command.info.others` | Shows the progress of another player. |
 | `/battlepass event` | `pixelbattlepass.command.event` | Shows the running boost event. |
-| `/battlepass help` | `pixelbattlepass.command.help` | Shows help. |
+| `/battlepass help [page]` (also `/pixelbattlepass help [page]`) | `pixelbattlepass.command.help` | Interactive help with the player commands. |
 
 ## Admin Commands
 
@@ -72,7 +75,7 @@ PixelBattlepass is a fully configurable battle pass plugin for Paper/Spigot. Pla
 | `/pbp event start [all\|category,category] [percent] [minutes]` | `pixelbattlepass.admin.event.start` | Starts a boost event. |
 | `/pbp event stop` | `pixelbattlepass.admin.event.stop` | Stops the running boost event. |
 | `/pbp event info` | `pixelbattlepass.admin.event.info` | Shows the running / next boost event. |
-| `/pbp help` | `pixelbattlepass.admin.help` | Shows admin help. |
+| `/pbp admin help [page]` | `pixelbattlepass.admin.help` | Interactive help with the admin commands. |
 
 ## Permissions
 
@@ -265,7 +268,7 @@ A new season is prepared in advance and starts by itself - no reload, no reset, 
 1. Copy `passes/season1.yml` to `passes/season2.yml`.
 2. Set the new `start` / `end`, `season: 2`, `premium.permission: "pixelbattlepass.premium.season2"` and change the rewards.
 3. Add the new pass to `pass:` in the quest files: `pass: [ season1, season2 ]`.
-4. `/pbp reload` (any time before the start).
+4. Save the files - they are reloaded automatically (or `/pbp reload`), any time before the start.
 
 - Until the start `season2` is shown in `/bp passes` with a countdown.
 - The player head in the menus shows the season status (`%season_info%`, lang `gui.main.season-info`): time to the end, "Season ended" with the countdown to the next season, or the start of an upcoming season.
@@ -323,7 +326,7 @@ An empty `webhook-url` turns a webhook off; every message has `enabled: true/fal
 
 | File | Description |
 |---|---|
-| `config.yml` | Language, storage, rewards, events, Discord webhooks, protection, text formatting and the placeholder list |
+| `config.yml` | Language, storage, automatic reloads, auto config updater, help, rewards, events, Discord webhooks, protection, text formatting and the placeholder list |
 | `passes/<pass>.yml` | One file per pass: dates, tiers, rewards, premium (`_example.yml` explains every option) |
 | `quests/<category>.yml` | One file per quest category: `daily`, `weekly`, `week-1` - `week-4`, `goals` (`_example.yml` explains every option) |
 | `gui/*.yml` | Editable GUIs: `main`, `passes`, `rewards`, `categories`, `quests`, `leaderboard`, `premium` |
@@ -350,6 +353,9 @@ PixelBattlepass uses soft dependencies. These plugins are supported but not requ
 
 - `/bp` is a full alias of `/battlepass`, `/pbp` of `/pixelbattlepass`.
 - Use `/pbp premium give {username} season1` in your Tebex package.
-- Quest rotations are recalculated after `/pbp reload` - changing a quest file during a day may change today's quests.
-- `/pbp reload` reloads everything; a running boost event keeps running.
+- Quest rotations are recalculated after a reload (automatic or `/pbp reload`) - changing a quest file during a day may change today's quests.
+- `config.yml`, `lang/`, `gui/`, `passes/` and `quests/` are reloaded a moment after you save them (`auto-reload` in `config.yml`). `/pbp reload` reloads everything by hand. Open battle pass menus are closed, a running boost event keeps running.
+- While a file has a YAML error nothing is reloaded automatically - the console shows the error and the last working version stays active.
+- Changes in the `storage` section need a server restart.
+- After a plugin update, missing options are written into `config.yml`, `gui/*.yml` and `lang/*.yml` with their comments, on start and on `/pbp reload` (`auto-config-updater` in `config.yml`). Existing lines are not changed, pass and quest files are never edited.
 - Developer API: listen to `pl.kalvi.pixelBattlepass.api.QuestCompleteEvent` and `TierUpEvent`; `PixelBattlepass.get()` gives access to `passService()`, `quests()` and `passes()`.
