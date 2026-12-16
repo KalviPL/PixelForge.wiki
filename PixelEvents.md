@@ -7,25 +7,29 @@ PixelEvents is a multi-event plugin for Paper/Spigot. It bundles PinataParty, It
 - Modular event suite: PinataParty, ItemRain, Meteorites, Airdrops, ChatReaction, Bosses, Blood Moon, Mob Hunt, Mining Rush and Fishing Frenzy.
 - Every event is a separate module with its own file, turned on / off in `config.yml` -> `modules`.
 - Timed competitions (10 min by default) with a live BossBar, action bar score, rankings and rewards for the best places:
-  - Blood Moon: night falls, more monsters spawn, they are stronger and drop double loot, score = monsters killed.
+  - Blood Moon: night falls, more monsters spawn, they are stronger and drop double loot, animals can turn aggressive (optional), score = monsters killed.
   - Mob Hunt: kill as many of the target mob as you can, score = target mobs killed.
   - Mining Rush: mine ores for points, rare ores give more.
   - Fishing Frenzy: catch the most fish, any catch can be doubled.
 - Per-event chat prefixes, for example `Boss » A boss has appeared` instead of `PixelEvents » Boss ...`.
 - Framed start / end announcements with the event name in its own gradient.
 - Customizable BossBars: color, segments, flags (darken screen, boss music, fog), progress direction, visibility and text; event names use the same gradient as in chat.
+- ItemRain BossBar is shown only to players within a configurable distance, items left on the ground can be removed after a set time.
 - Event conflicts: choose which events can not start while another event is running, or limit how many events run at once.
+- Discord webhooks: every event can post its start, end and winner to a Discord channel, each notification can be turned on / off.
 - Interactive help pages: hover over a command for its usage, click it to fill it in. Help only lists commands you have permission to use.
 - Automatic reloads: edited files are reloaded on save, only the changed event is reloaded.
 - Auto Config Updater: brings existing configs up to date with new options while keeping your values and comments.
-- Hologram options: transparent background and visibility through walls.
+- Hologram options: transparent background, visibility through walls and text shadow.
 - Configurable auto-spawn timers, minimum online player requirements, manual summon commands, named spawn points and world selection.
+- Optional duration in start / summon commands (`90s`, `10m`, `1h30m`) and `summon random` for a random boss, meteorite, airdrop or ItemRain.
+- Chat and Discord messages show the display name of a template instead of its id.
 - Shared reward system with commands, Vault money, items and experience.
 - MiniMessage support for messages, holograms, pinata displays and boss names.
 - Random spawns respect protection plugins (WorldGuard, GriefPrevention, RedProtect, Towny, Lands, KingdomsX, FunnyGuilds, Guilds).
 - Vote parties for PinataParty and ItemRain (NuVotifier, VotifierPlus, Votifier).
 - Custom items and mobs from ItemsAdder, Oraxen, Nexo, MythicMobs, MythicCrucible and ModelEngine.
-- Language files: English, Polish, Czech, Spanish, German, French.
+- Language files: English, Polish, Czech, Spanish, German, French, Italian.
 - SQLite and MySQL support (with a table prefix).
 - PlaceholderAPI support, including live stats of the running event (leader, your score and place, points to the next place, progress), results of the last event (winner, top players, when it ended) and all-time statistics (wins, total score, best score, events played).
 - Update checker with a join notification.
@@ -58,8 +62,8 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents pinata help [page]` | `pixelevents.pinataparty.help` | Shows PinataParty help. |
-| `/pixelevents pinata summon` | `pixelevents.pinataparty.summon` | Spawns a pinata at your current location. |
-| `/pixelevents pinata spawn <location\|player>` | `pixelevents.pinataparty.summon` | Spawns a pinata at a saved spawn or player location. |
+| `/pixelevents pinata summon [duration]` | `pixelevents.pinataparty.summon` | Spawns a pinata at your current location. Optional duration, for example `10m`: time until it is removed. |
+| `/pixelevents pinata spawn <location\|player> [duration]` | `pixelevents.pinataparty.summon` | Spawns a pinata at a saved spawn or player location. Optional duration, for example `10m`: time until it is removed. |
 | `/pixelevents pinata setspawn <name>` | `pixelevents.pinataparty.setspawn` | Saves your current location as a named pinata spawn. |
 | `/pixelevents pinata removespawn <name>` | `pixelevents.pinataparty.removespawn` | Removes a named pinata spawn. |
 | `/pixelevents pinata killall` | `pixelevents.pinataparty.killall` | Removes all active pinatas. |
@@ -74,13 +78,14 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents itemrain help [page]` | `pixelevents.itemrain.help` | Shows ItemRain help. |
-| `/pixelevents itemrain summon [template]` | `pixelevents.itemrain.summon` | Starts an ItemRain at your position. |
-| `/pixelevents itemrain spawn <location\|player> [template]` | `pixelevents.itemrain.summon` | Starts an ItemRain at a saved spawn or player location. |
+| `/pixelevents itemrain summon [template] [spawn] [duration]` | `pixelevents.itemrain.summon` | Starts an ItemRain at your position, or at the given saved spawn. Optional duration, for example `10m`: length of the rain. |
+| `/pixelevents itemrain summon random [spawn] [duration]` | `pixelevents.itemrain.summon` | Starts a random ItemRain at your position, or at the given saved spawn. Optional duration, for example `10m`: length of the rain. |
+| `/pixelevents itemrain spawn <location\|player> [template] [duration]` | `pixelevents.itemrain.summon` | Starts an ItemRain at a saved spawn or player location. Optional duration, for example `10m`: length of the rain. |
 | `/pixelevents itemrain setspawn <name>` | `pixelevents.itemrain.setspawn` | Saves your current location as a named ItemRain spawn. |
 | `/pixelevents itemrain removespawn <name>` | `pixelevents.itemrain.removespawn` | Removes a named ItemRain spawn. |
 | `/pixelevents itemrain list` | `pixelevents.itemrain.list` | Lists active ItemRain events. |
 | `/pixelevents itemrain start` | `pixelevents.itemrain.start` | Enables automatic ItemRain spawns. |
-| `/pixelevents itemrain stop` | `pixelevents.itemrain.stop` | Disables automatic ItemRain spawns. |
+| `/pixelevents itemrain stop` | `pixelevents.itemrain.stop` | Ends all active ItemRain events and disables automatic ItemRain spawns. |
 | `/pixelevents itemrain addvote <player> [amount]` | `pixelevents.itemrain.vote` | Adds direct ItemRain vote progress. |
 | `/pixelevents itemrain testvote <player> [amount\|site]` | `pixelevents.itemrain.vote` | Simulates external vote-site progress for ItemRain. |
 | `/pixelevents itemrain modifyvote <player> <add\|remove\|set> <amount>` | `pixelevents.itemrain.vote` | Changes queued ItemRain vote progress directly. |
@@ -92,10 +97,10 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 |---|---|---|
 | `/pixelevents meteorites help [page]` | `pixelevents.meteorites.help` | Shows Meteorites help. |
 | `/pixelevents meteorites start` | `pixelevents.meteorites.start` | Enables automatic meteorites. |
-| `/pixelevents meteorites stop` | `pixelevents.meteorites.stop` | Disables automatic meteorites. |
+| `/pixelevents meteorites stop` | `pixelevents.meteorites.stop` | Removes all active meteorites (with loot and mobs) and disables automatic meteorites. |
 | `/pixelevents meteorites list` | `none` | Lists available meteorite templates. |
-| `/pixelevents meteorites summon [template]` | `pixelevents.meteorites.summon` | Spawns a meteorite at your crosshair target. |
-| `/pixelevents meteorites summonrandom` | `pixelevents.meteorites.summonrandom` | Spawns a random meteorite in the configured world area. |
+| `/pixelevents meteorites summon [template] [duration]` | `pixelevents.meteorites.summon` | Spawns a meteorite at your crosshair target. Optional duration, for example `10m`: time until it despawns after landing. |
+| `/pixelevents meteorites summon random [duration]` | `pixelevents.meteorites.summon` | Spawns a random meteorite at your crosshair target. Optional duration, for example `10m`: time until it despawns after landing. |
 
 ## Airdrops Commands
 
@@ -106,7 +111,8 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | `/pixelevents airdrops list` | `pixelevents.airdrops.list` | Lists available airdrop templates. |
 | `/pixelevents airdrops start` | `pixelevents.airdrops.start` | Enables automatic airdrops. |
 | `/pixelevents airdrops stop` | `pixelevents.airdrops.stop` | Disables automatic airdrops. |
-| `/pixelevents airdrops summon [id]` | `pixelevents.airdrops.summon` | Spawns an airdrop at your crosshair target. |
+| `/pixelevents airdrops summon [id] [duration]` | `pixelevents.airdrops.summon` | Spawns an airdrop at your crosshair target. Optional duration, for example `10m`: time until it despawns after landing. |
+| `/pixelevents airdrops summon random [duration]` | `pixelevents.airdrops.summon` | Spawns a random airdrop at your crosshair target. Optional duration, for example `10m`: time until it despawns after landing. |
 
 ## ChatReaction Commands
 
@@ -125,17 +131,17 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 |---|---|---|
 | `/pixelevents bosses help [page]` | `pixelevents.bosses.help` | Shows Bosses help. |
 | `/pixelevents bosses start` | `pixelevents.bosses.start` | Enables automatic boss spawns. |
-| `/pixelevents bosses stop` | `pixelevents.bosses.stop` | Disables automatic boss spawns. |
+| `/pixelevents bosses stop` | `pixelevents.bosses.stop` | Removes all active bosses (with helpers) and disables automatic boss spawns. |
 | `/pixelevents bosses list` | `pixelevents.bosses.list` | Lists active bosses. |
-| `/pixelevents bosses summon [id]` | `pixelevents.bosses.summon` | Spawns a boss at your crosshair target. |
-| `/pixelevents bosses summonrandom [id]` | `pixelevents.bosses.summonrandom` | Spawns a random boss in the configured world area. |
+| `/pixelevents bosses summon [id] [duration]` | `pixelevents.bosses.summon` | Spawns a boss at your crosshair target. Optional duration, for example `10m`: time until it is removed. |
+| `/pixelevents bosses summon random [duration]` | `pixelevents.bosses.summon` | Spawns a random boss at your crosshair target. Optional duration, for example `10m`: time until it is removed. |
 
 ## Blood Moon Commands
 
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents bloodmoon help [page]` | `pixelevents.bloodmoon.help` | Shows Blood Moon help. |
-| `/pixelevents bloodmoon start` | `pixelevents.bloodmoon.start` | Starts Blood Moon now. |
+| `/pixelevents bloodmoon start [duration]` | `pixelevents.bloodmoon.start` | Starts Blood Moon now, optionally with a duration such as `90s`, `10m` or `1h30m` (default: `duration-seconds`). |
 | `/pixelevents bloodmoon stop` | `pixelevents.bloodmoon.stop` | Cancels the running event without rewards. |
 | `/pixelevents bloodmoon end` | `pixelevents.bloodmoon.end` | Ends the running event now and gives rewards. |
 | `/pixelevents bloodmoon status` | `pixelevents.bloodmoon.status` | Shows the event status, leader and next automatic start. |
@@ -146,7 +152,7 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents mobhunt help [page]` | `pixelevents.mobhunt.help` | Shows Mob Hunt help. |
-| `/pixelevents mobhunt start [target]` | `pixelevents.mobhunt.start` | Starts Mob Hunt now, optionally with a chosen target from `mobhunt.yml`. |
+| `/pixelevents mobhunt start [target] [duration]` | `pixelevents.mobhunt.start` | Starts Mob Hunt now, optionally with a chosen target from `mobhunt.yml` and / or a duration such as `90s`, `10m` or `1h30m` (default: `duration-seconds`). |
 | `/pixelevents mobhunt stop` | `pixelevents.mobhunt.stop` | Cancels the running event without rewards. |
 | `/pixelevents mobhunt end` | `pixelevents.mobhunt.end` | Ends the running event now and gives rewards. |
 | `/pixelevents mobhunt status` | `pixelevents.mobhunt.status` | Shows the event status, leader and next automatic start. |
@@ -157,7 +163,7 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents miningrush help [page]` | `pixelevents.miningrush.help` | Shows Mining Rush help. |
-| `/pixelevents miningrush start` | `pixelevents.miningrush.start` | Starts Mining Rush now. |
+| `/pixelevents miningrush start [duration]` | `pixelevents.miningrush.start` | Starts Mining Rush now, optionally with a duration such as `90s`, `10m` or `1h30m` (default: `duration-seconds`). |
 | `/pixelevents miningrush stop` | `pixelevents.miningrush.stop` | Cancels the running event without rewards. |
 | `/pixelevents miningrush end` | `pixelevents.miningrush.end` | Ends the running event now and gives rewards. |
 | `/pixelevents miningrush status` | `pixelevents.miningrush.status` | Shows the event status, leader and next automatic start. |
@@ -168,7 +174,7 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 | Command | Permission | Description |
 |---|---|---|
 | `/pixelevents fishingfrenzy help [page]` | `pixelevents.fishingfrenzy.help` | Shows Fishing Frenzy help (alias: `/pixelevents fishing`). |
-| `/pixelevents fishingfrenzy start` | `pixelevents.fishingfrenzy.start` | Starts Fishing Frenzy now. |
+| `/pixelevents fishingfrenzy start [duration]` | `pixelevents.fishingfrenzy.start` | Starts Fishing Frenzy now, optionally with a duration such as `90s`, `10m` or `1h30m` (default: `duration-seconds`). |
 | `/pixelevents fishingfrenzy stop` | `pixelevents.fishingfrenzy.stop` | Cancels the running event without rewards. |
 | `/pixelevents fishingfrenzy end` | `pixelevents.fishingfrenzy.end` | Ends the running event now and gives rewards. |
 | `/pixelevents fishingfrenzy status` | `pixelevents.fishingfrenzy.status` | Shows the event status, leader and next automatic start. |
@@ -210,7 +216,6 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 - `pixelevents.meteorites.stop`
 - `pixelevents.meteorites.list`
 - `pixelevents.meteorites.summon`
-- `pixelevents.meteorites.summonrandom`
 
 - `pixelevents.airdrops.admin`
 - `pixelevents.airdrops.clear`
@@ -235,7 +240,6 @@ Legacy and modern names are both accepted in configs for particles, potion effec
 - `pixelevents.bosses.stop`
 - `pixelevents.bosses.list`
 - `pixelevents.bosses.summon`
-- `pixelevents.bosses.summonrandom`
 
 - `pixelevents.bloodmoon.admin`
 - `pixelevents.bloodmoon.help`
@@ -464,17 +468,17 @@ Compatibility aliases currently supported:
 
 | File | Description |
 |---|---|
-| `config.yml` | Global language, module toggles, event conflicts, hologram style, help, automatic reloads, Auto Config Updater, database mode, MySQL settings, and update checker |
-| `pinataparty.yml` | PinataParty gameplay, rewards, vote pool, money pool, BossBar (title, color, segments, flags), sounds, displays, spawn points, and minimum online players for automatic and money starts |
-| `itemrain.yml` | ItemRain templates, weighted drop items, particles, sounds, vote pool, money pool, spawn points, and minimum online players for automatic and money starts |
-| `meteorites.yml` | Meteorite templates, structures, mobs, loot, protection-aware spawning, destruction, particles, sounds, and minimum online players for automatic starts |
-| `airdrops.yml` | Airdrop templates, falling containers, loot, particles, claim settings, protection-aware spawning, sounds, and minimum online players for automatic starts |
-| `chatreaction.yml` | Word rounds, math rounds, timing, rewards, and minimum online players for automatic rounds |
-| `bosses.yml` | Boss templates, helpers, combat settings, particles, sounds, auto-remove, protection-aware spawning, and minimum online players for automatic starts |
-| `bloodmoon.yml` | Blood Moon timing, worlds, night time, monster spawn limit / spawn speed, monster health / damage / loot / exp multipliers and effects, points per monster, BossBar, sounds, place rewards and the date format of the last-event placeholders |
-| `mobhunt.yml` | Mob Hunt timing, worlds, target mobs with points and weights, spawner-mob filter, BossBar, sounds, place rewards and the date format of the last-event placeholders |
-| `miningrush.yml` | Mining Rush timing, worlds, points per ore, placed-block and Silk Touch filters, BossBar, sounds, place rewards and the date format of the last-event placeholders |
-| `fishingfrenzy.yml` | Fishing Frenzy timing, worlds, points per catch, double-catch chance, BossBar, sounds, place rewards and the date format of the last-event placeholders |
+| `config.yml` | Global language, module toggles, event conflicts, shared Discord webhook settings, hologram style, help, automatic reloads, Auto Config Updater, database mode, MySQL settings, and update checker |
+| `pinataparty.yml` | PinataParty gameplay, rewards, vote pool, money pool, BossBar (title, color, segments, flags), sounds, displays, spawn points, minimum online players for automatic and money starts and Discord notifications |
+| `itemrain.yml` | ItemRain templates with display names, weighted drop items, removal of old items, BossBar (distance, color, segments, flags), particles, sounds, vote pool, money pool, spawn points, minimum online players for automatic and money starts and Discord notifications |
+| `meteorites.yml` | Meteorite templates with display names, structures, mobs, loot, protection-aware spawning, destruction, particles, sounds, minimum online players for automatic starts and Discord notifications |
+| `airdrops.yml` | Airdrop templates with display names, falling containers, loot, particles, claim settings, protection-aware spawning, sounds, minimum online players for automatic starts and Discord notifications |
+| `chatreaction.yml` | Word rounds, math rounds, timing, rewards, minimum online players for automatic rounds and Discord notifications |
+| `bosses.yml` | Boss templates with display names, helpers, combat settings, particles, sounds, auto-remove, protection-aware spawning, minimum online players for automatic starts and Discord notifications |
+| `bloodmoon.yml` | Blood Moon timing, worlds, night time, monster spawn limit / spawn speed, monster health / damage / loot / exp multipliers and effects, aggressive animals, points per monster, BossBar, sounds, place rewards, the date format of the last-event placeholders and Discord notifications |
+| `mobhunt.yml` | Mob Hunt timing, worlds, target mobs with points and weights, spawner-mob filter, BossBar, sounds, place rewards, the date format of the last-event placeholders and Discord notifications |
+| `miningrush.yml` | Mining Rush timing, worlds, points per ore, placed-block and Silk Touch filters, BossBar, sounds, place rewards, the date format of the last-event placeholders and Discord notifications |
+| `fishingfrenzy.yml` | Fishing Frenzy timing, worlds, points per catch, double-catch chance, BossBar, sounds, place rewards, the date format of the last-event placeholders and Discord notifications |
 | `lang/<language>.yml` | Editable language files |
 
 ## Optional Integrations
@@ -507,20 +511,44 @@ PixelEvents uses soft dependencies. These plugins are supported but not required
 
 - all major text outputs support MiniMessage formatting, including gradients, rainbow, hex colors, and bold
 - every event has its own chat prefix in the language file (`<event>.prefix`), `general.prefix` is used for general messages
+- optional `[duration]` in start / summon commands:
+  - formats: `90s`, `10m`, `1h30m`, a plain number means seconds, the maximum is 24 hours; Tab suggests common values
+  - it applies only to that one event and does not change the config
+  - Pinata and Bosses: it also works with `auto-remove.enabled: false`
+- `stop` commands:
+  - ItemRain, Meteorites, Bosses: active events are removed and automatic starts are turned off until `start`, a reload or a restart
+  - Airdrops: only automatic starts are turned off, active airdrops are removed with `/pixelevents airdrops clear`
+  - Blood Moon, Mob Hunt, Mining Rush, Fishing Frenzy: the running event is cancelled without rewards, `end` finishes it with rewards
+- `minimum-online-players` (every event file) applies to automatic starts and to the money pool of PinataParty / ItemRain, not to vote starts and admin commands
 - `worlds` in `bloodmoon.yml`, `mobhunt.yml`, `miningrush.yml` and `fishingfrenzy.yml`:
   - world folder names, for example `world` (normal overworld), `world_nether`, `world_the_end`
   - `overworld`, `nether` and `end` select every world of that type, an empty list means every world
 - Blood Moon `spawning`: `limit-multiplier` raises the monster limit of the event worlds, `ticks-per-spawn` sets how often monsters spawn (0 = do not change); both are restored when the event ends
+- Blood Moon `aggressive-animals` (off by default): `passive-mobs` (cows, sheep...) and `neutral-mobs` (wolves, bees...) make existing animals attack players until the event ends; tamed animals stay peaceful with `ignore-tamed: true`
 - Blood Moon removes its endless monster effects before a creeper explodes, so the creeper cloud never gives players those effects
 - shared Blood Moon / Mob Hunt / Mining Rush / Fishing Frenzy messages are in the `competition` section of the language file, any of them can be overridden per event (for example `bloodmoon.start-broadcast`)
 - chat announcements:
   - start / end messages are framed blocks; the frame is `general.frame`, the event name is `<event>.display-name` (`{display_name}`)
   - change the gradient of an event in both `<event>.prefix` and `<event>.display-name`
-- BossBars (`bossbar` section of `pinataparty.yml`, `bloodmoon.yml`, `mobhunt.yml`, `miningrush.yml`, `fishingfrenzy.yml`):
+- ItemRain `item-despawn`: items that lie on the ground longer than `seconds` (default 30) are removed while the rain is still running; `enabled: false` keeps them until the rain ends
+- template names in chat and Discord messages (`{name}`, the raw template id is still available as `{id}`):
+  - Airdrops, ItemRain, Meteorites: `display-name` of the template
+  - Bosses: `display-name` of the template, or `boss.name` when it is not set
+  - without any name the id is made readable, for example `builder_pack` -> `Builder Pack`
+- BossBars (`bossbar` section of `pinataparty.yml`, `itemrain.yml`, `bloodmoon.yml`, `mobhunt.yml`, `miningrush.yml`, `fishingfrenzy.yml`):
   - `color`: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE (Pinata also `color-mode: RAINBOW`)
   - `overlay` (segments): PROGRESS, 6, 10, 12, 20
   - `flags`: DARKEN_SCREEN, PLAY_BOSS_MUSIC, CREATE_WORLD_FOG
   - competition events also have `progress` (TIME_LEFT, TIME_ELAPSED, FULL), `show-to` (EVENT_WORLDS, ALL, PARTICIPANTS) and `text` (own text instead of the language file)
+  - ItemRain also has `distance` (blocks from the rain center, 0 = the whole world), `progress` and `text`; every nearby rain has its own BossBar
+- Discord notifications (`discord` section at the end of every event file):
+  - `enabled: true` and a `webhook-url` (or `config.yml` -> `discord.default-webhook-url` for all events)
+  - `start`, `end` and `winner` can each be turned on / off and have their own `content` (for example `@everyone`), `title`, `description`, `color` and `thumbnail-url`
+  - single-winner events (Pinata, Meteorites, Airdrops, Bosses, ChatReaction): `winner` = who broke / claimed / killed / answered, `end` = the event ended without a winner
+  - ItemRain: `end` when the rain ends, `winner` = the player that collected the most items
+  - Blood Moon, Mob Hunt, Mining Rush, Fishing Frenzy: `end` has the ranking (`{ranking}`, `ranking-line`), `winner` = first place; cancelled events send nothing
+  - Pinata, ItemRain, Meteorites, Airdrops, Bosses: `show-coordinates: false` hides the coordinates in Discord (replaced with `hidden-location`)
+  - webhook name, avatar, footer and timestamp are set in `config.yml` -> `discord`
 - event conflicts (`config.yml` -> `event-conflicts`):
   - `rules`: while the event on the left is running, the listed events can not start (`*` = every event)
   - `max-running-events`: limit of events running at the same time (0 = no limit)
@@ -530,6 +558,7 @@ PixelEvents uses soft dependencies. These plugins are supported but not required
 - hologram style is set in `config.yml` -> `holograms`:
   - `transparent-background: true` removes the black background
   - `see-through-walls: false` hides holograms behind blocks
+  - `text-shadow: true` adds a shadow to the text
 - automatic reloads (`config.yml` -> `auto-reload`):
   - editing an event file reloads only that event, a language file reloads messages, `config.yml` reloads the whole plugin
   - saves made by the plugin itself (for example `setspawn`) do not trigger a reload
@@ -538,6 +567,7 @@ PixelEvents uses soft dependencies. These plugins are supported but not required
   - a copy of every changed file is saved in `plugins/PixelEvents/backups/`
   - deleted templates, spawn points, Mob Hunt targets and place rewards are not added back
   - old 1.0.0 event labels in language files are moved to the new per-event prefixes
+  - default messages that showed the template id (`{id}`) are changed to the display name (`{name}`), messages you edited stay as they are
 - competition rewards are given only to online players
 - competition statistics:
   - first places, total score, best single-event score and events played are stored in the database (SQLite / MySQL) for the ranking and player placeholders
@@ -566,7 +596,7 @@ PixelEvents uses soft dependencies. These plugins are supported but not required
   - bosses and their helpers are teleported back when they walk into protected land (`protection.keep-out` in `bosses.yml`)
   - meteorites never build or destroy blocks inside protected land
   - if a protection plugin is installed but cannot be hooked (API change), a warning is logged and every location is treated as protected until it is fixed
-  - manual `/summon` at your crosshair only checks the target block itself
+  - manual `summon` commands at your crosshair only check the target block itself
 - PinataParty and ItemRain ship without any spawn point; add them with `/pixelevents pinata setspawn <name>` / `/pixelevents itemrain setspawn <name>`
   - without a spawn point, automatic / vote / money events are skipped with a console warning (they never fall back to the world spawn)
 - pinata and ItemRain vote-site support can use NuVotifier, VotifierPlus, or Votifier without requiring them
